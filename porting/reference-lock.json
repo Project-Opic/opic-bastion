@@ -1,0 +1,12 @@
+{
+  "vcs": "git",
+  "commit": "4be68a83d322c7dfbbe9d1451851517c9e49c363",
+  "tree_hash": "10d23c6ea1176e0bc67ac81ebff7574ee8777187",
+  "commit_count": 1,
+  "head_subject": "2026-10-24 22:48:17 +0800 Merge pull request #1 from opic-infra/main",
+  "dirty_files": 0,
+  "file_count": 251,
+  "repo": "/Users/ccoe/Documents/opic-ai/opic-k8s-src",
+  "locked_at": "2026-12-01T06:33:31",
+  "note": "行为参照基线：opic-k8s main@4be68a8（干净底座）"
+}

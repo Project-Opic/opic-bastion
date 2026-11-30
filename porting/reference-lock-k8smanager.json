@@ -1,0 +1,12 @@
+{
+  "vcs": "git",
+  "commit": "1b6a1d82ac46b07e71137f18172ec3dfa6ef50c8",
+  "tree_hash": "d780061a4ba14b8766776fa27e7b37d2145ae124",
+  "commit_count": 1,
+  "head_subject": "2026-10-15 16:45:51 +0800 [刘海笑] 删除k8s规划文档",
+  "dirty_files": 0,
+  "file_count": 20142,
+  "repo": "/Users/ccoe/Documents/opic-ai/k8smanager-src",
+  "locked_at": "2026-12-01T06:33:32",
+  "note": "行为规格源：k8smanager main@1b6a1d82"
+}

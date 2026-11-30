@@ -1,0 +1,12 @@
+{
+  "vcs": "git",
+  "commit": "9fc0a1e34732271663b4d4ccb43919923b250623",
+  "tree_hash": "f0d5bae43730af0f86bd4ac05112fbedd6a5dc27",
+  "commit_count": 1,
+  "head_subject": "2026-11-11 20:52:32 +0800 chore(sec): toolchain go1.27.3→go1.27.4（修 GO-2026-6859 net/http MaxBytesReader 可达漏洞，govulncheck 复扫=0）",
+  "dirty_files": 0,
+  "file_count": 451,
+  "repo": "/Users/ccoe/Documents/opic-ai/opic-k8s-spec",
+  "locked_at": "2026-12-01T06:33:32",
+  "note": "规格参考资料：feat/k8s-domain@9fc0a1e（非行为参照，仅借设计资产）"
+}
