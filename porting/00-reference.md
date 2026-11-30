@@ -79,3 +79,9 @@ python3 $S/reference_lock.py check --repo $B/opic-k8s-spec  --dest $T/porting/re
 | 日期 | 角色 | 从 | 到 | 影响范围 | 处置 |
 |---|---|---|---|---|---|
 | 2026-11-30 | 全部 | — | 4be68a8 / 1b6a1d82 / 9fc0a1e | 初始锁定 | 三份 `check` 全绿 |
+
+## 8. 目标仓历史处理（不可忽略的可追溯性说明）
+
+直接推送底座浅克隆历史时，GitHub 报 `remote: fatal: did not receive expected object 7c988424` / `remote unpack failed: index-pack failed`——与 C 的 `FORK-NOTES.md` §10.1 记录的不可达对象事故完全一致。
+
+处置：目标仓 `Project-Opic/opic-k8smanager` 以**单个干净 root commit** `a7f4c50` 起始（2026-11-30 推送成功，私有），**不继承底座历史**。底座来源的可追溯性由 `reference-lock.json` 的完整 commit hash `4be68a83d322c7dfbbe9d1451851517c9e49c363` + tree hash 承担，不依赖 git 历史链。旧 `.git` 备份留在 `/tmp/opic-k8smanager-git-backup-*`，仅供本机回溯，不入仓。

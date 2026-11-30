@@ -108,7 +108,7 @@ type NamedCode struct {
 
 // AllCodes 全量登记码（O-ARC 注册表的 Go 侧视图；新增码须同步本表——错误码注册纪律）。
 func AllCodes() []NamedCode {
-	return []NamedCode{
+	codes := []NamedCode{
 		{ErrParam, "参数错误"},
 		{ErrNotFound, "对象不存在"},
 		{ErrDuplicate, "唯一性冲突"},
@@ -127,4 +127,5 @@ func AllCodes() []NamedCode {
 		{ErrForbidden, "无权限"},
 		{ErrLogin, "用户名或密码错误/账号禁用"},
 	}
+	return append(codes, K8sAllCodes()...)
 }

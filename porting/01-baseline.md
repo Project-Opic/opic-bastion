@@ -9,7 +9,8 @@
 | 底座 `go build ./...` | 通过，0 错误 | 2026-11-30 本机实测 |
 | 底座 `go test ./...` | 5 个有测试包全绿：`api/auth`、`service/engine`、`pkg/eventbus`、`pkg/temporalflow`、`pkg/workflowx`；其余 24 包 `[no test files]` | 2026-11-30 本机实测，耗时 34s |
 | 底座前端 `npm run build` | 通过；3417 modules；仅 1 条既有 chunk >500 kB 警告 | 2026-11-30 本机实测 |
-| 参照侧 Python 3.12 venv | 建在 `.venv-k8smanager-baseline`（仓外），依赖安装中 | 见阶段进度 |
+| 参照侧 Python 3.12 venv | 已就绪：Python 3.12.12 / Django 4.2.30 / DRF 3.17.2，16 个依赖全装 | 2026-11-30 本机实测，耗时 2m33s |
+| 参照侧全量测试 | 1,919 个测试运行中，尚未收口（>3m30s） | 后台任务，完成后回填数字 |
 
 > 底座基线先跑通再改造——这条纪律已满足，后续任何失败都可归因到新增的 K8s 域代码。
 
@@ -24,11 +25,11 @@ B 层 1,919 个测试方法全部可离线运行（测试文件用 `FakeRunner` 
 | `k8s_machine` | 49 | 2.6% | `internal/domain/k8s/machine`, `internal/pkg/hostprobe` | 待移植 |
 | `k8s_resource` | 30 | 1.6% | `internal/pkg/k8sapi`, `internal/service/k8s/resource` | 待移植 |
 | `k8s_cluster` | 27 | 1.4% | `internal/domain/k8s/cluster`, `internal/service/k8s/cluster` | 待移植 |
-| `k8s_config` | 8 | 0.4% | `internal/domain/k8s/baseline` | 待移植 |
+| `k8s_config` | 8 | 0.4% | `internal/service/k8s/baseline.go`（按底座三层形态，未新建 domain 目录） | 5 个 Go 测试已锁定（部分） |
 | `k8s_observability` | 7 | 0.4% | `internal/service/k8s/report` | 待移植 |
 | `k8s_platform` | 1 | 0.1% | `internal/service/k8s/helm` | 待移植 |
 
-统计：上游 64 个测试文件 / 1,919 个测试方法；已移植 0，改写 0，未覆盖 1,919（原因：阶段 3 刚起步，依赖侧 venv 安装中）。
+统计：上游 64 个测试文件 / 1,919 个测试方法；已锁定 5 个 Go 测试（`internal/service/k8s/baseline_test.go`：版本数值序、4 条中文空值文案、同类型多版本唯一性、deploy-options 停用过滤、版本重复文案），改写 0，未覆盖约 1,914。参照侧 venv 已就绪，1,919 个测试全量运行中。
 
 **移植优先级**（按行为密度而非数量）：部署状态机 `test_state_machine.py` → 预检 `test_preflight_*.py` → 编译/注册镜像 `test_compiler.py` / `test_registry.py` → 集群连通 → 机器探测 → 资源视图 → 平台与审计。
 
