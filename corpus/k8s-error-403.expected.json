@@ -1,0 +1,6 @@
+{
+  "case": "k8s-error-403",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"当前凭据没有访问该 Kubernetes 资源的权限\"}\n",
+  "stderr": ""
+}

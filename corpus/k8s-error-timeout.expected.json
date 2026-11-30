@@ -1,0 +1,6 @@
+{
+  "case": "k8s-error-timeout",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"Kubernetes API Server 响应超时，请稍后重试\"}\n",
+  "stderr": ""
+}

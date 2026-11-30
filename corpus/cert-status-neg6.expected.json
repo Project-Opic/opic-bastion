@@ -1,0 +1,6 @@
+{
+  "case": "cert-status-neg6",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"expired\"}\n",
+  "stderr": ""
+}

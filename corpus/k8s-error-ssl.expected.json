@@ -1,0 +1,6 @@
+{
+  "case": "k8s-error-ssl",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"Kubernetes API Server 证书校验失败，请检查 kubeconfig 证书配置\"}\n",
+  "stderr": ""
+}

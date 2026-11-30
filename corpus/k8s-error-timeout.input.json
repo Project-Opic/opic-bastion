@@ -1,0 +1,6 @@
+{
+  "payload": {
+    "op": "translate_error",
+    "error": "Request timed out"
+  }
+}

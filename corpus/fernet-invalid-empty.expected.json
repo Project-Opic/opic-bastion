@@ -1,0 +1,6 @@
+{
+  "case": "fernet-invalid-empty",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"\"}\n",
+  "stderr": ""
+}

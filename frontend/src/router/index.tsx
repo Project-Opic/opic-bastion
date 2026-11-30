@@ -41,6 +41,7 @@ import DictManage from '../admin/pages/system/DictManage'
 import SettingManage from '../admin/pages/system/SettingManage'
 import TenantManage from '../admin/pages/system/TenantManage'
 import BaselineList from '../pages/k8s/BaselineList'
+import ClusterList from '../pages/k8s/ClusterList'
 import TenantPackages from '../admin/pages/system/TenantPackages'
 // 消息中心
 import InboxManage from '../admin/pages/msg/InboxManage'
@@ -190,6 +191,7 @@ export default function AppRoutes() {
         <Route path="system/tenant-packages" element={<TenantPackages />} />
         <Route path="system/settings" element={<SettingManage />} />
         <Route path="k8s/baselines" element={<BaselineList />} />
+        <Route path="k8s/clusters" element={<ClusterList />} />
         <Route path="flow/definitions" element={<FlowDefinitions />} />
         <Route path="flow/designer/:id" element={<FlowDesigner />} />
         <Route path="temporalflow" element={<TemporalFlowListPage />} />

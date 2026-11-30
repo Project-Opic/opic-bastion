@@ -1,0 +1,6 @@
+{
+  "case": "cert-status-91",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"ok\"}\n",
+  "stderr": ""
+}

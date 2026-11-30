@@ -1,0 +1,8 @@
+{
+  "payload": {
+    "op": "decrypt",
+    "secret": "corpus-secret",
+    "legacy": "legacy-secret",
+    "value": "gAAAAABrDf5vv7UY0AJOi6OMf0JcdlFB5nRR-Hy1K23urwVJX9tNlVub7M12z4bsDuJjCkHPcf3Y-36-hNAinmL23p2Bt31vi0IxyRHXVilcqAM8M3PYV1w="
+  }
+}

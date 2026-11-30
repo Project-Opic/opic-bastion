@@ -1,0 +1,6 @@
+{
+  "case": "k8s-error-401",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"Kubernetes 凭据已过期或无效，请重新导入集群凭据\"}\n",
+  "stderr": ""
+}

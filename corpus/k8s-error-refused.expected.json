@@ -1,0 +1,6 @@
+{
+  "case": "k8s-error-refused",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"无法连接 Kubernetes API Server，请检查地址、网络和防火墙\"}\n",
+  "stderr": ""
+}

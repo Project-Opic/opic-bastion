@@ -1,0 +1,8 @@
+{
+  "payload": {
+    "op": "decrypt",
+    "secret": "corpus-secret",
+    "legacy": "legacy-secret",
+    "value": "not-a-valid-ciphertext"
+  }
+}

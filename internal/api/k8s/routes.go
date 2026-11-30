@@ -32,6 +32,24 @@ func Register(v1 *gin.RouterGroup) {
 	write.PUT("/os-systems/:id", manage(OSUpdate)...)
 	write.DELETE("/os-systems/:id", manage(OSDelete)...)
 
+	// ---- IF-CL 集群档案（B 层 k8s_cluster）----
+	// 静态路径先注册，避免与 /clusters/:id 同级冲突。
+	authed.GET("/k8s/clusters/summary", ClusterSummary)
+	authed.GET("/k8s/clusters/certificates", ClusterCertificates)
+	authed.GET("/k8s/clusters", ClusterList)
+	authed.GET("/k8s/clusters/:id", ClusterGet)
+	write.POST("/k8s/clusters", manage(ClusterCreate)...)
+	write.PUT("/k8s/clusters/:id", manage(ClusterUpdate)...)
+	write.DELETE("/k8s/clusters/:id", manage(ClusterDelete)...)
+	authed.GET("/k8s/cluster-health-checks", HealthCheckList)
+
+	// 连接类动作：参照侧 reveal 有精细动作码，两码模型下统一用 manage（C004 已登记）。
+	write.POST("/k8s/clusters/:id/reveal-kubeconfig", manage(RevealKubeconfig)...)
+	write.POST("/k8s/clusters/:id/test", manage(ClusterTest)...)
+	write.POST("/k8s/clusters/:id/sync", manage(ClusterSync)...)
+	write.POST("/k8s/clusters/:id/disable", manage(ClusterDisable)...)
+	write.POST("/k8s/clusters/:id/enable", manage(ClusterEnable)...)
+
 	// ---- 部署向导选项：只需登录（参照侧仅需部署页权限，两码模型下不额外加码）----
 	authed.GET("/deploy-options", DeployOptions)
 }

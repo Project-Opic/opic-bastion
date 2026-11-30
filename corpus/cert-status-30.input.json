@@ -1,0 +1,6 @@
+{
+  "payload": {
+    "op": "cert_status",
+    "days": 30
+  }
+}

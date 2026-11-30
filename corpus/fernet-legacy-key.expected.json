@@ -1,0 +1,6 @@
+{
+  "case": "fernet-legacy-key",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"legacy kubeconfig content\"}\n",
+  "stderr": ""
+}

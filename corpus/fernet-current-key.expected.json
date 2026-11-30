@@ -1,0 +1,6 @@
+{
+  "case": "fernet-current-key",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"kubeconfig: plain secret ✓\"}\n",
+  "stderr": ""
+}

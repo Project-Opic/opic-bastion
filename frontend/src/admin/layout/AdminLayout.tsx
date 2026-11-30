@@ -147,6 +147,15 @@ function buildMenuDefs(hasSystem: boolean, hasFlow: boolean): AdminMenuDef[] {
       ],
     })
     defs.push({
+      key: 'dir-k8s',
+      label: 'K8s 运维',
+      icon: <CloudServerOutlined />,
+      children: [
+        { key: '/admin/k8s/clusters', label: '集群接入', icon: <CloudServerOutlined /> },
+        { key: '/admin/k8s/baselines', label: '版本基线', icon: <CheckSquareOutlined /> },
+      ],
+    })
+    defs.push({
       key: 'dir-biz',
       label: '业务管理',
       icon: <CheckSquareOutlined />,

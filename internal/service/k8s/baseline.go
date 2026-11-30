@@ -45,6 +45,8 @@ func strOf(v any) string {
 		return ""
 	case string:
 		return strings.TrimSpace(x)
+	case []byte:
+		return strings.TrimSpace(string(x))
 	default:
 		return strings.TrimSpace(fmt.Sprint(x))
 	}
