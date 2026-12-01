@@ -1,6 +1,6 @@
 # 验收账（第三本账）
 
-进度口径：2026-12-01 第三轮收口。已完成 M3 版本基线 + **M2 集群接入** + **M5 配置编译内核**三个垂直切片。**这是阶段性体检报告，不是最终验收**——M1、M4–M12 尚未实现，未闭合风险如实列出。
+进度口径：2026-12-01 第三轮收口 + HA-INFRA 现网部署验证。已完成 M3 版本基线 + **M2 集群接入** + **M5 配置编译内核**三个垂直切片。**这是阶段性体检报告，不是最终验收**——M1、M4–M12 尚未实现，未闭合风险如实列出。
 
 ## 构建
 
@@ -58,9 +58,36 @@
 - [ ] 编译产物交给真实 kubeasz `ezctl` 走一遍（当前只比文本，未做 ansible 语法/变量求值的二次校验）
 - [x] Fernet 双向互操作：语料 3 条验 Python→Go；另实测 Go 加密 token 由参照实现解密成功（`go-to-python interop ✓`）
 
+## HA-INFRA 现网部署验证（2026-12-01）
+
+部署目标：`opic-deploy/ha-infra` 高可用基础设施（55.32.170.133/134/141），按老板决策**替换 133 上现有 `opic-techbase` 后端栈**，前端容器不动。
+
+### 前置修复
+目标仓此前只有 `cmd/mcpserver`，缺主服务入口 `cmd/techbase/main.go`：根因是 `.gitignore` 的裸条目 `techbase` 连带忽略了 `cmd/techbase/` 目录，而 `go build ./...` 因无该包静默通过。已改为根目录限定 `/techbase` 并从底座原样引入组合根，提交 `27c0587`。
+
+### 部署过程
+| 项 | 结果 |
+|---|---|
+| 镜像 | `registry.opic-dev.ccoe.tech/opic/techbase:27c0587`（`ea2071b68559`） |
+| 构建方式 | 远端无法拉 `golang:1.27-alpine`（docker.io 超时），改本地交叉编译 linux/amd64 静态二进制 + 现成 `alpine:3.20` 构建，与现网既有模式一致 |
+| 回滚点 | 完整目录备份 `/opt/opic/backups/opic-techbase-pre-k8smgr-20261201-1425.tar.gz`（16 MB，含 .env，0600）；旧镜像 `techbase:4be68a8` / `rollback-20261103` 保留 |
+| 数据库 | 同 schema `otechbase`，goose 由 11 自动升到 **13**（新增 `biz_k8s_version_mapping`、`biz_k8s_cluster` 等 K8s 表） |
+| 容器 | `opic-techbase-app`、`opic-techbase-mcp` 已切新镜像；`opic-techbase-frontend` 保持未变 |
+
+### 验证结果
+| 项 | 结果 |
+|---|---|
+| 健康面 | `/health/live`、`/health/ready`、`/health/check` 均 200 |
+| 未登录拦截 | 5 个新增 `/api/v1` 路由均返回 401 + `SYS9101`（证明路由已注册、鉴权生效） |
+| 带会话读取 | `/api/auth/info` 与 7 个新接口全部 200 + `SUC0000`，字段形状正确（list/total/page/size；summary；certificates） |
+| 写链路 CRUD | 版本基线 POST→GET→PUT→DELETE→GET 全 200，测试数据已清理，列表回到空 |
+| 迁移竞态 | 首轮两进程并发迁移触发 `pg_type_typname_nsp_index` 冲突（E002），app 靠 restart 自愈；已加 `depends_on: service_healthy` 顺序约束，重建后无新 fatal |
+
+> 验证用令牌由现网 `JWT_SECRET` 按服务端同一 HS256 claims 结构在服务器本机签发，凭据未出机器、未入日志、未入库。
+
 ## 已知差异
 
-7 条已登记，`diff_register.py lint` 通过（已接受 4 / 已解决 3）：C001 Fernet vs SM4、C002 三层 vs 四层、C003 裸响应 vs 包络、C004 三级权限树 vs 两码、**C005 YAML 解析器错误文案**、**C006 行切分口径**、E001 SQLite→PG 语义。
+8 条已登记，`diff_register.py lint` 通过（已接受 4 / 已解决 4）：C001 Fernet vs SM4、C002 三层 vs 四层、C003 裸响应 vs 包络、C004 三级权限树 vs 两码、**C005 YAML 解析器错误文案**、**C006 行切分口径**、E001 SQLite→PG 语义、E002 goose 迁移竞态。
 
 **未新增未登记差异**：本轮编译内核 95 个参照用例、44 条语料，全部不一致点都能归入 C005 / C006 两条新登记项。C005 属**已接受**（不做逐字对齐，只锁前缀），C006 属**已解决**（`splitLines` 复刻 `str.splitlines`，15 个边界用例钉死）。
 

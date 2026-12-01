@@ -108,7 +108,11 @@ services:
     # 镜像 ENTRYPOINT 是 /app/techbase,必须整体覆盖,否则 command 会被当成参数追加进去
     entrypoint: ["/app/mcpserver"]
     restart: always
-    depends_on: []
+    # 两个进程都在启动时跑 goose 迁移；并发执行新迁移会撞
+    # pg_type_typname_nsp_index 唯一键。等 app 健康后再起，迁移只跑一次。
+    depends_on:
+      techbase:
+        condition: service_healthy
     environment:
       TZ: Asia/Shanghai
       MCP_PORT: "9681"
