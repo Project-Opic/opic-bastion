@@ -1,6 +1,7 @@
 # opic-techbase 构建产物与运行时
-techbase
-go-techbase
+# 仅忽略根目录的构建产物；不能用裸 techbase，否则会连 cmd/techbase/ 一起忽略
+/techbase
+/go-techbase
 k8s-corpus
 *.log
 log/
