@@ -134,5 +134,5 @@ frontend-image-push: frontend-build ## 构建前端 dist 并在 HA-INFRA 节点�
 	cp -a frontend/dist /tmp/$(IMAGE_FRONTEND)-$(IMAGE_TAG)/dist
 	cp frontend/nginx.conf frontend/Dockerfile.release /tmp/$(IMAGE_FRONTEND)-$(IMAGE_TAG)/
 	scp -r /tmp/$(IMAGE_FRONTEND)-$(IMAGE_TAG) $(BUILD_HOST):$(BUILD_ROOT)/
-	ssh $(BUILD_HOST) "cd $(BUILD_ROOT) && docker build -t $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):$(IMAGE_TAG) $(IMAGE_FRONTEND)-$(IMAGE_TAG) && docker push $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):$(IMAGE_TAG) && docker tag $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):$(IMAGE_TAG) $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):latest && docker push $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):latest"
+	ssh $(BUILD_HOST) "cd $(BUILD_ROOT) && docker build -f $(IMAGE_FRONTEND)-$(IMAGE_TAG)/Dockerfile.release -t $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):$(IMAGE_TAG) $(IMAGE_FRONTEND)-$(IMAGE_TAG) && docker push $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):$(IMAGE_TAG) && docker tag $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):$(IMAGE_TAG) $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):latest && docker push $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):latest"
 	@echo "已推送: $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):$(IMAGE_TAG) 与 :latest"

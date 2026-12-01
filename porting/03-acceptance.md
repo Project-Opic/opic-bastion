@@ -54,13 +54,13 @@
 
 - [ ] PostgreSQL 16 实测迁移 + CRUD（本机未起 PG，当前用内存接缝）
 - [ ] 容器内 / 跨平台 / 跨传输
-- [ ] 浏览器真实导航 2 屏（前端已构建，未做导航验证）
+- [ ] 浏览器真实导航 2 屏（前端已部署，菜单与页面源码已核验；未做浏览器逐屏导航）
 - [ ] 编译产物交给真实 kubeasz `ezctl` 走一遍（当前只比文本，未做 ansible 语法/变量求值的二次校验）
 - [x] Fernet 双向互操作：语料 3 条验 Python→Go；另实测 Go 加密 token 由参照实现解密成功（`go-to-python interop ✓`）
 
 ## HA-INFRA 现网部署验证（2026-12-01）
 
-部署目标：`opic-deploy/ha-infra` 高可用基础设施（55.32.170.133/134/141），按老板决策**替换 133 上现有 `opic-techbase` 后端栈**，前端容器不动。
+部署目标：`opic-deploy/ha-infra` 高可用基础设施（55.32.170.133/134/141），按老板决策**替换 133 上现有 `opic-techbase` 后端栈**。首轮只切了后端，前端仍为 2026-11-04 的旧 `techbase-frontend:latest`，导致工作台看不到 K8s 菜单；2026-12-01 15:05 已补切前端镜像（见下）。
 
 ### 前置修复
 目标仓此前只有 `cmd/mcpserver`，缺主服务入口 `cmd/techbase/main.go`：根因是 `.gitignore` 的裸条目 `techbase` 连带忽略了 `cmd/techbase/` 目录，而 `go build ./...` 因无该包静默通过。已改为根目录限定 `/techbase` 并从底座原样引入组合根，提交 `27c0587`。
@@ -73,7 +73,7 @@
 | 私有仓库 | 已推送到 `registry.opic-dev.ccoe.tech/opic/opic-k8smanager`；仓库 API 确认 tag 为 `8303e3c`、`latest`；删除本地 tag 后重新 `docker pull` 成功且 digest 与推送一致 |
 | 回滚点 | 完整目录备份 `/opt/opic/backups/opic-techbase-pre-k8smgr-20261201-1425.tar.gz`（16 MB，含 .env，0600）；切换前 `.env` 另存 `.env.pre-registry-8303e3c`；旧镜像 `techbase:4be68a8` / `rollback-20261103` 保留 |
 | 数据库 | 同 schema `otechbase`，goose 由 11 自动升到 **13**（应用日志 `[store] goose 迁移就绪, 当前版本 13`；新增 `biz_k8s_version_mapping`、`biz_k8s_cluster` 等 K8s 表） |
-| 容器 | `opic-techbase-app`、`opic-techbase-mcp` 已切私有仓库镜像；`opic-techbase-frontend` 保持 `techbase-frontend:latest` 未变（override 中独立写死，不受 `IMAGE_PREFIX` 变更影响） |
+| 容器 | `opic-techbase-app`、`opic-techbase-mcp` 已切私有仓库后端镜像；`opic-techbase-frontend` 首轮保持旧 `techbase-frontend:latest`，15:05 补切为私有仓库前端镜像（见下） |
 
 ### 验证结果
 | 项 | 结果 |
@@ -84,6 +84,19 @@
 | 写链路 CRUD | 版本基线 POST→GET→PUT→DELETE→GET 全 200，测试数据已清理，列表回到空 |
 | 迁移竞态 | 首轮两进程并发迁移触发 `pg_type_typname_nsp_index` 冲突（E002），app 靠 restart 自愈；已加 `depends_on: service_healthy` 顺序约束，切换镜像后 app 先 healthy、mcp 后启动，两者均 healthy 且无新 fatal |
 | 启动日志 | 新镜像下 app 最近 120 行无 `fatal`/`panic`/`error` |
+
+### 前端补部署（2026-12-01 15:05）
+
+首轮只替换了后端镜像，前端仍为 2026-11-04 的 `techbase-frontend:latest`，因此工作台无「K8s 运维」菜单——仓库里其实已有菜单、页面、路由与 API 封装（`AdminLayout.tsx` / `pages/k8s/{ClusterList,BaselineList}.tsx` / `router/index.tsx` / `api/k8s/*`），只是从未构建部署。已补齐：
+
+| 项 | 结果 |
+|---|---|
+| 前端镜像 | `registry.opic-dev.ccoe.tech/opic/opic-k8smanager-frontend:8303e3c` 与 `:latest`（`43c2c44093ea`，digest `sha256:fa7ea6d8…`） |
+| 构建方式 | `frontend/Dockerfile.release` + `make frontend-image-push IMAGE_TAG=8303e3c`：本地 `npm run build` → 节点现成 `nginx:1.27-alpine` 托管 dist，绕开 docker.io 拉取限制 |
+| 切换方式 | 只改 `docker-compose.override.yml` 的 frontend image 并 `--no-deps --force-recreate frontend`；Traefik 路由标签不变（仍为 `techbase.opic-dev.ccoe.tech`）；切换前 override 已备份为 `.pre-k8smanager-frontend` |
+| 验证 | 站点 `/` 与 `assets/index-D0J8t3dH.js` 均 200；容器内 dist 的 JS 含 `K8s 运维`/`集群接入`/`版本基线`/`/admin/k8s/clusters`；`/api/auth/captcha` 经网关 200 |
+
+> 菜单为前端硬编码且无权限门槛，登录后左侧导航应出现「K8s 运维」分组（集群接入、版本基线）。
 
 > 验证用令牌由现网 `JWT_SECRET` 按服务端同一 HS256 claims 结构在服务器本机签发，凭据未出机器、未入日志、未入库。134 节点未配置仓库登录，跨节点 pull 返回 `unauthorized`，属节点凭据配置问题，不影响 133 上的部署与仓库交付。
 
