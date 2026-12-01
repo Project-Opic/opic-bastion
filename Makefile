@@ -7,7 +7,7 @@ GOOSE := go run github.com/pressly/goose/v3/cmd/goose
 .PHONY: setup dev build test lint clean frontend-install frontend-build \
         migrate-up migrate-status migrate-down migrate-create \
         compose-up compose-down compose-logs docker-build \
-        image-prepare image-build image-push
+        image-prepare image-build image-push frontend-image-push
 
 setup: ## 初始化:下载依赖 + 复制 .env
 	go mod download
@@ -124,3 +124,15 @@ image-build: image-prepare ## 上传发布包并在 HA-INFRA 节点构建镜像
 image-push: image-build ## 构建并推送镜像到私有仓库（同时打 latest）
 	ssh $(BUILD_HOST) "docker push $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_NAME):$(IMAGE_TAG) && docker tag $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_NAME):$(IMAGE_TAG) $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_NAME):latest && docker push $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_NAME):latest"
 	@echo "已推送: $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_NAME):$(IMAGE_TAG) 与 :latest"
+
+# ---- HA-INFRA 前端发布镜像：本地构建 dist + 节点现成 nginx ----
+IMAGE_FRONTEND ?= $(IMAGE_NAME)-frontend
+
+frontend-image-push: frontend-build ## 构建前端 dist 并在 HA-INFRA 节点打包推送前端镜像
+	rm -rf /tmp/$(IMAGE_FRONTEND)-$(IMAGE_TAG)
+	mkdir -p /tmp/$(IMAGE_FRONTEND)-$(IMAGE_TAG)
+	cp -a frontend/dist /tmp/$(IMAGE_FRONTEND)-$(IMAGE_TAG)/dist
+	cp frontend/nginx.conf frontend/Dockerfile.release /tmp/$(IMAGE_FRONTEND)-$(IMAGE_TAG)/
+	scp -r /tmp/$(IMAGE_FRONTEND)-$(IMAGE_TAG) $(BUILD_HOST):$(BUILD_ROOT)/
+	ssh $(BUILD_HOST) "cd $(BUILD_ROOT) && docker build -t $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):$(IMAGE_TAG) $(IMAGE_FRONTEND)-$(IMAGE_TAG) && docker push $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):$(IMAGE_TAG) && docker tag $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):$(IMAGE_TAG) $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):latest && docker push $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):latest"
+	@echo "已推送: $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_FRONTEND):$(IMAGE_TAG) 与 :latest"
