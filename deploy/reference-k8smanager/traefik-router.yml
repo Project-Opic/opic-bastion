@@ -1,0 +1,13 @@
+# k8smanager 原始仓库参照实例（对比测试用）
+http:
+  routers:
+    k8smanager-ref:
+      rule: "Host(`k8smanager.opic-dev.ccoe.tech`)"
+      entryPoints: [websecure]
+      service: k8smanager-ref
+      tls: {}
+  services:
+    k8smanager-ref:
+      loadBalancer:
+        servers:
+          - url: "http://k8smanager-ref-app:8000"

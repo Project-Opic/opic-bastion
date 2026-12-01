@@ -100,6 +100,33 @@
 
 > 验证用令牌由现网 `JWT_SECRET` 按服务端同一 HS256 claims 结构在服务器本机签发，凭据未出机器、未入日志、未入库。134 节点未配置仓库登录，跨节点 pull 返回 `unauthorized`，属节点凭据配置问题，不影响 133 上的部署与仓库交付。
 
+## 参照实例部署（对比测试基线，2026-12-01）
+
+把上游 `k8smanager@1b6a1d82` 原样部署到 HA-INFRA，作为并排对比的参照系（非移植产物）。
+
+| 项 | 结果 |
+|---|---|
+| URL | https://k8smanager.opic-dev.ccoe.tech（DNS → 55.32.170.141） |
+| 镜像 | `registry.opic-dev.ccoe.tech/opic/k8smanager-reference:1b6a1d8` 与 `:latest`（digest `sha256:5b3af10d…`，334 MB） |
+| 构建 | 本地 x86_64 构建单容器（`python:3.12-slim` + requirements + Daphne + 前端 dist），`docker save` → scp → 141 `docker load` → 141 `docker push`；本机直连仓库 TLS 握手超时，故走节点推送 |
+| 部署 | 141 独立栈 `k8smanager-ref`，容器 `k8smanager-ref-app`，卷 `k8smanager-ref-data → /app/data`，`restart: always`，接入 `opic-net` |
+| 路由 | Traefik **file provider**（`dynamic/k8smanager-ref.yml` → `http://k8smanager-ref-app:8000`），非 docker label；证书复用 HA-INFRA `fullchain.pem`（SAN 含 `*.opic-dev.ccoe.tech`） |
+| 关键约束 | `DJANGO_DEBUG=true` 必须开启：SPA 与 `assets/` 路由只在 `if settings.DEBUG:` 分支注册，关掉首页直接 404。故只能作内部参照 |
+| 数据 | 上游自带 `backend/db.sqlite3`（2 个集群、6 台机器、2 条健康检查），首次启动由 entrypoint 复制到卷 |
+| 验证 | 首页与 `assets/index-*.js/css` 均 200；`POST /api/v1/auth/login`（admin/admin123）返回 access token；`/api/v1/k8s/clusters`（2 条）、`/api/v1/machines/servers`（6 条）、`/api/v1/k8s/cluster-health-checks`、`/api/v1/k8s/deploy-options/` 均 200 |
+
+> 路径口径差异：上游是 `/api/v1/k8s/clusters`、`/api/v1/k8s/config/versions`；移植侧是 `/api/v1/k8s/clusters`、`/api/v1/version-baselines`。对比按语义映射，不按路径逐字对照。
+> 部署定义已固化在 `deploy/reference-k8smanager/`（Dockerfile、compose、Traefik 路由、重建说明）。
+
+## K8s 菜单位置调整（2026-12-01）
+
+按要求把「K8s 运维」从管理控制台调整到用户工作台：
+
+- `layouts/UserLayout.tsx` 新增固定分组 `dir-k8s-workbench`（集群接入 `/k8s/clusters`、版本基线 `/k8s/baselines`），并补多页签标题映射；
+- 路由在用户工作台（`/`）下注册，`/admin/k8s/*` 旧路径保留兼容；
+- `admin/layout/AdminLayout.tsx` 移除 `dir-k8s`，避免同一功能在两处重复；
+- 前端镜像 `registry.opic-dev.ccoe.tech/opic/opic-k8smanager-frontend:22a5249` 已部署，产物含 `/k8s/clusters`、`/k8s/baselines`、`dir-k8s-workbench`，站点 200。
+
 ## 已知差异
 
 8 条已登记，`diff_register.py lint` 通过（已接受 4 / 已解决 4）：C001 Fernet vs SM4、C002 三层 vs 四层、C003 裸响应 vs 包络、C004 三级权限树 vs 两码、**C005 YAML 解析器错误文案**、**C006 行切分口径**、E001 SQLite→PG 语义、E002 goose 迁移竞态。

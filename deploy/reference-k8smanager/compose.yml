@@ -1,0 +1,27 @@
+# k8smanager 原始仓库参照实例（对比测试用，非生产）
+# 单容器：Django + Daphne + 前端 dist（DEBUG 必开，SPA 托管在 DEBUG 分支注册）
+name: k8smanager-ref
+
+services:
+  app:
+    image: registry.opic-dev.ccoe.tech/opic/k8smanager-reference:1b6a1d8
+    container_name: k8smanager-ref-app
+    restart: always
+    environment:
+      TZ: Asia/Shanghai
+      DJANGO_DEBUG: "true"
+      DJANGO_ALLOWED_HOSTS: "k8smanager.opic-dev.ccoe.tech,127.0.0.1,localhost"
+      TRUSTED_PROXY_IPS: "172.16.0.0/12,127.0.0.1/32"
+      CORS_ALLOWED_ORIGINS: "https://k8smanager.opic-dev.ccoe.tech"
+    volumes:
+      - k8smanager-ref-data:/app/data
+    networks:
+      - opic-net
+
+networks:
+  opic-net:
+    external: true
+    name: opic-net
+
+volumes:
+  k8smanager-ref-data:
