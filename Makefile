@@ -6,7 +6,8 @@ GOOSE := go run github.com/pressly/goose/v3/cmd/goose
 
 .PHONY: setup dev build test lint clean frontend-install frontend-build \
         migrate-up migrate-status migrate-down migrate-create \
-        compose-up compose-down compose-logs docker-build
+        compose-up compose-down compose-logs docker-build \
+        image-prepare image-build image-push
 
 setup: ## 初始化:下载依赖 + 复制 .env
 	go mod download
@@ -94,3 +95,32 @@ deploy-prod: ## 同步源码到生产构建并拉起（实测流程：服务器 
 
 deploy-prod-down: ## 停止生产 techbase 栈
 	ssh $(PROD_HOST) "cd $(PROD_DIR) && docker compose down"
+
+# ---- HA-INFRA 发布镜像：无外网构建路径 ----
+# 节点拉不到 docker.io 的 golang 基础镜像，因此先在本地交叉编译静态二进制，
+# 再用节点已有的 alpine:3.20 打包。镜像名与现网 compose 的后端 IMAGE_PREFIX 对应。
+REGISTRY      ?= registry.opic-dev.ccoe.tech
+IMAGE_PROJECT ?= opic
+IMAGE_NAME    ?= opic-k8smanager
+IMAGE_TAG     ?= $(shell git rev-parse --short HEAD)
+BUILD_HOST    ?= root@55.32.170.133
+BUILD_ROOT    ?= /opt/opic/build
+RELEASE_DIR   ?= .release
+
+image-prepare: ## 交叉编译 linux/amd64 静态二进制并打发布包
+	rm -rf $(RELEASE_DIR)
+	mkdir -p $(RELEASE_DIR)
+	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -o $(RELEASE_DIR)/techbase ./cmd/techbase
+	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -o $(RELEASE_DIR)/mcpserver ./cmd/mcpserver
+	cp -a configs models migrations $(RELEASE_DIR)/
+	cp Dockerfile.release $(RELEASE_DIR)/Dockerfile
+	tar czf /tmp/$(IMAGE_NAME)-$(IMAGE_TAG).tar.gz -C $(RELEASE_DIR) .
+	@echo "发布包: /tmp/$(IMAGE_NAME)-$(IMAGE_TAG).tar.gz"
+
+image-build: image-prepare ## 上传发布包并在 HA-INFRA 节点构建镜像
+	scp /tmp/$(IMAGE_NAME)-$(IMAGE_TAG).tar.gz $(BUILD_HOST):$(BUILD_ROOT)/
+	ssh $(BUILD_HOST) "cd $(BUILD_ROOT) && rm -rf $(IMAGE_NAME)-src-$(IMAGE_TAG) && mkdir -p $(IMAGE_NAME)-src-$(IMAGE_TAG) && tar xzf $(IMAGE_NAME)-$(IMAGE_TAG).tar.gz -C $(IMAGE_NAME)-src-$(IMAGE_TAG) && docker build -t $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_NAME):$(IMAGE_TAG) $(IMAGE_NAME)-src-$(IMAGE_TAG)"
+
+image-push: image-build ## 构建并推送镜像到私有仓库（同时打 latest）
+	ssh $(BUILD_HOST) "docker push $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_NAME):$(IMAGE_TAG) && docker tag $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_NAME):$(IMAGE_TAG) $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_NAME):latest && docker push $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_NAME):latest"
+	@echo "已推送: $(REGISTRY)/$(IMAGE_PROJECT)/$(IMAGE_NAME):$(IMAGE_TAG) 与 :latest"

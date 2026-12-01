@@ -3,6 +3,7 @@
 /techbase
 /go-techbase
 k8s-corpus
+.release/
 *.log
 log/
 data/
