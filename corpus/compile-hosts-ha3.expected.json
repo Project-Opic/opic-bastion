@@ -1,0 +1,6 @@
+{
+  "case": "compile-hosts-ha3",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"# 合成 inventory 模板，仅用于测试\\n[etcd]\\n10.0.0.11 ansible_ssh_common_args='-o StrictHostKeyChecking=no'\\n10.0.0.12 ansible_ssh_common_args='-o StrictHostKeyChecking=no'\\n10.0.0.13 ansible_ssh_common_args='-o StrictHostKeyChecking=no'\\n# 示例主机行，平台会替换掉\\n\\n[kube_master]\\n10.0.0.11 ansible_ssh_common_args='-o StrictHostKeyChecking=no' k8s_nodename='master-01'\\n10.0.0.12 ansible_ssh_common_args='-o StrictHostKeyChecking=no' k8s_nodename='master-02'\\n10.0.0.13 ansible_ssh_common_args='-o StrictHostKeyChecking=no' k8s_nodename='master-03'\\n\\n[kube_node]\\n\\n[ex_lb]\\n\\n[all:vars]\\nSECURE_PORT=\\\"6443\\\"\\nCONTAINER_RUNTIME=\\\"docker\\\"\\nCLUSTER_NETWORK=\\\"calico\\\"\\nPROXY_MODE=\\\"iptables\\\"\\nSERVICE_CIDR=\\\"10.68.0.0/16\\\"\\nCLUSTER_CIDR=\\\"172.20.0.0/16\\\"\\n# 这两行照抄真实模板（example/hosts.multi-node 第 66、68 行）：平台会改写 base_dir，\\n# 而 roles 靠 {{ base_dir }}/bin 从控制机取 kubelet 等文件，夹具里少了它就测不到这件事。\\nbin_dir=\\\"/opt/kube/bin\\\"\\nbase_dir=\\\"<kubeasz_root>\\\"\\n\"}\n",
+  "stderr": ""
+}

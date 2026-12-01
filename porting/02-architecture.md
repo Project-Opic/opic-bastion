@@ -60,19 +60,31 @@ internal/infra/*           ← 基础设施：K8s API / SSH / OSS / 部署执行
 
 | 冲突点 | A 层（底座） | B 层（k8smanager） | 本工程取舍 | 差异编号 |
 |---|---|---|---|---|
-| 响应包络 | `returnInfo` + `SUC0000`，HTTP 200 | DRF 自带 JSON，HTTP 语义码 | 保持 A 包络；B 的错误文案进 `errorMsg` | C 系列待登记 |
-| 路由前缀 | `/api` | `/api/v1` | `/api/v1` 并存挂 K8s 域，底座 `/api` 不动 | C 系列待登记 |
-| 权限 | 底座 RBAC 权限码 | 菜单/页面/按钮三级树 | 两码 `system:k8s:query/manage`（D-03） | C 系列待登记 |
-| 数据库 | PostgreSQL 16 | SQLite 3（WAL） | PostgreSQL，SQLite 语义差异逐条入账 | E 系列待登记 |
-| 时间 | 底座本地时区（C 分支 ADR-03 改 UTC） | Django 本地时区 | 统一 UTC，B 层展示层按浏览器时区格式化 | C 系列待登记 |
+| 响应包络 | `returnInfo` + `SUC0000`，HTTP 200 | DRF 自带 JSON，HTTP 语义码 | 保持 A 包络；B 的错误文案进 `errorMsg` | C003 |
+| 路由前缀 | `/api` | `/api/v1` | `/api/v1` 并存挂 K8s 域，底座 `/api` 不动 | C003 |
+| 权限 | 底座 RBAC 权限码 | 菜单/页面/按钮三级树 | 两码 `system:k8s:query/manage`（D-03） | C004 |
+| 数据库 | PostgreSQL 16 | SQLite 3（WAL） | PostgreSQL，SQLite 语义差异逐条入账 | E001 |
+| 时间 | 底座本地时区（C 分支 ADR-03 改 UTC） | Django 本地时区 | 统一 UTC，B 层展示层按浏览器时区格式化 | E001 |
 | 加密 | 底座 JWT / 敏感字段通用处理 | **kubeconfig 凭据实为 Fernet**（SECRET_KEY + LEGACY 回退，解密失败静默空串）；SM4-CBC+SM3-HMAC 只用于 ops 敏感字段与机器密码 | 两套并存、不混用；Fernet 旧 key 解密链与静默空串行为原样保留 | C001 |
-| 审计 | `audit_logs` 平台操作 | `k8s_audit` 集群运维操作 | 两张表并存，各自口径不变，报表层合并 | C 系列待登记 |
-| 命令执行 | 底座无 | paramiko SSH + kubeasz/Ansible | `DeploymentRunner` + `StreamTransport` 接缝 | E 系列待登记 |
+| 审计 | `audit_logs` 平台操作 | `k8s_audit` 集群运维操作 | 两张表并存，各自口径不变，报表层合并 | M10 落地时登记 |
+| 命令执行 | 底座无 | paramiko SSH + kubeasz/Ansible | `DeploymentRunner` + `StreamTransport` 接缝 | M5 通道层落地时登记 |
 
 ## 5. 待验证事项（进入阶段 3 前必须关闭）
 
-- [ ] 底座 `go build ./...` 与 `go test ./...` 通过（正在跑）
-- [ ] 底座前端 `npm run build` 通过（正在跑）
-- [ ] DRF router 注册的真实端点数盘点（94 个 `path()` 声明之外还有 ViewSet）
-- [ ] 1919 个测试方法的分层归类：领域规则 / API 契约 / 外部依赖
-- [ ] k8smanager 是否可在本机起 SQLite 版服务录差分语料（依赖 Python 3.12 + 16 个 pip 包）
+- [x] 底座 `go build ./...` 与 `go test ./...` 通过（2026-11-30 实测；本轮 2026-12-01 复跑仍全绿）
+- [x] 底座前端 `npm run build` 通过（2026-11-30 实测；本轮复跑 1.04s）
+- [x] DRF router 注册的真实端点数盘点：120 条 `path()` + 22 个 DRF router 注册 + 37 个 `@action`
+- [ ] 1919 个测试方法的分层归类：领域规则 / API 契约 / 外部依赖（已按 app 分档，见 `01-baseline.md` §1；逐个方法的归类未做）
+- [x] 参照侧可离线跑：不跑 `django.setup()`，只 `settings.configure()` 三个部署路径，无需数据库/Redis 即可录差分语料
+
+## 6. 编译内核的接缝取舍（2026-12-01 补记）
+
+`internal/service/k8s/compiler.go` 是本工程第一个**纯函数业务层**，它的接缝处理与上表有出入，理由如下：
+
+| 事项 | 一般规则 | 编译内核的做法 | 理由 |
+|---|---|---|---|
+| 文件系统 | 环境接缝 `FS Read/Write`，测试注入内存 FS | 直接 `os.ReadFile`/`os.WriteFile`/`os.Stat`；仅 `ValidateRendered` 的「解释器是否存在」一项做成 `exists func(string) bool` 入参 | 真实 FS 在 `t.TempDir()` 下已是隔离且廉价的，再套一层内存 FS 只会让「落盘权限 0600」「目录是否真被创建」这两条本该被测的东西变成测桩。唯一需要脚本化的是「远端有没有 python」——它本来就是外部世界的判断，所以做成入参 |
+| 错误 | 服务层返回 `(result, *BizError)` | 返回 `error`，实际值是 `*CompileError`（携带可直接展示的中文文案），用 `AsCompileError` 判别 | 编译失败不是「业务错误码」，是「任务级失败的原因文本」，最终由 M5 的任务状态承载；硬套 `BizError` 会让 100+ 条本要逐字对齐的中文文案被错误码压缩成一条 |
+| 依赖方向 | service 不得 import infra | 零 import：只依赖 stdlib + `gopkg.in/yaml.v3` | 它不知道 K8s、不知道 SSH、不知道 OSS、不知道数据库，因此可以整段在内存里跑完 |
+| 路由 | 新增能力必须挂 `/api/v1` | **暂不挂**，无 handler 调用 | 先钉语义内核，再接通道层；见 `00-scope.md` 的完成度说明 |
+

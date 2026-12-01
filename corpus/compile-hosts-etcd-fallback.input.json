@@ -1,0 +1,51 @@
+{
+  "payload": {
+    "op": "render_hosts",
+    "spec": {
+      "cluster_slug": "demo",
+      "topology_mode": "ha",
+      "node_naming": "auto",
+      "api_server_port": 6443,
+      "runtime": "docker",
+      "cni_plugin": "calico",
+      "kube_proxy_mode": "iptables",
+      "service_cidr": "10.68.0.0/16",
+      "pod_cidr": "172.20.0.0/16",
+      "lb_mode": "none",
+      "lb_vip": "",
+      "metrics_server": false,
+      "nginx_ingress": false,
+      "cert_validity_enabled": false,
+      "ca_validity_years": 0,
+      "cert_validity_years": 0,
+      "data_dir_enabled": false,
+      "data_dir": "",
+      "kubernetes_version": "1.29",
+      "kubeasz_version": "3.6.7"
+    },
+    "nodes": [
+      {
+        "id": 1,
+        "ip_address": "10.0.0.11",
+        "roles": [
+          "master"
+        ]
+      },
+      {
+        "id": 2,
+        "ip_address": "10.0.0.12",
+        "roles": [
+          "master"
+        ]
+      },
+      {
+        "id": 3,
+        "ip_address": "10.0.0.13",
+        "roles": [
+          "node"
+        ]
+      }
+    ]
+  },
+  "note": "没有 etcd 角色：etcd 段由 master 地址兜底填充"
+}

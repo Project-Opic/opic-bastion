@@ -1,0 +1,6 @@
+{
+  "case": "compile-config-residual",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"config.yml 里仍有未替换的占位符：__weird_ver__。kubeasz 版本的模板变量与平台内置的映射表不一致，请更新平台后再部署。\"}}\n",
+  "stderr": ""
+}

@@ -1,0 +1,29 @@
+# 合成 inventory 模板，仅用于测试
+[etcd]
+# 示例主机行，平台会替换掉
+192.168.1.1
+
+[kube_master]
+192.168.1.1
+
+[kube_node]
+192.168.1.1
+
+[ex_lb]
+# 逐字照抄真实模板（example/hosts.multi-node 的 [ex_lb] 段）：两行都被注释掉，主机行上带着
+# LB_ROLE/EX_APISERVER_VIP/EX_APISERVER_PORT 三个 host var。平台渲染时会连这两行注释一起
+# 丢掉，换成这个集群自己的一主一备（未启用外部负载均衡时该段为空）。
+#192.168.1.6 LB_ROLE=backup EX_APISERVER_VIP=192.168.1.250 EX_APISERVER_PORT=8443
+#192.168.1.7 LB_ROLE=master EX_APISERVER_VIP=192.168.1.250 EX_APISERVER_PORT=8443
+
+[all:vars]
+SECURE_PORT="6443"
+CONTAINER_RUNTIME="docker"
+CLUSTER_NETWORK="flannel"
+PROXY_MODE="iptables"
+SERVICE_CIDR="10.68.0.0/16"
+CLUSTER_CIDR="172.20.0.0/16"
+# 这两行照抄真实模板（example/hosts.multi-node 第 66、68 行）：平台会改写 base_dir，
+# 而 roles 靠 {{ base_dir }}/bin 从控制机取 kubelet 等文件，夹具里少了它就测不到这件事。
+bin_dir="/opt/kube/bin"
+base_dir="/etc/kubeasz"

@@ -1,0 +1,6 @@
+{
+  "case": "compile-layout-missing",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"kubeasz 工作区结构不完整，缺少：example/hosts.allinone。请重新准备制品后再部署。\"}}\n",
+  "stderr": ""
+}

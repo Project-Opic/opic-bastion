@@ -1,0 +1,6 @@
+{
+  "case": "compile-lb-self-vip-loopback",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"负载均衡 VIP「127.0.0.1」不能是环回、组播、未指定或链路本地地址。\"}}\n",
+  "stderr": ""
+}

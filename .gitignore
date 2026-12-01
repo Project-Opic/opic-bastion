@@ -1,6 +1,7 @@
 # opic-techbase 构建产物与运行时
 techbase
 go-techbase
+k8s-corpus
 *.log
 log/
 data/

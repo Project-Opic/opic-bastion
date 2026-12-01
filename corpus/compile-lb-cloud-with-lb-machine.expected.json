@@ -1,0 +1,6 @@
+{
+  "case": "compile-lb-cloud-with-lb-machine",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"云内网负载均衡不需要（也不允许）负载均衡机器：10.0.0.101 上不会被安装任何东西。请在第 2 步去掉该机器，改为在云控制台上把三台 master 的地址配成后端。\"}}\n",
+  "stderr": ""
+}

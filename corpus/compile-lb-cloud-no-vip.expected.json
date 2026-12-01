@@ -1,0 +1,6 @@
+{
+  "case": "compile-lb-cloud-no-vip",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"选择了云内网负载均衡但没有填写云内网负载均衡地址，请在第 2 步「组件配置」里手工指定云负载均衡器的地址。\"}}\n",
+  "stderr": ""
+}

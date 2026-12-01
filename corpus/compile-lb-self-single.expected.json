@@ -1,0 +1,6 @@
+{
+  "case": "compile-lb-self-single",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"外部负载均衡至少需要 2 台机器（一主一备），当前只有 1 台：keepalived 走 unicast，单台没有 VRRP 对端，VIP 起不来。\"}}\n",
+  "stderr": ""
+}

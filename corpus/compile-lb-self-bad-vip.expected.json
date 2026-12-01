@@ -1,0 +1,6 @@
+{
+  "case": "compile-lb-self-bad-vip",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"负载均衡 VIP「10.0.0」不是合法的 IPv4 地址。\"}}\n",
+  "stderr": ""
+}

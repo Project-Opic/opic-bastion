@@ -1,0 +1,6 @@
+{
+  "case": "compile-lb-cloud-in-pod-cidr",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"云内网负载均衡地址「172.20.5.9」落在容器网络 172.20.0.0/16 里，会与集群内部地址冲突，请换一个集群网段之外的地址。\"}}\n",
+  "stderr": ""
+}

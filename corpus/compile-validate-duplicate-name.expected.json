@@ -1,0 +1,6 @@
+{
+  "case": "compile-validate-duplicate-name",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"节点名「master-01」同时落在 10.0.0.11 与 10.0.0.12 两台机器上，请为每台机器指定不同的节点名。\"}}\n",
+  "stderr": ""
+}

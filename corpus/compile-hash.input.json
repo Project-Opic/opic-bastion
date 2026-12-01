@@ -1,0 +1,8 @@
+{
+  "payload": {
+    "op": "hash",
+    "hosts": "[kube_master]\n10.0.0.11\n",
+    "config": "K8S_VER: \"1.29.4\"\n"
+  },
+  "note": "归并哈希：hosts\\x00config 的 SHA-256（分隔符不可省，否则拼接歧义）"
+}

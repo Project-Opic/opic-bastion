@@ -1,0 +1,6 @@
+{
+  "case": "compile-hosts-no-master",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"节点清单里没有任何 master 节点，无法生成集群配置。\"}}\n",
+  "stderr": ""
+}

@@ -1,0 +1,6 @@
+{
+  "case": "compile-hash",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"97cf92b1686777bfbc127a108f19ab82cba147a6202f1cd5272e1cd97d43df1f\"}\n",
+  "stderr": ""
+}

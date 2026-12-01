@@ -1,0 +1,6 @@
+{
+  "case": "compile-config-basic",
+  "exit_code": 0,
+  "stdout": "{\"value\": \"# 合成 config.yml 模板，仅用于测试\\nK8S_VER: \\\"1.29.4\\\"\\nCLUSTER_NAME: \\\"demo\\\"\\nCONTEXT_NAME: \\\"context-{{ CLUSTER_NAME }}\\\"\\nINSTALL_SOURCE: \\\"online\\\"\\nCLUSTER_NETWORK: \\\"v0.3.0\\\"\\nSECURE_PORT: \\\"6443\\\"\\nmetricsserver_install: \\\"no\\\"\\ningress_nginx_install: \\\"no\\\"\\n# 逐字照抄真实模板（example/config.yml 第 88 行起）：这是一个**列表**，后面跟着示例地址\\n# 和被注释掉的条目。平台会整块替换掉它，夹具少了这一段就测不到「示例地址有没有被清掉」。\\nMASTER_CERT_HOSTS:\\n  - \\\"10.0.0.11\\\"\\n  - \\\"10.0.0.12\\\"\\n  - \\\"10.0.0.13\\\"\\nCA_EXPIRY: \\\"876000h\\\"\\nCERT_EXPIRY: \\\"438000h\\\"\\nETCD_DATA_DIR: \\\"/var/lib/etcd\\\"\\nCONTAINERD_STORAGE_DIR: \\\"/var/lib/containerd\\\"\\nCONTAINERD_ROOT_DIR: \\\"/var/lib/containerd\\\"\\nKUBELET_ROOT_DIR: \\\"/var/lib/kubelet\\\"\\n# v0.2.0\\n# v0.3.0\\n# v0.4.0\\n# v0.5.0\\n# v0.6.0\\n# v0.7.0\\n# v0.8.0\\n# v0.9.0\\n# v0.10.0\\n# v0.11.0\\n# v0.12.0\\n# v0.13.0\\n# v0.14.0\\n# v0.15.0\\n# v0.16.0\\n# v0.17.0\\n# v0.18.0\\n# v0.19.0\\n# v0.20.0\\n# v0.21.0\\n# v0.22.0\\n# v0.23.0\\n\"}\n",
+  "stderr": ""
+}

@@ -1,0 +1,6 @@
+{
+  "case": "compile-lb-self-no-vip",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"启用了外部负载均衡但没有填写 VIP，请在第 2 步「组件配置」里手工指定一个内网地址。\"}}\n",
+  "stderr": ""
+}

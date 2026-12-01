@@ -1,0 +1,6 @@
+{
+  "case": "compile-hosts-manual-name-invalid",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"节点 10.0.0.11 的节点名「master_01」不合法：只能包含小写字母、数字、- 和 .，且必须以字母数字开头和结尾。\"}}\n",
+  "stderr": ""
+}

@@ -1,0 +1,6 @@
+{
+  "case": "compile-lb-self-vip-taken",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"负载均衡 VIP「10.0.0.13」与集群中某台机器已有的地址相同，请换一个空闲地址。\"}}\n",
+  "stderr": ""
+}

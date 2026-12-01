@@ -1,0 +1,6 @@
+{
+  "case": "compile-validate-ok",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"ok\": true}}\n",
+  "stderr": ""
+}

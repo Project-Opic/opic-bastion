@@ -1,0 +1,6 @@
+{
+  "case": "compile-no-nodes",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"部署任务没有任何目标节点，无法生成集群配置。\"}}\n",
+  "stderr": ""
+}

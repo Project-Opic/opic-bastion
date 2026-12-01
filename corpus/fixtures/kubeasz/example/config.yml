@@ -1,0 +1,43 @@
+# 合成 config.yml 模板，仅用于测试
+K8S_VER: "__k8s_ver__"
+CLUSTER_NAME: "_cluster_name_"
+CONTEXT_NAME: "context-{ CLUSTER_NAME }"
+INSTALL_SOURCE: "online"
+CLUSTER_NETWORK: "__calico__"
+SECURE_PORT: "6443"
+metricsserver_install: "no"
+ingress_nginx_install: "no"
+# 逐字照抄真实模板（example/config.yml 第 88 行起）：这是一个**列表**，后面跟着示例地址
+# 和被注释掉的条目。平台会整块替换掉它，夹具少了这一段就测不到「示例地址有没有被清掉」。
+MASTER_CERT_HOSTS:
+  - "10.1.1.1"
+  - "k8s.easzlab.io"
+  #- "www.test.com"
+CA_EXPIRY: "876000h"
+CERT_EXPIRY: "438000h"
+ETCD_DATA_DIR: "/var/lib/etcd"
+CONTAINERD_STORAGE_DIR: "/var/lib/containerd"
+CONTAINERD_ROOT_DIR: "/var/lib/containerd"
+KUBELET_ROOT_DIR: "/var/lib/kubelet"
+# __flannel__
+# __calico__
+# __cilium__
+# __headlamp__
+# __higress__
+# __kube_ovn__
+# __kube_router__
+# __coredns__
+# __pause__
+# __dns_node_cache__
+# __dashboard__
+# __local_path_provisioner__
+# __nfs_provisioner__
+# __node_problem_detector__
+# __openebs_ver__
+# __prom_chart__
+# __minio_chart__
+# __kubeapps_chart__
+# __kubeblocks_ver__
+# __ingress_nginx_ver__
+# __harbor__
+# __metrics__

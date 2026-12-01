@@ -1,0 +1,6 @@
+{
+  "case": "compile-node-names-cross-section",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"10.0.0.11\": \"master-01\", \"10.0.0.12\": \"master-02\", \"10.0.0.13\": \"worker-02\", \"10.0.0.14\": \"worker-03\"}}\n",
+  "stderr": ""
+}

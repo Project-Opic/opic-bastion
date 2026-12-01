@@ -1,0 +1,6 @@
+{
+  "case": "compile-config-missing-vars",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"kubeasz 的 ezdown 里缺少组件版本变量：__flannel__(flannelVer)、__calico__(calicoVer)、__cilium__(ciliumVer)、__headlamp__(headlampVer)、__higress__(higressVer)、__kube_ovn__(kubeOvnVer)、__kube_router__(kubeRouterVer)、__coredns__(corednsVer)、__pause__(pauseVer)、__dns_node_cache__(dnsNodeCacheVer)、__dashboard__(dashboardVer)、__local_path_provisioner__(localpathProvisionerVer)、__nfs_provisioner__(nfsProvisionerVer)、__node_problem_detector__(nodeProblemDetectorVer)、__openebs_ver__(openebsVer)、__prom_chart__(promChartVer)、__minio_chart__(minioOperatorVer)、__kubeapps_chart__(kubeappsVer)、__kubeblocks_ver__(kubeblocksVer)、__ingress_nginx_ver__(ingressNginxVer)、__harbor__(HARBOR_VER)、__metrics__(metricsVer)。制品可能不完整，请重新同步后再部署。\"}}\n",
+  "stderr": ""
+}

@@ -1,0 +1,55 @@
+{
+  "payload": {
+    "op": "render_config",
+    "spec": {
+      "cluster_slug": "demo",
+      "topology_mode": "ha",
+      "node_naming": "auto",
+      "api_server_port": 6443,
+      "runtime": "docker",
+      "cni_plugin": "calico",
+      "kube_proxy_mode": "iptables",
+      "service_cidr": "10.68.0.0/16",
+      "pod_cidr": "172.20.0.0/16",
+      "lb_mode": "none",
+      "lb_vip": "",
+      "metrics_server": false,
+      "nginx_ingress": false,
+      "cert_validity_enabled": false,
+      "ca_validity_years": 0,
+      "cert_validity_years": 0,
+      "data_dir_enabled": false,
+      "data_dir": "",
+      "kubernetes_version": "1.29",
+      "kubeasz_version": "3.6.7"
+    },
+    "nodes": [
+      {
+        "id": 1,
+        "ip_address": "10.0.0.11",
+        "roles": [
+          "master",
+          "etcd"
+        ]
+      },
+      {
+        "id": 2,
+        "ip_address": "10.0.0.12",
+        "roles": [
+          "master",
+          "etcd"
+        ]
+      },
+      {
+        "id": 3,
+        "ip_address": "10.0.0.13",
+        "roles": [
+          "master",
+          "etcd"
+        ]
+      }
+    ],
+    "config_template_suffix": "WEIRD: \"__weird_ver__\"\n"
+  },
+  "note": "模板里有映射表覆盖不到的占位符：残留检查必须报错"
+}

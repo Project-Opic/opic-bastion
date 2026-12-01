@@ -1,0 +1,6 @@
+{
+  "case": "compile-validate-role-mismatch",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"节点 10.0.0.21 出现在 inventory 的 [kube_master] 段里，但它的角色里没有 master。\"}}\n",
+  "stderr": ""
+}

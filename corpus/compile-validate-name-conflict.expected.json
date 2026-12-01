@@ -1,0 +1,6 @@
+{
+  "case": "compile-validate-name-conflict",
+  "exit_code": 0,
+  "stdout": "{\"value\": {\"error\": \"节点 10.0.0.12 的角色包含 etcd，但没有出现在 inventory 的 [etcd] 段里。\"}}\n",
+  "stderr": ""
+}

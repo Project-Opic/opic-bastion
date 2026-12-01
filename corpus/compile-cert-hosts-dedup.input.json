@@ -1,0 +1,50 @@
+{
+  "payload": {
+    "op": "cert_hosts",
+    "spec": {
+      "cluster_slug": "demo",
+      "topology_mode": "ha",
+      "node_naming": "auto",
+      "api_server_port": 6443,
+      "runtime": "docker",
+      "cni_plugin": "calico",
+      "kube_proxy_mode": "iptables",
+      "service_cidr": "10.68.0.0/16",
+      "pod_cidr": "172.20.0.0/16",
+      "lb_mode": "self",
+      "lb_vip": "10.0.0.100",
+      "metrics_server": false,
+      "nginx_ingress": false,
+      "cert_validity_enabled": false,
+      "ca_validity_years": 0,
+      "cert_validity_years": 0,
+      "data_dir_enabled": false,
+      "data_dir": "",
+      "kubernetes_version": "1.29",
+      "kubeasz_version": "3.6.7"
+    },
+    "nodes": [
+      {
+        "id": 1,
+        "ip_address": "203.0.113.11",
+        "roles": [
+          "master"
+        ],
+        "cluster_ip": "10.0.0.11"
+      },
+      {
+        "id": 2,
+        "ip_address": "10.0.0.12",
+        "roles": [
+          "master"
+        ]
+      }
+    ],
+    "extra_hosts": [
+      "10.0.0.100",
+      "10.0.0.11",
+      ""
+    ]
+  },
+  "note": "证书 SAN：逐台先填的地址后网卡地址，额外地址追加，去重保序"
+}

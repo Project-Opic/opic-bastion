@@ -5,6 +5,7 @@ package main
 import (
 	"encoding/json"
 	"errors"
+	"io"
 	"os"
 
 	svc "gitcode.com/opic-ontology/opic-techbase/internal/service/k8s"
@@ -20,8 +21,19 @@ type request struct {
 }
 
 func main() {
+	raw, _ := io.ReadAll(os.Stdin)
+	// 编译内核用例走 compile.go（同一份 payload，不同 op 集合）。
+	var probe struct {
+		Op string `json:"op"`
+	}
+	_ = json.Unmarshal(raw, &probe)
+	if isCompileOp(probe.Op) {
+		runCompile(raw)
+		return
+	}
+
 	var req request
-	_ = json.NewDecoder(os.Stdin).Decode(&req)
+	_ = json.Unmarshal(raw, &req)
 	var value any
 	switch req.Op {
 	case "encrypt":
