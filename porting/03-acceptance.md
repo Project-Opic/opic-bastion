@@ -68,11 +68,12 @@
 ### 部署过程
 | 项 | 结果 |
 |---|---|
-| 镜像 | `registry.opic-dev.ccoe.tech/opic/techbase:27c0587`（`ea2071b68559`） |
-| 构建方式 | 远端无法拉 `golang:1.27-alpine`（docker.io 超时），改本地交叉编译 linux/amd64 静态二进制 + 现成 `alpine:3.20` 构建，与现网既有模式一致 |
-| 回滚点 | 完整目录备份 `/opt/opic/backups/opic-techbase-pre-k8smgr-20261201-1425.tar.gz`（16 MB，含 .env，0600）；旧镜像 `techbase:4be68a8` / `rollback-20261103` 保留 |
-| 数据库 | 同 schema `otechbase`，goose 由 11 自动升到 **13**（新增 `biz_k8s_version_mapping`、`biz_k8s_cluster` 等 K8s 表） |
-| 容器 | `opic-techbase-app`、`opic-techbase-mcp` 已切新镜像；`opic-techbase-frontend` 保持未变 |
+| 最终镜像 | `registry.opic-dev.ccoe.tech/opic/opic-k8smanager:8303e3c` 与 `:latest`（`fe786c60a580`，digest `sha256:cd72e0a4…`） |
+| 构建方式 | 远端无法拉 `golang:1.27-alpine`（docker.io 超时），改为**本地交叉编译 linux/amd64 静态二进制 + 节点现成 `alpine:3.20` 打包**；流程已固化为 `Dockerfile.release` + `make image-push`（提交 `8303e3c`），可在任意有 Go 工具链的机器复现 |
+| 私有仓库 | 已推送到 `registry.opic-dev.ccoe.tech/opic/opic-k8smanager`；仓库 API 确认 tag 为 `8303e3c`、`latest`；删除本地 tag 后重新 `docker pull` 成功且 digest 与推送一致 |
+| 回滚点 | 完整目录备份 `/opt/opic/backups/opic-techbase-pre-k8smgr-20261201-1425.tar.gz`（16 MB，含 .env，0600）；切换前 `.env` 另存 `.env.pre-registry-8303e3c`；旧镜像 `techbase:4be68a8` / `rollback-20261103` 保留 |
+| 数据库 | 同 schema `otechbase`，goose 由 11 自动升到 **13**（应用日志 `[store] goose 迁移就绪, 当前版本 13`；新增 `biz_k8s_version_mapping`、`biz_k8s_cluster` 等 K8s 表） |
+| 容器 | `opic-techbase-app`、`opic-techbase-mcp` 已切私有仓库镜像；`opic-techbase-frontend` 保持 `techbase-frontend:latest` 未变（override 中独立写死，不受 `IMAGE_PREFIX` 变更影响） |
 
 ### 验证结果
 | 项 | 结果 |
@@ -81,9 +82,10 @@
 | 未登录拦截 | 5 个新增 `/api/v1` 路由均返回 401 + `SYS9101`（证明路由已注册、鉴权生效） |
 | 带会话读取 | `/api/auth/info` 与 7 个新接口全部 200 + `SUC0000`，字段形状正确（list/total/page/size；summary；certificates） |
 | 写链路 CRUD | 版本基线 POST→GET→PUT→DELETE→GET 全 200，测试数据已清理，列表回到空 |
-| 迁移竞态 | 首轮两进程并发迁移触发 `pg_type_typname_nsp_index` 冲突（E002），app 靠 restart 自愈；已加 `depends_on: service_healthy` 顺序约束，重建后无新 fatal |
+| 迁移竞态 | 首轮两进程并发迁移触发 `pg_type_typname_nsp_index` 冲突（E002），app 靠 restart 自愈；已加 `depends_on: service_healthy` 顺序约束，切换镜像后 app 先 healthy、mcp 后启动，两者均 healthy 且无新 fatal |
+| 启动日志 | 新镜像下 app 最近 120 行无 `fatal`/`panic`/`error` |
 
-> 验证用令牌由现网 `JWT_SECRET` 按服务端同一 HS256 claims 结构在服务器本机签发，凭据未出机器、未入日志、未入库。
+> 验证用令牌由现网 `JWT_SECRET` 按服务端同一 HS256 claims 结构在服务器本机签发，凭据未出机器、未入日志、未入库。134 节点未配置仓库登录，跨节点 pull 返回 `unauthorized`，属节点凭据配置问题，不影响 133 上的部署与仓库交付。
 
 ## 已知差异
 
