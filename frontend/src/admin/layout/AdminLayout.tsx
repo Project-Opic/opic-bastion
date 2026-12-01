@@ -146,15 +146,8 @@ function buildMenuDefs(hasSystem: boolean, hasFlow: boolean): AdminMenuDef[] {
         { key: '/admin/isolation', label: '隔离信息', icon: <PartitionOutlined /> },
       ],
     })
-    defs.push({
-      key: 'dir-k8s',
-      label: 'K8s 运维',
-      icon: <CloudServerOutlined />,
-      children: [
-        { key: '/admin/k8s/clusters', label: '集群接入', icon: <CloudServerOutlined /> },
-        { key: '/admin/k8s/baselines', label: '版本基线', icon: <CheckSquareOutlined /> },
-      ],
-    })
+    // K8s 运维已于 2026-12 调整到用户工作台（layouts/UserLayout.tsx 的 WORKBENCH_K8S_MENU），
+    // 管理控制台不再重复展示；/admin/k8s/* 路由仍保留，旧链接不会 404。
     defs.push({
       key: 'dir-biz',
       label: '业务管理',

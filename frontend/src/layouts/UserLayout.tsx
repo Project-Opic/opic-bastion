@@ -36,6 +36,7 @@ import {
   RobotOutlined,
   CommentOutlined,
   DoubleRightOutlined,
+  CloudServerOutlined,
 } from '@ant-design/icons'
 import { useSelector } from 'react-redux'
 import { authApi, type MenuItem } from '../api/auth'
@@ -119,6 +120,28 @@ function buildMenuItems(menus: MenuItem[]): AntdMenuItem[] {
   })
 }
 
+/**
+ * 用户工作台固定菜单：K8s 运维。
+ *
+ * 该分组不在后端 menus 里（菜单种子只覆盖底座业务菜单），原先是硬编码在管理控制台的；
+ * 2026-12 按要求调整到用户工作台，路径同步改为 /k8s/*（/admin/k8s/* 旧路径保留兼容）。
+ */
+const WORKBENCH_K8S_MENU: AntdMenuItem = {
+  key: 'dir-k8s-workbench',
+  icon: <CloudServerOutlined />,
+  label: 'K8s 运维',
+  children: [
+    { key: '/k8s/clusters', icon: <CloudServerOutlined />, label: '集群接入' },
+    { key: '/k8s/baselines', icon: <CheckSquareOutlined />, label: '版本基线' },
+  ],
+}
+
+/** 工作台固定菜单的页签标题（不在后端 menus 的 labelMap 里） */
+const WORKBENCH_FIXED_LABELS: Record<string, string> = {
+  '/k8s/clusters': '集群接入',
+  '/k8s/baselines': '版本基线',
+}
+
 function collectLabels(menus: MenuItem[], map: Map<string, string>) {
   for (const m of menus) {
     if (m.path) map.set(m.path, m.name)
@@ -162,6 +185,7 @@ function WorkbenchShell() {
 
   const pathLabel = (path: string): string => {
     if (labelMap.has(path)) return labelMap.get(path)!
+    if (WORKBENCH_FIXED_LABELS[path]) return WORKBENCH_FIXED_LABELS[path]
     if (path.startsWith('/flow/designer/')) return '流程设计'
     return path
   }
@@ -228,7 +252,10 @@ function WorkbenchShell() {
     },
   ]
 
-  const menuItems = useMemo(() => buildMenuItems(filterWorkbenchMenus(menus)), [menus])
+  const menuItems = useMemo(
+    () => [...buildMenuItems(filterWorkbenchMenus(menus)), WORKBENCH_K8S_MENU],
+    [menus],
+  )
 
   // 当前选中菜单(设计器页面高亮流程定义)
   const selectedKey = location.pathname.startsWith('/flow/designer/')

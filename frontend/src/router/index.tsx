@@ -164,6 +164,9 @@ export default function AppRoutes() {
         <Route path="workbench/todo" element={<Todo />} />
         <Route path="workbench/done" element={<Done />} />
         <Route path="workbench/requested" element={<Requested />} />
+        {/* K8s 运维：菜单挂用户工作台（2026-12 调整）；/admin/k8s/* 旧路径保留兼容 */}
+        <Route path="k8s/clusters" element={<ClusterList />} />
+        <Route path="k8s/baselines" element={<BaselineList />} />
       </Route>
 
       {/* 管理控制台(玻璃主题):/admin/* */}
