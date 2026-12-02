@@ -11,7 +11,7 @@ import (
 // VersionList GET /api/v1/version-baselines
 func VersionList(c *gin.Context) {
 	page, size := common.PageOf(c)
-	rows, err := svc.VersionList(page, size)
+	rows, err := svc.VersionList(page, size, c.Query("q"))
 	if err != nil {
 		common.FailJSON(c, err)
 		return
@@ -62,7 +62,7 @@ func VersionDelete(c *gin.Context) {
 // OSList GET /api/v1/os-systems
 func OSList(c *gin.Context) {
 	page, size := common.PageOf(c)
-	rows, err := svc.OSList(page, size)
+	rows, err := svc.OSList(page, size, c.Query("q"))
 	if err != nil {
 		common.FailJSON(c, err)
 		return

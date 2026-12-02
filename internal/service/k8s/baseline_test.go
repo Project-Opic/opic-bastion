@@ -172,3 +172,51 @@ func TestVersionDuplicateMessage(t *testing.T) {
 		t.Fatalf("版本重复文案不符: %v", err)
 	}
 }
+
+// pgx 对 bigint[] 返回 PG 文本形式；归一化后必须是 []int64，否则前端拿到的是字符串。
+func TestInt64SliceOfPGTextForm(t *testing.T) {
+	cases := []struct {
+		in   any
+		want []int64
+	}{
+		{"{2,3,4}", []int64{2, 3, 4}},
+		{"{}", []int64{}},
+		{" {10} ", []int64{10}},
+		{[]int64{5, 6}, []int64{5, 6}},
+		{[]any{float64(7), int32(8)}, []int64{7, 8}},
+		{[]byte("{9,11}"), []int64{9, 11}},
+	}
+	for _, tc := range cases {
+		got := int64SliceOf(tc.in)
+		if len(got) != len(tc.want) {
+			t.Fatalf("int64SliceOf(%#v) = %+v，期望 %+v", tc.in, got, tc.want)
+		}
+		for i := range got {
+			if got[i] != tc.want[i] {
+				t.Fatalf("int64SliceOf(%#v) = %+v，期望 %+v", tc.in, got, tc.want)
+			}
+		}
+	}
+}
+
+// jsonb 文本必须还原成结构化数组，串行化后前端可直接读取 supported_systems。
+func TestNormalizeVersionRowDecodesJSONText(t *testing.T) {
+	row := map[string]any{
+		"id":                   int64(1),
+		"supported_system_ids": "{2,3}",
+		"supported_systems":    `[{"id":2,"name":"Ubuntu 20.04"},{"id":3,"name":"Ubuntu 22.04"}]`,
+	}
+	normalizeVersionRow(row)
+
+	ids, ok := row["supported_system_ids"].([]int64)
+	if !ok || len(ids) != 2 || ids[0] != 2 || ids[1] != 3 {
+		t.Fatalf("supported_system_ids 未归一化为 []int64: %#v", row["supported_system_ids"])
+	}
+	systems, ok := row["supported_systems"].([]any)
+	if !ok || len(systems) != 2 {
+		t.Fatalf("supported_systems 未解析为数组: %#v", row["supported_systems"])
+	}
+	if name := strOf(systems[0].(map[string]any)["name"]); name != "Ubuntu 20.04" {
+		t.Fatalf("supported_systems 内容不符: %s", name)
+	}
+}

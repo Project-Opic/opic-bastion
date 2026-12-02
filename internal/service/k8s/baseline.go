@@ -7,6 +7,7 @@
 package k8s
 
 import (
+	"encoding/json"
 	"fmt"
 	"strconv"
 	"strings"
@@ -27,10 +28,16 @@ type storeOps interface {
 
 type dbStoreOps struct{}
 
-func (dbStoreOps) List(sql string, args ...any) ([]map[string]any, error) { return store.List(nil, sql, args...) }
-func (dbStoreOps) One(sql string, args ...any) (map[string]any, error)    { return store.One(nil, sql, args...) }
-func (dbStoreOps) Exec(sql string, args ...any) (int64, error)            { return store.Exec(nil, sql, args...) }
-func (dbStoreOps) Count(sql string, args ...any) (int64, error)           { return store.Count(nil, sql, args...) }
+func (dbStoreOps) List(sql string, args ...any) ([]map[string]any, error) {
+	return store.List(nil, sql, args...)
+}
+func (dbStoreOps) One(sql string, args ...any) (map[string]any, error) {
+	return store.One(nil, sql, args...)
+}
+func (dbStoreOps) Exec(sql string, args ...any) (int64, error) { return store.Exec(nil, sql, args...) }
+func (dbStoreOps) Count(sql string, args ...any) (int64, error) {
+	return store.Count(nil, sql, args...)
+}
 
 var ops storeOps = dbStoreOps{}
 
@@ -86,6 +93,65 @@ func intOf(v any) int64 {
 	default:
 		return 0
 	}
+}
+
+// int64SliceOf 把 bigint[] 归一化为 []int64。
+// pgx 对未注册的数组类型返回 PG 文本形式（{1,2}），字符串分支必须兼容，否则前端拿到的是字符串。
+func int64SliceOf(v any) []int64 {
+	out := make([]int64, 0)
+	switch x := v.(type) {
+	case []int64:
+		return x
+	case []any:
+		for _, item := range x {
+			if id := intOf(item); id != 0 {
+				out = append(out, id)
+			}
+		}
+	case []byte:
+		return int64SliceOf(string(x))
+	case string:
+		trimmed := strings.Trim(strings.TrimSpace(x), "{}")
+		if trimmed == "" {
+			return out
+		}
+		for _, part := range strings.Split(trimmed, ",") {
+			if id, err := strconv.ParseInt(strings.TrimSpace(part), 10, 64); err == nil {
+				out = append(out, id)
+			}
+		}
+	}
+	return out
+}
+
+// jsonArrayOf 把 jsonb 文本解析为结构化数组，避免 API 返回 JSON 字符串。
+func jsonArrayOf(v any) any {
+	switch x := v.(type) {
+	case []any:
+		return x
+	case []byte:
+		return jsonArrayOf(string(x))
+	case string:
+		var arr []any
+		if err := json.Unmarshal([]byte(x), &arr); err == nil {
+			return arr
+		}
+	}
+	return []any{}
+}
+
+// normalizeVersionRow 统一版本行的派生字段类型，供 API 直接序列化。
+func normalizeVersionRow(row map[string]any) map[string]any {
+	if row == nil {
+		return row
+	}
+	if v, ok := row["supported_system_ids"]; ok {
+		row["supported_system_ids"] = int64SliceOf(v)
+	}
+	if v, ok := row["supported_systems"]; ok {
+		row["supported_systems"] = jsonArrayOf(v)
+	}
+	return row
 }
 
 // VersionKey 复刻参照实现的 major*1000+minor 数值序（字符串排序会把 1.9 排在 1.36 后面，故不可用）。
@@ -150,19 +216,9 @@ func BuildDeployOptions(versions, systems []map[string]any) map[string]any {
 			continue
 		}
 		ids := make([]int64, 0)
-		switch raw := row["supported_system_ids"].(type) {
-		case []int64:
-			for _, id := range raw {
-				if activeSystems[id] {
-					ids = append(ids, id)
-				}
-			}
-		case []any:
-			for _, v := range raw {
-				id := intOf(v)
-				if activeSystems[id] {
-					ids = append(ids, id)
-				}
+		for _, id := range int64SliceOf(row["supported_system_ids"]) {
+			if activeSystems[id] {
+				ids = append(ids, id)
 			}
 		}
 		verOut = append(verOut, map[string]any{
@@ -176,7 +232,7 @@ func BuildDeployOptions(versions, systems []map[string]any) map[string]any {
 // ---------- 版本映射 CRUD ----------
 
 const versionSelect = `SELECT v.id, v.kubernetes_version, v.kubeasz_version, v.is_active,
- v.sort_order, v.remark, COALESCE(json_agg(json_build_object(
+ v.sort_order, v.remark, v.created_at, v.updated_at, COALESCE(json_agg(json_build_object(
  'id', o.id, 'name', o.os_type || ' ' || o.version, 'os_type', o.os_type,
  'version', o.version, 'notes_url', o.notes_url, 'is_active', o.is_active,
  'os_refs', NULL) ) FILTER (WHERE o.id IS NOT NULL), '[]') AS supported_systems,
@@ -185,20 +241,35 @@ const versionSelect = `SELECT v.id, v.kubernetes_version, v.kubeasz_version, v.i
  LEFT JOIN biz_k8s_version_supported_os vo ON vo.version_id = v.id
  LEFT JOIN biz_k8s_supported_os o ON o.id = vo.os_id`
 
-func VersionList(page, size int) (*service.Page, error) {
+// VersionList 分页查询版本对应关系；keyword 同时匹配 Kubernetes 版本、kubeasz 版本与备注。
+func VersionList(page, size int, keyword string) (*service.Page, error) {
+	return versionListWith(ops, page, size, keyword)
+}
+
+func versionListWith(o storeOps, page, size int, keyword string) (*service.Page, error) {
 	if page < 1 {
 		page = 1
 	}
 	if size < 1 || size > 200 {
 		size = 10
 	}
-	total, err := ops.Count("SELECT COUNT(*) FROM biz_k8s_version_mapping")
+	where := ""
+	args := []any{}
+	if kw := strings.TrimSpace(keyword); kw != "" {
+		where = ` WHERE (v.kubernetes_version ILIKE $1 OR v.kubeasz_version ILIKE $1 OR COALESCE(v.remark, '') ILIKE $1)`
+		args = append(args, "%"+kw+"%")
+	}
+	total, err := o.Count("SELECT COUNT(*) FROM biz_k8s_version_mapping v"+where, args...)
 	if err != nil {
 		return nil, err
 	}
-	rows, err := ops.List(versionSelect+" GROUP BY v.id ORDER BY v.sort_order, v.id LIMIT $1 OFFSET $2", size, (page-1)*size)
+	sql := versionSelect + where + fmt.Sprintf(" GROUP BY v.id ORDER BY v.sort_order, v.id LIMIT $%d OFFSET $%d", len(args)+1, len(args)+2)
+	rows, err := o.List(sql, append(append([]any{}, args...), size, (page-1)*size)...)
 	if err != nil {
 		return nil, err
+	}
+	for _, row := range rows {
+		normalizeVersionRow(row)
 	}
 	return &service.Page{List: rows, Total: total, PageV: page, Size: size}, nil
 }
@@ -211,7 +282,7 @@ func VersionGet(id int64) (map[string]any, error) {
 	if len(rows) == 0 {
 		return nil, errcode.Fail(errcode.ErrK8sNotFound, "该版本映射不存在。")
 	}
-	return rows[0], nil
+	return normalizeVersionRow(rows[0]), nil
 }
 
 func saveVersionSystems(versionID int64, ids []any) error {
@@ -308,20 +379,32 @@ func VersionDelete(id int64, _ service.UserInfo) error {
 // ---------- 操作系统 CRUD ----------
 
 const osSelect = `SELECT id, os_type, version, notes_url, is_active, sort_order, remark,
- os_type || ' ' || version AS name FROM biz_k8s_supported_os`
+ created_at, updated_at, os_type || ' ' || version AS name FROM biz_k8s_supported_os`
 
-func OSList(page, size int) (*service.Page, error) {
+// OSList 分页查询支持的操作系统；keyword 同时匹配类型、版本与备注。
+func OSList(page, size int, keyword string) (*service.Page, error) {
+	return osListWith(ops, page, size, keyword)
+}
+
+func osListWith(o storeOps, page, size int, keyword string) (*service.Page, error) {
 	if page < 1 {
 		page = 1
 	}
 	if size < 1 || size > 200 {
 		size = 10
 	}
-	total, err := ops.Count("SELECT COUNT(*) FROM biz_k8s_supported_os")
+	where := ""
+	args := []any{}
+	if kw := strings.TrimSpace(keyword); kw != "" {
+		where = ` WHERE (os_type ILIKE $1 OR version ILIKE $1 OR COALESCE(remark, '') ILIKE $1)`
+		args = append(args, "%"+kw+"%")
+	}
+	total, err := o.Count("SELECT COUNT(*) FROM biz_k8s_supported_os"+where, args...)
 	if err != nil {
 		return nil, err
 	}
-	rows, err := ops.List(osSelect+" ORDER BY sort_order, id LIMIT $1 OFFSET $2", size, (page-1)*size)
+	sql := osSelect + where + fmt.Sprintf(" ORDER BY sort_order, id LIMIT $%d OFFSET $%d", len(args)+1, len(args)+2)
+	rows, err := o.List(sql, append(append([]any{}, args...), size, (page-1)*size)...)
 	if err != nil {
 		return nil, err
 	}

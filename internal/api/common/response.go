@@ -39,9 +39,14 @@ func BindJSON(c *gin.Context) map[string]any {
 }
 
 // PageOf 解析 ?page=&size=(size 越界回退 10,契约不变)。
+// 兼容参照站的 page_size 写法：未传 size 时回退读取 page_size。
 func PageOf(c *gin.Context) (int, int) {
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
-	size, _ := strconv.Atoi(c.DefaultQuery("size", "10"))
+	rawSize := c.Query("size")
+	if rawSize == "" {
+		rawSize = c.DefaultQuery("page_size", "10")
+	}
+	size, _ := strconv.Atoi(rawSize)
 	if page < 1 {
 		page = 1
 	}

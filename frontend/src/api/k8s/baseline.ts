@@ -10,6 +10,8 @@ export interface K8sOS {
   is_active: boolean
   sort_order: number
   remark: string | null
+  created_at?: string | null
+  updated_at?: string | null
 }
 
 export interface K8sVersion {
@@ -21,6 +23,8 @@ export interface K8sVersion {
   remark: string | null
   supported_systems: K8sOS[]
   supported_system_ids: number[]
+  created_at?: string | null
+  updated_at?: string | null
 }
 
 export interface DeployOptions {
@@ -32,7 +36,7 @@ export type VersionBody = Partial<Omit<K8sVersion, 'id' | 'supported_systems'>>
 export type OSBody = Partial<Omit<K8sOS, 'id' | 'name'>>
 
 export const baselineApi = {
-  versions(params?: { page?: number; size?: number }) {
+  versions(params?: { page?: number; size?: number; q?: string }) {
     return http.get<PageResult<K8sVersion>>('/api/v1/version-baselines', params)
   },
   version(id: number) {
@@ -47,7 +51,7 @@ export const baselineApi = {
   deleteVersion(id: number) {
     return http.del<null>(`/api/v1/version-baselines/${id}`)
   },
-  systems(params?: { page?: number; size?: number }) {
+  systems(params?: { page?: number; size?: number; q?: string }) {
     return http.get<PageResult<K8sOS>>('/api/v1/os-systems', params)
   },
   createOS(data: OSBody) {
