@@ -112,4 +112,8 @@ export const clusterApi = {
   reveal(id: number) {
     return http.post<{ kubeconfig: string }>(`/api/v1/k8s/clusters/${id}/reveal-kubeconfig`, {})
   },
+  healthChecks(id?: number) {
+    return http.get<{ list: Array<Record<string, unknown>>; total: number }>(
+      '/api/v1/k8s/cluster-health-checks', { cluster: id })
+  },
 }

@@ -294,4 +294,5 @@ func SetupRoutes(r *gin.Engine) {
 	// K8s 域：/api/v1 与底座 /api 并存，底座既有路由行为不变（A 层回归等价）。
 	v1 := r.Group("/api/v1")
 	k8sapi.Register(v1)
+	k8sapi.RegisterTerminalRoutes(v1)
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Button, Form, Input, Modal, Popconfirm, Space, Table, Tag, message } from 'antd'
+import { Button, Dropdown, Form, Input, Modal, Space, Table, Tag, message } from 'antd'
 import type { ColumnsType } from 'antd/es/table'
+import { useNavigate } from 'react-router-dom'
 import { clusterApi, type CertificateSummary, type ClusterBody, type ClusterSummary, type K8sCluster } from '../../api/k8s/cluster'
 
 const statusColor: Record<string, string> = {
@@ -18,6 +19,7 @@ export default function ClusterList() {
   const [open, setOpen] = useState(false)
   const [form] = Form.useForm<ClusterBody>()
   const [messageApi, contextHolder] = message.useMessage()
+  const navigate = useNavigate()
 
   const reload = useCallback(async () => {
     setLoading(true)
@@ -67,6 +69,45 @@ export default function ClusterList() {
     }
   }
 
+  const showDetail = (row: K8sCluster) => {
+    Modal.info({ title: `${row.name} · 集群详情`, width: 720,
+      content: <pre style={{ maxHeight: 460, overflow: 'auto' }}>{JSON.stringify(row, null, 2)}</pre> })
+  }
+
+  const showHistory = async (row: K8sCluster) => {
+    try {
+      const result = await clusterApi.healthChecks(row.id)
+      Modal.info({ title: `${row.name} · 检测历史`, width: 820,
+        content: <pre style={{ maxHeight: 460, overflow: 'auto' }}>{JSON.stringify(result.list ?? [], null, 2)}</pre> })
+    } catch (error) {
+      messageApi.error(error instanceof Error ? error.message : String(error))
+    }
+  }
+
+  const moreItems = (row: K8sCluster) => [
+    { key: 'detail', label: '详情' },
+    { key: 'test', label: '连接测试' },
+    { key: 'sync', label: '同步' },
+    { key: 'history', label: '检测历史' },
+    { key: 'cert', label: '证书' },
+    { key: 'status', label: row.status === 'disabled' ? '启用' : '禁用' },
+    { key: 'delete', label: '删除', danger: true },
+  ]
+
+  const onMore = async (key: string, row: K8sCluster) => {
+    if (key === 'detail') return showDetail(row)
+    if (key === 'test') return void run(() => clusterApi.test(row.id), '检测完成')
+    if (key === 'sync') return void run(() => clusterApi.sync(row.id), '同步完成')
+    if (key === 'history') return void showHistory(row)
+    if (key === 'cert') {
+      const cert = certs[row.id]
+      return Modal.info({ title: `${row.name} · 证书`, width: 720,
+        content: <pre style={{ maxHeight: 420, overflow: 'auto' }}>{JSON.stringify(cert ?? { message: '无证书信息' }, null, 2)}</pre> })
+    }
+    if (key === 'status') return void run(() => clusterApi.setStatus(row.id, row.status === 'disabled' ? 'configured' : 'disabled'), '状态已更新')
+    if (key === 'delete') return void run(() => clusterApi.remove(row.id), '已删除')
+  }
+
   const columns: ColumnsType<K8sCluster> = [
     { title: '集群名称', dataIndex: 'name', key: 'name', sorter: (a, b) => a.name.localeCompare(b.name) },
     { title: '来源', dataIndex: 'origin_display', key: 'origin' },
@@ -84,16 +125,11 @@ export default function ClusterList() {
       title: '操作', key: 'actions', width: 300,
       render: (_: unknown, row) => (
         <Space size="small" wrap>
-          <Button size="small" onClick={() => void run(() => clusterApi.test(row.id), '检测完成')}>检测</Button>
-          <Button size="small" onClick={() => void run(() => clusterApi.sync(row.id), '同步完成')}>同步</Button>
-          <Button size="small" onClick={() => void reveal(row)} disabled={!row.has_kubeconfig}>查看凭据</Button>
+          <Button size="small" onClick={() => void reveal(row)} disabled={!row.has_kubeconfig}>凭据</Button>
           <Button size="small" onClick={() => openEdit(row)}>编辑</Button>
-          {row.status === 'disabled'
-            ? <Button size="small" onClick={() => void run(() => clusterApi.setStatus(row.id, 'configured'), '已启用')}>启用</Button>
-            : <Button size="small" onClick={() => void run(() => clusterApi.setStatus(row.id, 'disabled'), '已禁用')}>禁用</Button>}
-          <Popconfirm title="删除这条集群记录？" onConfirm={() => void run(() => clusterApi.remove(row.id), '已删除')}>
-            <Button size="small" danger>删除</Button>
-          </Popconfirm>
+          <Dropdown menu={{ items: moreItems(row), onClick: ({ key }) => void onMore(key, row) }}>
+            <Button size="small">更多操作</Button>
+          </Dropdown>
         </Space>
       ),
     },
@@ -105,8 +141,9 @@ export default function ClusterList() {
       <h2>集群接入</h2>
       <Space style={{ marginBottom: 16 }}>
         <Input.Search allowClear placeholder="搜索名称 / Context / API Server" value={q} onChange={(e) => setQ(e.target.value)} onSearch={() => void reload()} style={{ width: 320 }} />
-        <Button type="primary" onClick={() => openEdit()}>接入集群</Button>
-        <Button onClick={() => void reload()}>刷新</Button>
+        <Button type="primary" onClick={() => openEdit()}>添加外部集群</Button>
+        <Button onClick={() => navigate('/k8s/deployments')}>部署新集群</Button>
+        <Button onClick={() => void reload()}>查询</Button>
       </Space>
       {summary && (
         <Space style={{ marginBottom: 16 }} wrap>
@@ -120,7 +157,9 @@ export default function ClusterList() {
       <Modal title={editing ? `编辑 ${editing.name}` : '接入集群'} open={open} onCancel={() => setOpen(false)} onOk={() => void submit()} destroyOnClose>
         <Form form={form} layout="vertical">
           <Form.Item name="name" label="集群名称" rules={[{ required: true, message: '请输入集群名称' }]}><Input /></Form.Item>
-          <Form.Item name="api_server" label="API Server"><Input placeholder="https://127.0.0.1:6443，留空则从 KubeConfig 读取" /></Form.Item>
+          <Form.Item name="api_server" label="公网 API Server"><Input placeholder="https://127.0.0.1:6443，留空则从 KubeConfig 读取" /></Form.Item>
+          <Form.Item name="internal_api_server" label="内网 API Server"><Input /></Form.Item>
+          <Form.Item name="status" label="状态"><Input placeholder="已配置 / 已禁用（由连接测试与操作更新）" disabled /></Form.Item>
           <Form.Item name="kubeconfig" label="KubeConfig"><Input.TextArea rows={8} placeholder="粘贴完整 kubeconfig（明文只用于本次提交，落库前加密）" /></Form.Item>
           <Form.Item name="remark" label="备注"><Input.TextArea rows={2} /></Form.Item>
         </Form>

@@ -42,6 +42,17 @@ import SettingManage from '../admin/pages/system/SettingManage'
 import TenantManage from '../admin/pages/system/TenantManage'
 import BaselineList from '../pages/k8s/BaselineList'
 import ClusterList from '../pages/k8s/ClusterList'
+import MachineList from '../pages/k8s/MachineList'
+import ResourceList from '../pages/k8s/ResourceList'
+import Governance from '../pages/k8s/Governance'
+import DeploymentList from '../pages/k8s/DeploymentList'
+import Dashboard from '../pages/k8s/Dashboard'
+import TaskCenter from '../pages/k8s/TaskCenter'
+import NamespaceAuthz from '../pages/k8s/NamespaceAuthz'
+import Helm from '../pages/k8s/Helm'
+import Statistics from '../pages/k8s/Statistics'
+import Audit from '../pages/k8s/Audit'
+import K8sResourcePage, { RESOURCE_PAGE_CONFIGS } from '../pages/k8s/K8sResourcePage'
 import TenantPackages from '../admin/pages/system/TenantPackages'
 // 消息中心
 import InboxManage from '../admin/pages/msg/InboxManage'
@@ -165,8 +176,31 @@ export default function AppRoutes() {
         <Route path="workbench/done" element={<Done />} />
         <Route path="workbench/requested" element={<Requested />} />
         {/* K8s 运维：菜单挂用户工作台（2026-12 调整）；/admin/k8s/* 旧路径保留兼容 */}
+        {/* K8s 管理：路径逐项对齐参照站 k8smanager */}
+        <Route path="k8s/dashboard" element={<Dashboard />} />
         <Route path="k8s/clusters" element={<ClusterList />} />
+        <Route path="k8s/tasks" element={<TaskCenter />} />
+        <Route path="k8s/nodes" element={<K8sResourcePage config={RESOURCE_PAGE_CONFIGS.nodes} />} />
+        <Route path="k8s/namespaces" element={<K8sResourcePage config={RESOURCE_PAGE_CONFIGS.namespaces} />} />
+        <Route path="k8s/namespace-authz" element={<NamespaceAuthz />} />
+        <Route path="k8s/config" element={<BaselineList />} />
+        <Route path="k8s/workloads" element={<K8sResourcePage config={RESOURCE_PAGE_CONFIGS.workloads} />} />
+        <Route path="k8s/pods" element={<K8sResourcePage config={RESOURCE_PAGE_CONFIGS.pods} />} />
+        <Route path="k8s/images" element={<K8sResourcePage config={RESOURCE_PAGE_CONFIGS.images} />} />
+        <Route path="k8s/network" element={<K8sResourcePage config={RESOURCE_PAGE_CONFIGS.network} />} />
+        <Route path="k8s/configs" element={<K8sResourcePage config={RESOURCE_PAGE_CONFIGS.configs} />} />
+        <Route path="k8s/storage" element={<K8sResourcePage config={RESOURCE_PAGE_CONFIGS.storage} />} />
+        <Route path="k8s/helm" element={<Helm />} />
+        <Route path="k8s/events" element={<K8sResourcePage config={RESOURCE_PAGE_CONFIGS.events} />} />
+        <Route path="k8s/statistics" element={<Statistics />} />
+        <Route path="k8s/audit" element={<Audit />} />
+        {/* 旧聚合路径保留兼容，避免既有书签 404 */}
         <Route path="k8s/baselines" element={<BaselineList />} />
+        <Route path="k8s/resources" element={<ResourceList />} />
+        <Route path="k8s/governance" element={<Governance />} />
+        <Route path="k8s/deployments" element={<DeploymentList />} />
+        {/* 机器管理：独立顶层菜单，路径对齐上游 machines/servers */}
+        <Route path="machines/servers" element={<MachineList />} />
       </Route>
 
       {/* 管理控制台(玻璃主题):/admin/* */}
@@ -195,6 +229,10 @@ export default function AppRoutes() {
         <Route path="system/settings" element={<SettingManage />} />
         <Route path="k8s/baselines" element={<BaselineList />} />
         <Route path="k8s/clusters" element={<ClusterList />} />
+        <Route path="k8s/resources" element={<ResourceList />} />
+        <Route path="k8s/governance" element={<Governance />} />
+        <Route path="k8s/deployments" element={<DeploymentList />} />
+        <Route path="machines/servers" element={<MachineList />} />
         <Route path="flow/definitions" element={<FlowDefinitions />} />
         <Route path="flow/designer/:id" element={<FlowDesigner />} />
         <Route path="temporalflow" element={<TemporalFlowListPage />} />

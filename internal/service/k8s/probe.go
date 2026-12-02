@@ -214,7 +214,10 @@ func probeClusterHTTP(cluster Cluster, cred *Credential) (ProbeResult, error) {
 			return err
 		}
 		defer resp.Body.Close()
-		body, _ := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
+		body, _ := io.ReadAll(io.LimitReader(resp.Body, k8sBodyLimit+1))
+		if len(body) > k8sBodyLimit {
+			return fmt.Errorf("K8s API %s 响应超过 %d MiB 上限", path, k8sBodyLimit>>20)
+		}
 		if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 			return &K8sAPIError{Status: resp.StatusCode, Reason: resp.Status, Body: string(body)}
 		}

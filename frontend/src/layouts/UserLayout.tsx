@@ -37,6 +37,8 @@ import {
   CommentOutlined,
   DoubleRightOutlined,
   CloudServerOutlined,
+  DashboardOutlined,
+  DesktopOutlined,
 } from '@ant-design/icons'
 import { useSelector } from 'react-redux'
 import { authApi, type MenuItem } from '../api/auth'
@@ -126,20 +128,90 @@ function buildMenuItems(menus: MenuItem[]): AntdMenuItem[] {
  * 该分组不在后端 menus 里（菜单种子只覆盖底座业务菜单），原先是硬编码在管理控制台的；
  * 2026-12 按要求调整到用户工作台，路径同步改为 /k8s/*（/admin/k8s/* 旧路径保留兼容）。
  */
+/** K8s 管理菜单：与参照站 k8smanager 的分组和叶子逐项对齐。 */
 const WORKBENCH_K8S_MENU: AntdMenuItem = {
   key: 'dir-k8s-workbench',
   icon: <CloudServerOutlined />,
-  label: 'K8s 运维',
+  label: 'K8s 管理',
   children: [
     { key: '/k8s/clusters', icon: <CloudServerOutlined />, label: '集群接入' },
-    { key: '/k8s/baselines', icon: <CheckSquareOutlined />, label: '版本基线' },
+    { key: '/k8s/tasks', icon: <UnorderedListOutlined />, label: '任务中心' },
+    {
+      key: 'dir-k8s-cluster-resources', icon: <CloudServerOutlined />, label: '集群资源',
+      children: [
+        { key: '/k8s/nodes', icon: <CloudServerOutlined />, label: '节点管理' },
+        { key: '/k8s/namespaces', icon: <ApartmentOutlined />, label: '命名空间' },
+        { key: '/k8s/namespace-authz', icon: <SafetyOutlined />, label: 'Namespace 授权' },
+        { key: '/k8s/config', icon: <CheckSquareOutlined />, label: '部署基线' },
+      ],
+    },
+    {
+      key: 'dir-k8s-workloads', icon: <CloudServerOutlined />, label: '工作负载',
+      children: [
+        { key: '/k8s/workloads', icon: <CloudServerOutlined />, label: '工作负载' },
+        { key: '/k8s/pods', icon: <CloudServerOutlined />, label: 'Pod 管理' },
+        { key: '/k8s/images', icon: <CloudServerOutlined />, label: '镜像管理' },
+      ],
+    },
+    {
+      key: 'dir-k8s-network-storage', icon: <CloudServerOutlined />, label: '网络与存储',
+      children: [
+        { key: '/k8s/network', icon: <CloudServerOutlined />, label: '服务与入口' },
+        { key: '/k8s/configs', icon: <SettingOutlined />, label: '配置与密钥' },
+        { key: '/k8s/storage', icon: <FolderOutlined />, label: '存储管理' },
+      ],
+    },
+    {
+      key: 'dir-k8s-delivery', icon: <CloudServerOutlined />, label: '应用交付',
+      children: [{ key: '/k8s/helm', icon: <CloudServerOutlined />, label: 'Helm 管理' }],
+    },
+    {
+      key: 'dir-k8s-observability', icon: <CloudServerOutlined />, label: '可观测性',
+      children: [
+        { key: '/k8s/events', icon: <UnorderedListOutlined />, label: '事件中心' },
+        { key: '/k8s/statistics', icon: <OrderedListOutlined />, label: '资源统计' },
+        { key: '/k8s/audit', icon: <SafetyOutlined />, label: '操作审计' },
+      ],
+    },
+  ],
+}
+
+const WORKBENCH_DASHBOARD_MENU: AntdMenuItem = {
+  key: '/k8s/dashboard',
+  icon: <DashboardOutlined />,
+  label: '总览',
+}
+
+/** 机器管理：与参照站一样作为独立顶层菜单，是 K8s 部署向导的前置资产。 */
+const WORKBENCH_MACHINE_MENU: AntdMenuItem = {
+  key: 'dir-machine-workbench',
+  icon: <DesktopOutlined />,
+  label: '机器管理',
+  children: [
+    { key: '/machines/servers', icon: <DesktopOutlined />, label: '机器列表' },
   ],
 }
 
 /** 工作台固定菜单的页签标题（不在后端 menus 的 labelMap 里） */
 const WORKBENCH_FIXED_LABELS: Record<string, string> = {
+  '/k8s/dashboard': '总览',
   '/k8s/clusters': '集群接入',
-  '/k8s/baselines': '版本基线',
+  '/k8s/tasks': '任务中心',
+  '/k8s/nodes': '节点管理',
+  '/k8s/namespaces': '命名空间',
+  '/k8s/namespace-authz': 'Namespace 授权',
+  '/k8s/config': '部署基线',
+  '/k8s/workloads': '工作负载',
+  '/k8s/pods': 'Pod 管理',
+  '/k8s/images': '镜像管理',
+  '/k8s/network': '服务与入口',
+  '/k8s/configs': '配置与密钥',
+  '/k8s/storage': '存储管理',
+  '/k8s/helm': 'Helm 管理',
+  '/k8s/events': '事件中心',
+  '/k8s/statistics': '资源统计',
+  '/k8s/audit': '操作审计',
+  '/machines/servers': '机器列表',
 }
 
 function collectLabels(menus: MenuItem[], map: Map<string, string>) {
@@ -253,7 +325,7 @@ function WorkbenchShell() {
   ]
 
   const menuItems = useMemo(
-    () => [...buildMenuItems(filterWorkbenchMenus(menus)), WORKBENCH_K8S_MENU],
+    () => [...buildMenuItems(filterWorkbenchMenus(menus)), WORKBENCH_DASHBOARD_MENU, WORKBENCH_K8S_MENU, WORKBENCH_MACHINE_MENU],
     [menus],
   )
 

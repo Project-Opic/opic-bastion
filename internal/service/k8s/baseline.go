@@ -72,6 +72,10 @@ func intOf(v any) int64 {
 	switch x := v.(type) {
 	case int64:
 		return x
+	case int32: // pgx 对 PG INTEGER 返回 int32（如 biz_k8s_machine.ssh_port）
+		return int64(x)
+	case int16:
+		return int64(x)
 	case int:
 		return int64(x)
 	case float64:

@@ -52,4 +52,60 @@ func Register(v1 *gin.RouterGroup) {
 
 	// ---- 部署向导选项：只需登录（参照侧仅需部署页权限，两码模型下不额外加码）----
 	authed.GET("/deploy-options", DeployOptions)
+
+	// ---- IF-MACHINE 机器台账（B 层 k8s_machine）----
+	// 路径逐字沿用上游 DRF 路由 machines/servers，按语义对等（04-k8s-parity.md 第 1 项）。
+	// 静态路径（summary/usage/assign/unassign）先注册，避免与 /machines/servers/:id 冲突。
+	authed.GET("/machines/servers/summary", MachineSummary)
+	authed.GET("/machines/servers/usage", MachineUsage)
+	authed.GET("/machines/servers", MachineList)
+	authed.GET("/machines/servers/:id", MachineGet)
+	write.POST("/machines/servers", manage(MachineCreate)...)
+	write.PUT("/machines/servers/:id", manage(MachineUpdate)...)
+	write.DELETE("/machines/servers/:id", manage(MachineDelete)...)
+	write.POST("/machines/servers/:id/test", manage(MachineTest)...)
+	write.POST("/machines/servers/assign", manage(MachineAssign)...)
+	write.POST("/machines/servers/unassign", manage(MachineUnassign)...)
+
+	// ---- IF-RES 资源浏览 / 动作（B 层 k8s_resource）----
+	// 静态路径必须在 /k8s/resources/:resource 之前注册，避免被参数路由吞掉。
+	authed.GET("/k8s/resources/namespace-options", NamespaceOptions)
+	authed.GET("/k8s/resources/:resource/item", ResourceItemGet)
+	authed.GET("/k8s/resources/:resource", ResourceList)
+	write.PUT("/k8s/resources/:resource/item", manage(ResourceItemPatch)...)
+	write.DELETE("/k8s/resources/:resource/item", manage(ResourceItemDelete)...)
+	write.POST("/k8s/resources/:resource", manage(ResourceCreate)...)
+	write.POST("/k8s/actions/:action", manage(ResourceAction)...)
+	authed.GET("/k8s/logs/pods", PodLogs)
+	authed.GET("/k8s/pods/exec", PodExec)
+
+	// ---- IF-GOV 治理域（B 层 k8s_resource / k8s_observability / k8s_audit / k8s_platform）----
+	authed.GET("/k8s/dashboard", Dashboard)
+	authed.GET("/k8s/statistics", Statistics)
+	authed.GET("/k8s/host-usage", ClusterHostUsage)
+	authed.GET("/k8s/namespace-policies/scope", NamespacePolicyScope)
+	authed.GET("/k8s/namespace-policies", NamespacePolicyList)
+	authed.GET("/k8s/namespace-policies/:id", NamespacePolicyList)
+	write.POST("/k8s/namespace-policies", manage(NamespacePolicyCreate)...)
+	write.PUT("/k8s/namespace-policies/:id", manage(NamespacePolicyUpdate)...)
+	write.DELETE("/k8s/namespace-policies/:id", manage(NamespacePolicyDelete)...)
+	authed.GET("/k8s/audits/operations", OperationAudits)
+	authed.GET("/k8s/audits/secrets", SecretAccessAudits)
+	authed.GET("/k8s/platform/helm/releases", HelmReleases)
+	write.POST("/k8s/platform/helm/releases/:action", manage(HelmAction)...)
+	write.POST("/k8s/resource-snapshots/refresh", manage(SnapshotRefresh)...)
+
+	// ---- IF-DEP 部署任务（B 层 k8s_deployment）----
+	authed.GET("/k8s/deployments/options", DeploymentOptions)
+	authed.GET("/k8s/deployments", DeploymentList)
+	authed.GET("/k8s/deployments/:id", DeploymentGet)
+	authed.GET("/k8s/deployments/:id/events", DeploymentEvents)
+	authed.GET("/k8s/deployments/:id/logs", DeploymentLogs)
+	write.POST("/k8s/deployments", manage(DeploymentCreate)...)
+	write.POST("/k8s/deployments/:id/start", manage(DeploymentStart)...)
+	write.POST("/k8s/deployments/:id/cancel", manage(DeploymentCancel)...)
+	write.POST("/k8s/deployments/:id/retry", manage(DeploymentRetry)...)
+	write.POST("/k8s/deployments/:id/dry-run", manage(DeploymentDryRun)...)
+	write.DELETE("/k8s/deployments/:id", manage(DeploymentDelete)...)
+	write.POST("/k8s/deployments/batch-delete", manage(DeploymentBatchDelete)...)
 }

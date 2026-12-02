@@ -87,11 +87,11 @@ func SetClusterStore(s clusterStore) { clusterDB = s }
 
 type pgClusterStore struct{}
 
-const clusterColumns = `id, COALESCE(organization_id,0), name, slug, origin, cluster_name,
+const clusterColumns = `id, COALESCE(organization_id, 0) AS organization_id, name, slug, origin, cluster_name,
  context_name, user_name, api_server, public_api_server, internal_api_server, api_server_vip,
  lb_mode, auth_type, kube_version, runtime_version, network_plugin, node_count, status,
- last_test_status, last_test_message, COALESCE(last_tested_at,''), COALESCE(last_synced_at,''),
- COALESCE(remark,''), COALESCE(created_at,''), COALESCE(updated_at,'')`
+ last_test_status, last_test_message, COALESCE(last_tested_at, '') AS last_tested_at, COALESCE(last_synced_at, '') AS last_synced_at,
+ COALESCE(remark, '') AS remark, COALESCE(created_at, '') AS created_at, COALESCE(updated_at, '') AS updated_at`
 
 func scanCluster(m map[string]any) Cluster {
 	return Cluster{
@@ -221,7 +221,7 @@ func (pgClusterStore) DeleteCluster(id int64) error {
 
 const credentialColumns = `cluster_id, encrypted_kubeconfig, encrypted_client_certificate,
  encrypted_client_key, encrypted_certificate_authority, encrypted_token, source_path,
- fingerprint, COALESCE(rotated_at,'')`
+ fingerprint, COALESCE(rotated_at, '') AS rotated_at`
 
 func (pgClusterStore) GetCredential(clusterID int64) (*Credential, error) {
 	row, err := ops.One("SELECT "+credentialColumns+" FROM biz_k8s_cluster_credential WHERE cluster_id = $1", clusterID)
@@ -286,7 +286,7 @@ func (pgClusterStore) ListHealthChecks(clusterID int64, page, size int) ([]Healt
 		size = 10
 	}
 	args = append(args, size, (page-1)*size)
-	rows, err := ops.List(`SELECT id, COALESCE(organization_id,0), cluster_id, status,
+	rows, err := ops.List(`SELECT id, COALESCE(organization_id, 0) AS organization_id, cluster_id, status,
 		latency_ms, message, detail::text, checked_at FROM biz_k8s_cluster_health_check`+where+
 		fmt.Sprintf(` ORDER BY checked_at DESC, id DESC LIMIT $%d OFFSET $%d`, len(args)-1, len(args)), args...)
 	if err != nil {
