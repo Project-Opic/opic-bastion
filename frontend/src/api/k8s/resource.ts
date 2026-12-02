@@ -62,7 +62,10 @@ export const resourceApi = {
   action(action: string, data: Record<string, unknown>) {
     return http.post<{ message: string; [key: string]: unknown }>(`/api/v1/k8s/actions/${action}`, data)
   },
-  podLogs(params: { cluster?: number; namespace: string; pod: string; container?: string; tail?: number }) {
+  podLogs(params: { cluster?: number; namespace: string; pod: string; container?: string; tail?: number; previous?: boolean }) {
     return http.get<{ logs: string }>('/api/v1/k8s/logs/pods', params)
+  },
+  podExecPreflight(cluster?: number) {
+    return http.get<{ available: boolean; reason: string }>('/api/v1/k8s/pods/exec/preflight', { cluster })
   },
 }

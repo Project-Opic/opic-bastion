@@ -5,9 +5,11 @@ import { getToken } from '../../api/request'
 interface Props {
   target: { cluster?: number; namespace: string; pod: string; container?: string } | null
   onClose: () => void
+  /** 嵌入外层弹窗时只渲染终端区域，由外层负责 Modal 外壳与容器选择。 */
+  embedded?: boolean
 }
 
-export default function PodTerminal({ target, onClose }: Props) {
+export default function PodTerminal({ target, onClose, embedded = false }: Props) {
   const [output, setOutput] = useState('')
   const [command, setCommand] = useState('')
   const [connected, setConnected] = useState(false)
@@ -42,21 +44,12 @@ export default function PodTerminal({ target, onClose }: Props) {
     if (outputRef.current) outputRef.current.scrollTop = outputRef.current.scrollHeight
   }, [output])
 
-  return (
-    <Modal
-      title={`Pod 终端：${target ? `${target.namespace}/${target.pod}` : ''}`}
-      open={!!target}
-      onCancel={onClose}
-      width={860}
-      footer={<Space>
-        <Button onClick={onClose}>关闭</Button>
-        <Button danger onClick={() => wsRef.current?.close()}>断开连接</Button>
-      </Space>}
-    >
+  const content = (
+    <>
       {!connected ? <Alert type="warning" showIcon message="连接中或未找到集群节点" style={{ marginBottom: 8 }} /> : null}
       <div ref={outputRef} style={{
-        background: '#1f1f1f', color: '#d9d9d9', padding: 12, height: 420, overflow: 'auto',
-        fontFamily: 'monospace', fontSize: 13, whiteSpace: 'pre-wrap', wordBreak: 'break-all',
+        background: '#0f172a', color: '#dbeafe', padding: 12, height: 420, overflow: 'auto',
+        fontFamily: 'Consolas, monospace', fontSize: 13, whiteSpace: 'pre-wrap', wordBreak: 'break-all',
       }}>{output}</div>
       <Input
         value={command}
@@ -69,6 +62,21 @@ export default function PodTerminal({ target, onClose }: Props) {
         disabled={!connected}
         style={{ marginTop: 8, fontFamily: 'monospace' }}
       />
+    </>
+  )
+  if (embedded) return content
+  return (
+    <Modal
+      title={`Pod 终端：${target ? `${target.namespace}/${target.pod}` : ''}`}
+      open={!!target}
+      onCancel={onClose}
+      width={860}
+      footer={<Space>
+        <Button onClick={onClose}>关闭</Button>
+        <Button danger onClick={() => wsRef.current?.close()}>断开连接</Button>
+      </Space>}
+    >
+      {content}
     </Modal>
   )
 }

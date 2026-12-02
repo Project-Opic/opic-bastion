@@ -1,9 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import {
-  Button, Card, Col, Form, Input, InputNumber, Modal, Popconfirm, Progress, Row, Select, Space,
+  Button, Card, Col, Form, Input, InputNumber, Modal, Progress, Row, Select, Space,
   Statistic, Table, Tag, Tooltip, message,
 } from 'antd'
+import {
+  DeleteOutlined, EditOutlined, PlusOutlined, SearchOutlined, CodeOutlined, ApiOutlined,
+} from '@ant-design/icons'
 import type { ColumnsType } from 'antd/es/table'
+import K8sActionMenu, { type K8sActionItem } from '../../components/k8s/K8sActionMenu'
+import '../../styles/k8s-ux.css'
 import {
   MACHINE_ROLE_OPTIONS, machineApi,
   type K8sMachine, type MachineBody, type MachineSummary, type MachineUsageItem,
@@ -203,22 +208,30 @@ export default function MachineList() {
         : <span style={{ color: '#bfbfbf' }}>—</span>,
     },
     {
-      title: '操作', width: 190, fixed: 'right',
-      render: (_, row) => (
-        <Space size={4}>
-          <Button size="small" type="link" onClick={() => { setTerminalId(row.id); setTerminalName(row.name) }}>终端</Button>
-          <Button size="small" onClick={() => void run(() => machineApi.test(row.id), '已重新检测')}>检测</Button>
-          <Button size="small" onClick={() => openEdit(row)}>编辑</Button>
-          <Popconfirm title="删除这台机器？" description="水位缓存一并删除，SSH 会话记录保留。" onConfirm={() => void run(() => machineApi.remove(row.id), '已删除')}>
-            <Button size="small" danger>删除</Button>
-          </Popconfirm>
-        </Space>
-      ),
+      title: '操作', width: 100, fixed: 'right',
+      render: (_, row) => {
+        const items: K8sActionItem[] = [
+          { key: 'ssh', label: 'SSH 登录', icon: <CodeOutlined /> },
+          { key: 'test', label: '连接测试', icon: <ApiOutlined /> },
+          { key: 'edit', label: '编辑', icon: <EditOutlined /> },
+          { key: 'delete', label: '删除', icon: <DeleteOutlined />, danger: true },
+        ]
+        return <K8sActionMenu items={items} onAction={(key) => {
+          if (key === 'ssh') { setTerminalId(row.id); setTerminalName(row.name) }
+          else if (key === 'test') void run(() => machineApi.test(row.id), '已重新检测')
+          else if (key === 'edit') openEdit(row)
+          else if (key === 'delete') Modal.confirm({
+            title: '删除机器', content: `确认删除机器 ${row.name}(${row.ip_address})？`,
+            okText: '确认删除', okButtonProps: { danger: true }, cancelText: '取消',
+            onOk: () => run(() => machineApi.remove(row.id), '已删除'),
+          })
+        }} />
+      },
     },
   ]
 
   return (
-    <div style={{ padding: 16 }}>
+    <div className="k8s-ux" style={{ padding: 16 }}>
       {contextHolder}
       <Row gutter={12} style={{ marginBottom: 12 }}>
         {[
@@ -254,7 +267,9 @@ export default function MachineList() {
             <Tooltip title={usageAt ? `水位采集时刻 ${usageAt}` : '点击刷新水位'}>
               <Button loading={usageLoading} onClick={() => void loadUsage(rows.map((item) => item.id))}>刷新水位</Button>
             </Tooltip>
-            <Button type="primary" onClick={() => openEdit()}>添加机器</Button>
+            <Button type="primary" icon={<SearchOutlined />}
+              onClick={() => void reload()}>查询</Button>
+            <Button type="primary" icon={<PlusOutlined />} onClick={() => openEdit()}>添加机器</Button>
           </Space>
         )}
       >

@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Button, Dropdown, Form, Input, Modal, Space, Table, Tag, message } from 'antd'
+import { Button, Form, Input, Modal, Space, Table, Tag, message } from 'antd'
+import {
+  DeleteOutlined, EditOutlined, EyeOutlined, FileTextOutlined, InfoOutlined, KeyOutlined,
+  PlusOutlined, PoweroffOutlined, ReloadOutlined, SearchOutlined, ApiOutlined,
+} from '@ant-design/icons'
 import type { ColumnsType } from 'antd/es/table'
 import { useNavigate } from 'react-router-dom'
 import { clusterApi, type CertificateSummary, type ClusterBody, type ClusterSummary, type K8sCluster } from '../../api/k8s/cluster'
+import K8sActionMenu, { type K8sActionItem } from '../../components/k8s/K8sActionMenu'
+import '../../styles/k8s-ux.css'
 
 const statusColor: Record<string, string> = {
   available: 'green', configured: 'blue', deploying: 'processing',
@@ -84,14 +90,16 @@ export default function ClusterList() {
     }
   }
 
-  const moreItems = (row: K8sCluster) => [
-    { key: 'detail', label: '详情' },
-    { key: 'test', label: '连接测试' },
-    { key: 'sync', label: '同步' },
-    { key: 'history', label: '检测历史' },
-    { key: 'cert', label: '证书' },
-    { key: 'status', label: row.status === 'disabled' ? '启用' : '禁用' },
-    { key: 'delete', label: '删除', danger: true },
+  const moreItems = (row: K8sCluster): K8sActionItem[] => [
+    { key: 'detail', label: '详情', icon: <InfoOutlined /> },
+    { key: 'test', label: '连接测试', icon: <ApiOutlined /> },
+    { key: 'sync', label: '同步', icon: <ReloadOutlined /> },
+    { key: 'history', label: '检测历史', icon: <FileTextOutlined /> },
+    { key: 'cert', label: '证书', icon: <EyeOutlined /> },
+    { key: 'kubeconfig', label: '查看凭据', icon: <KeyOutlined /> },
+    { key: 'edit', label: '编辑', icon: <EditOutlined /> },
+    { key: 'status', label: row.status === 'disabled' ? '启用' : '禁用', icon: <PoweroffOutlined /> },
+    { key: 'delete', label: '删除', icon: <DeleteOutlined />, danger: true },
   ]
 
   const onMore = async (key: string, row: K8sCluster) => {
@@ -104,6 +112,8 @@ export default function ClusterList() {
       return Modal.info({ title: `${row.name} · 证书`, width: 720,
         content: <pre style={{ maxHeight: 420, overflow: 'auto' }}>{JSON.stringify(cert ?? { message: '无证书信息' }, null, 2)}</pre> })
     }
+    if (key === 'kubeconfig') return void reveal(row)
+    if (key === 'edit') return openEdit(row)
     if (key === 'status') return void run(() => clusterApi.setStatus(row.id, row.status === 'disabled' ? 'configured' : 'disabled'), '状态已更新')
     if (key === 'delete') return void run(() => clusterApi.remove(row.id), '已删除')
   }
@@ -122,28 +132,22 @@ export default function ClusterList() {
     },
     { title: '最近检测', dataIndex: 'last_test_message', key: 'last_test', ellipsis: true },
     {
-      title: '操作', key: 'actions', width: 300,
+      title: '操作', key: 'actions', width: 100, fixed: 'right',
       render: (_: unknown, row) => (
-        <Space size="small" wrap>
-          <Button size="small" onClick={() => void reveal(row)} disabled={!row.has_kubeconfig}>凭据</Button>
-          <Button size="small" onClick={() => openEdit(row)}>编辑</Button>
-          <Dropdown menu={{ items: moreItems(row), onClick: ({ key }) => void onMore(key, row) }}>
-            <Button size="small">更多操作</Button>
-          </Dropdown>
-        </Space>
+        <K8sActionMenu items={moreItems(row)} onAction={(key) => void onMore(key, row)} />
       ),
     },
   ]
 
   return (
-    <div style={{ padding: 24 }}>
+    <div className="k8s-ux" style={{ padding: 24 }}>
       {contextHolder}
       <h2>集群接入</h2>
       <Space style={{ marginBottom: 16 }}>
         <Input.Search allowClear placeholder="搜索名称 / Context / API Server" value={q} onChange={(e) => setQ(e.target.value)} onSearch={() => void reload()} style={{ width: 320 }} />
-        <Button type="primary" onClick={() => openEdit()}>添加外部集群</Button>
+        <Button type="primary" icon={<PlusOutlined />} onClick={() => openEdit()}>添加外部集群</Button>
         <Button onClick={() => navigate('/k8s/deployments')}>部署新集群</Button>
-        <Button onClick={() => void reload()}>查询</Button>
+        <Button type="primary" icon={<SearchOutlined />} onClick={() => void reload()}>查询</Button>
       </Space>
       {summary && (
         <Space style={{ marginBottom: 16 }} wrap>

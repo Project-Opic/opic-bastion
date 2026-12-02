@@ -33,7 +33,7 @@ export default function DeploymentDetail({ id, onClose }: { id: number | null; o
   }
 
   return (
-    <Drawer title={data ? `任务详情：${data.name}` : '任务详情'} width={860}
+    <Drawer className="k8s-ux" title={data ? `任务详情：${data.name}` : '任务详情'} width={860}
       open={!!id} onClose={onClose}>
       {contextHolder}
       {data ? (

@@ -1,0 +1,229 @@
+/* K8s / 机器管理交互样式：对齐 k8smanager 参照站的按钮、操作菜单与弹窗组件。
+   仅作用于带 .k8s-ux 的页面容器，避免影响用户工作台其他模块。 */
+
+.k8s-ux .ant-btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.k8s-ux .ant-btn-sm {
+  height: 30px;
+  padding: 0 10px;
+}
+
+.k8s-ux .ant-btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border-color: #3b82f6;
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.22);
+}
+
+.k8s-ux .ant-btn-primary:hover,
+.k8s-ux .ant-btn-primary:focus {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  border-color: #60a5fa;
+}
+
+.k8s-ux .ant-btn-dangerous {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #fff;
+}
+
+/* 行操作图标按钮：参照站 34x34 圆角按钮，代替平铺的文字链接 */
+.k8s-ux .k8s-more-btn.ant-btn {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  font-size: 18px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  box-shadow: none;
+}
+
+.k8s-ux .k8s-more-btn.ant-btn:hover {
+  color: #2563eb;
+  border-color: #60a5fa;
+  background: #eff6ff;
+}
+
+.k8s-ux .ant-dropdown-menu {
+  min-width: 190px;
+  padding: 4px;
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+}
+
+.k8s-ux .ant-dropdown-menu-item {
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+
+.k8s-ux .ant-dropdown-menu-item .anticon {
+  margin-right: 8px;
+  color: #64748b;
+}
+
+.k8s-ux .ant-dropdown-menu-item-danger,
+.k8s-ux .ant-dropdown-menu-item-danger .anticon {
+  color: #dc2626 !important;
+}
+
+/* 表格：序号列与操作列保持一致宽度 */
+.k8s-ux .ant-table-thead > tr > th {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+}
+
+.k8s-ux .ant-table-tbody > tr > td {
+  font-size: 12px;
+}
+
+.k8s-ux .k8s-row-warning > td {
+  background: #fffbeb !important;
+}
+
+/* 弹窗：参照站 ModalDialog 的分节标题与键值列表 */
+.k8s-ux .ant-modal-content {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.k8s-ux .k8s-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.k8s-ux .k8s-detail-grid > div {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.k8s-ux .k8s-detail-grid span {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.k8s-ux .k8s-detail-grid strong {
+  display: block;
+  font-size: 13px;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k8s-ux .k8s-detail-section {
+  margin: 14px 0;
+}
+
+.k8s-ux .k8s-detail-section h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  border-left: 3px solid #3b82f6;
+  padding-left: 8px;
+}
+
+.k8s-ux .k8s-kv-list {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.k8s-ux .k8s-kv-row {
+  display: grid;
+  grid-template-columns: 44px minmax(120px, 1fr) minmax(120px, 1.4fr);
+  gap: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  align-items: center;
+}
+
+.k8s-ux .k8s-kv-row:nth-child(odd) {
+  background: #f8fafc;
+}
+
+.k8s-ux .k8s-kv-row .idx {
+  color: #94a3b8;
+}
+
+.k8s-ux .k8s-kv-row .key {
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.k8s-ux .k8s-kv-row .value {
+  color: #0f172a;
+  overflow-wrap: anywhere;
+}
+
+.k8s-ux .k8s-json-viewer,
+.k8s-ux .k8s-log-viewer {
+  background: #0f172a;
+  color: #dbeafe;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: Consolas, 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 420px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.k8s-ux .k8s-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.k8s-ux .k8s-filter-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+  font-size: 12px;
+}
+
+.k8s-ux .k8s-pill {
+  display: inline-flex;
+  gap: 4px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  margin-right: 8px;
+}
+
+.k8s-ux .k8s-selection-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 4px 10px;
+}

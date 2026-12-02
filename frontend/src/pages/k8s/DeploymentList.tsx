@@ -134,7 +134,7 @@ export default function DeploymentList() {
   }[status] ?? 0)
 
   return (
-    <Card bodyStyle={{ padding: 16 }}>
+    <Card className="k8s-ux" bodyStyle={{ padding: 16 }}>
       {contextHolder}
       <Space wrap style={{ marginBottom: 12 }}>
         <Input.Search allowClear placeholder="搜索部署名称 / 标识" style={{ width: 260 }}

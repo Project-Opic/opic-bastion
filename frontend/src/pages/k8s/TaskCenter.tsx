@@ -92,7 +92,7 @@ export default function TaskCenter() {
   }
 
   return (
-    <Card bodyStyle={{ padding: 16 }}>
+    <Card className="k8s-ux" bodyStyle={{ padding: 16 }}>
       {contextHolder}
       <Space wrap style={{ marginBottom: 12 }}>
         <Select allowClear placeholder="全部类型" style={{ width: 190 }} value={taskType}

@@ -77,7 +77,8 @@ func Register(v1 *gin.RouterGroup) {
 	write.POST("/k8s/resources/:resource", manage(ResourceCreate)...)
 	write.POST("/k8s/actions/:action", manage(ResourceAction)...)
 	authed.GET("/k8s/logs/pods", PodLogs)
-	authed.GET("/k8s/pods/exec", PodExec)
+	authed.GET("/k8s/pods/exec/preflight", PodExecPreflight)
+	// PodExec 走 RegisterTerminalRoutes 注册（需要 WSQueryToken 支持浏览器 WebSocket）。
 
 	// ---- IF-GOV 治理域（B 层 k8s_resource / k8s_observability / k8s_audit / k8s_platform）----
 	authed.GET("/k8s/dashboard", Dashboard)

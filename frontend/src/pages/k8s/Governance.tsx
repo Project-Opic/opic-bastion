@@ -191,7 +191,7 @@ export default function Governance() {
   )
 
   return (
-    <Card bodyStyle={{ padding: 16 }}>
+    <Card className="k8s-ux" bodyStyle={{ padding: 16 }}>
       {contextHolder}
       <Space wrap style={{ marginBottom: 12 }}>
         <Select

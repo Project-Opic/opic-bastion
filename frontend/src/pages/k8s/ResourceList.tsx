@@ -172,7 +172,7 @@ export default function ResourceList() {
   ]
 
   return (
-    <Card bodyStyle={{ padding: 16 }}>
+    <Card className="k8s-ux" bodyStyle={{ padding: 16 }}>
       {contextHolder}
       <Tabs
         activeKey={group}

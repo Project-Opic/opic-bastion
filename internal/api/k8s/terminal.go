@@ -273,6 +273,20 @@ func MachineSSH(c *gin.Context) {
 // RegisterTerminalRoutes 单独注册，避免把 WS 路由混进普通 authed 组。
 func RegisterTerminalRoutes(v1 *gin.RouterGroup) {
 	v1.GET("/machines/servers/:id/ssh", WSQueryToken(), middleware.LoginRequired(), MachineSSH)
+	// 浏览器原生 WebSocket 不能设置 Authorization 头，必须走 WSQueryToken 注入。
+	v1.GET("/k8s/pods/exec", WSQueryToken(), middleware.LoginRequired(), PodExec)
+}
+
+// PodExecPreflight 在进入容器弹窗确认前调用，避免浏览器 WebSocket 握手失败后
+// 只能看到笼统的 400；返回节点/密码是否具备及不可用的具体原因。
+func PodExecPreflight(c *gin.Context) {
+	clusterID, _ := strconv.ParseInt(strings.TrimSpace(c.Query("cluster")), 10, 64)
+	_, _, _, _, err := svc.PodExecTarget(clusterID)
+	if err != nil {
+		common.OKJSON(c, map[string]any{"available": false, "reason": err.Error()}, "")
+		return
+	}
+	common.OKJSON(c, map[string]any{"available": true, "reason": ""}, "")
 }
 
 // PodExec GET /api/v1/k8s/pods/exec?cluster=&namespace=&pod=&container=&token=

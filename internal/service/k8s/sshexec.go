@@ -145,10 +145,12 @@ func SSHCredentialsForMachine(id int64) (string, int64, string, string, error) {
 // 终端命令在该节点上通过 kubectl exec 执行（见 04-k8s-parity.md P07：
 // Kubernetes exec 原生协议是 SPDY，当前环境无可用 SPDY 客户端，故走节点 kubectl 通道）。
 func PodExecTarget(clusterID int64) (string, int64, string, string, error) {
-	row, err := ops.One(`SELECT m.ip_address, m.ssh_port, m.ssh_user, m.encrypted_password
+	// clusterID 来自已解析的 int64，直接内联避免 GORM Raw 在带 ::jsonb 转换的
+	// SQL 上误判占位符（此前报 "expected 1 arguments, got 0"）。
+	row, err := ops.One(fmt.Sprintf(`SELECT m.ip_address, m.ssh_port, m.ssh_user, m.encrypted_password
 		FROM biz_k8s_machine m
-		JOIN biz_k8s_cluster c ON c.slug = m.cluster_name AND c.id = $1
-		ORDER BY CASE WHEN m.roles @> '["master"]'::jsonb THEN 0 ELSE 1 END, m.id LIMIT 1`, clusterID)
+		JOIN biz_k8s_cluster c ON c.slug = m.cluster_name AND c.id = %d
+		ORDER BY CASE WHEN m.roles @> '["master"]'::jsonb THEN 0 ELSE 1 END, m.id LIMIT 1`, clusterID))
 	if err != nil {
 		return "", 0, "", "", err
 	}

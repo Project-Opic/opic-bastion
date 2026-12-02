@@ -62,7 +62,7 @@ export default function Dashboard() {
   ]
 
   return (
-    <Card bodyStyle={{ padding: 16 }}>
+    <Card className="k8s-ux" bodyStyle={{ padding: 16 }}>
       <Space wrap style={{ marginBottom: 12 }}>
         <Select allowClear placeholder="选择集群" style={{ width: 240 }} value={cluster}
           onChange={setCluster}

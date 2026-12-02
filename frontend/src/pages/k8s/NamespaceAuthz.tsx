@@ -96,7 +96,7 @@ export default function NamespaceAuthz() {
   ]
 
   return (
-    <Card bodyStyle={{ padding: 16 }}>
+    <Card className="k8s-ux" bodyStyle={{ padding: 16 }}>
       {contextHolder}
       <Space wrap style={{ marginBottom: 12 }}>
         <Select allowClear placeholder="选择集群" style={{ width: 220 }} value={cluster} onChange={setCluster}

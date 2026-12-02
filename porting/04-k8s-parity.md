@@ -212,3 +212,45 @@
   快照刷新 `SUC0000`（`generated_at=2026-12-02 02:48:59`）。
 - 浏览器复核（`/tmp/browser-compare/verify-bodylimit.js`）：三页分别渲染 10 / 20 / 21 行，
   无告警条、无 JS 错误，页面正文含真实数据。
+
+## 七、界面交互体验对齐（2026-12-02 14:40）
+
+用浏览器逐页登录参照站与移植站，采集按钮 class、更多操作子菜单、弹窗字段与表单控件
+（`/tmp/browser-compare/ux-deep-ref.txt`），对照移植站现状后补齐。
+
+### 交互差异与补齐
+
+| 维度 | 参照站 | 补齐前 | 补齐后 |
+|---|---|---|---|
+| 行操作 | `icon-button k8s-action-trigger` 更多操作图标 + 浮动子菜单 | 平铺的 link 文字按钮 | 统一 `K8sActionMenu`：34×34 图标按钮 + 带图标下拉菜单，危险项红色 |
+| 资源页菜单 | 详情 / YAML / 进入容器 / 查看日志 / 编辑 / 调度·驱逐 / 扩缩容·重启 / 查看 Secret / 删除 | 平铺按钮，无 YAML、无批量 | 全量菜单 + 勾选列 + 批量删除/批量重启 + 操作结果表 |
+| 详情弹窗 | 资源类型/命名空间/状态/创建时间四宫格 + Labels/Annotations/Conditions/关联事件/运行详情/YAML 摘要 | Drawer 里三块 JSON | `K8sDetailModal` 分节复刻 |
+| 查看日志 | 行数 / 容器 / 关键词 / 上次运行日志 + 查询 / 刷新日志 | 只有纯文本 Modal | `PodLogModal` 全筛选控件 |
+| 进入 Pod | 确认弹窗（写审计）→ 容器选择 → 终端 | 直接弹终端 | `PodExecDialog`：确认 → 前置检查 → 容器选择 + 终端 |
+| 新增资源 | 分资源类型表单 + 键值编辑器（数据/Labels/Annotations） | JSON 文本域 | 结构化表单覆盖 Namespace/ConfigMap/Secret/Service/Ingress/PVC/StorageClass，其他类型仍支持 JSON |
+| Helm 管理 | 详情 / 编辑 / 删除子菜单 + Chart 引用/复用 Values/Values YAML 表单 | 更新/卸载平铺按钮 | 子菜单 + 详情弹窗 + 参照字段表单 |
+| 集群/机器页 | 更多操作子菜单（含 SSH 登录、连接测试、检测历史等） | 混合平铺按钮 | 统一图标子菜单，按钮主色/圆角/高度对齐参照站 |
+
+新增公共组件：`components/k8s/{K8sActionMenu,KeyValueEditor,K8sDetailModal,PodLogModal,PodExecDialog}.tsx`；
+样式 `styles/k8s-ux.css`（仅作用于带 `.k8s-ux` 的页面，避免污染工作台其他模块）。
+
+### 后端配合修复
+
+- Pod exec 原挂在 `authed` 组，浏览器 WebSocket 无法携带 Authorization 头；
+  改由 `RegisterTerminalRoutes` 注册并挂 `WSQueryToken()`，支持 `?token=` 注入。
+- 新增 `GET /k8s/pods/exec/preflight`：打开终端前返回节点/密码是否具备及具体原因，
+  避免 WebSocket 握手 400 只在控制台报笼统错误。
+- `PodExecTarget` 的 SQL 去掉 `$1` 占位符（GORM Raw 在 `::jsonb` 转换旁误判占位符，
+  报 `expected 1 arguments, got 0`），改为已解析 int64 内联。
+
+### 现网验证
+
+- 镜像：后端 `opic-k8smanager:69a463f-ux4`、前端 `opic-k8smanager-frontend:69a463f-ux2`，
+  均推送私有仓库并切换现网；迁移版本仍为 17。
+- 浏览器复核（`/tmp/browser-compare/verify-ux.js`）：
+  Pod 菜单 `["详情","YAML","进入容器","查看日志","编辑","删除"]`；
+  日志弹窗含四项筛选且读到 34.5k 字符日志；
+  进入容器经前置检查后在确认弹窗明确提示「集群节点未托管 SSH 密码，无法打开 Pod 终端」；
+  配置/Helm/集群/机器菜单项与参照站一致；`ERRORS []`。
+- 已知限制：集群 cic3fs 的机器台账未托管 SSH 密码，Pod exec 终端在当前环境无法真正连入；
+  补齐凭据后即可使用（参照站同样依赖节点可达性）。
