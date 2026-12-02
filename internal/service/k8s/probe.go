@@ -184,7 +184,8 @@ func probeClusterHTTP(cluster Cluster, cred *Credential) (ProbeResult, error) {
 	if err != nil {
 		return ProbeResult{}, err
 	}
-	tlsConfig := &tls.Config{MinVersion: tls.VersionTLS12}
+	// tls-server-name：kubeconfig 经隧道/LB 访问时，证书 SAN 与实际连接地址不同（标准字段）。
+	tlsConfig := &tls.Config{MinVersion: tls.VersionTLS12, ServerName: meta.TLSServerName}
 	if ca := decodeMaterial(meta.CertificateAuthorityData); len(ca) > 0 {
 		pool := x509.NewCertPool()
 		if pool.AppendCertsFromPEM(ca) {

@@ -60,20 +60,22 @@ func onlyBase64(s string) bool {
 
 // KubeconfigMetadata 是 kubeconfig 中可安全外露的元数据与证书材料（不落明文表）。
 type KubeconfigMetadata struct {
-	ClusterName            string `json:"cluster_name"`
-	ContextName            string `json:"context_name"`
-	UserName               string `json:"user_name"`
-	APIServer              string `json:"api_server"`
+	ClusterName              string `json:"cluster_name"`
+	ContextName              string `json:"context_name"`
+	UserName                 string `json:"user_name"`
+	APIServer                string `json:"api_server"`
+	TLSServerName            string `json:"tls_server_name,omitempty"`
 	CertificateAuthorityData string `json:"certificate_authority_data"`
-	ClientCertificateData  string `json:"client_certificate_data"`
-	ClientKeyData          string `json:"client_key_data"`
-	Token                  string `json:"token"`
+	ClientCertificateData    string `json:"client_certificate_data"`
+	ClientKeyData            string `json:"client_key_data"`
+	Token                    string `json:"token"`
 }
 
 type kcNamedCluster struct {
 	Name    string `yaml:"name"`
 	Cluster struct {
-		Server                  string `yaml:"server"`
+		Server                   string `yaml:"server"`
+		TLSServerName            string `yaml:"tls-server-name"`
 		CertificateAuthorityData string `yaml:"certificate-authority-data"`
 	} `yaml:"cluster"`
 }
@@ -96,7 +98,7 @@ type kcNamedUser struct {
 }
 
 type kubeconfigDoc struct {
-	CurrentContext string          `yaml:"current-context"`
+	CurrentContext string           `yaml:"current-context"`
 	Clusters       []kcNamedCluster `yaml:"clusters"`
 	Contexts       []kcNamedContext `yaml:"contexts"`
 	Users          []kcNamedUser    `yaml:"users"`
@@ -163,9 +165,10 @@ func ParseKubeconfigText(raw string) (KubeconfigMetadata, error) {
 	}
 	return KubeconfigMetadata{
 		ClusterName: name, ContextName: contextName, UserName: userName, APIServer: server,
+		TLSServerName:            clusterItem.Cluster.TLSServerName,
 		CertificateAuthorityData: clusterItem.Cluster.CertificateAuthorityData,
-		ClientCertificateData: userItem.User.ClientCertificateData,
-		ClientKeyData: userItem.User.ClientKeyData, Token: userItem.User.Token,
+		ClientCertificateData:    userItem.User.ClientCertificateData,
+		ClientKeyData:            userItem.User.ClientKeyData, Token: userItem.User.Token,
 	}, nil
 }
 

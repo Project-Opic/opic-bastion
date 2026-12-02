@@ -66,7 +66,8 @@ func newK8sRESTForCluster(clusterID int64) (*k8sREST, error) {
 	if server == "" {
 		return nil, errors.New("kubeconfig 中没有可用的 API Server 地址")
 	}
-	tlsConfig := &tls.Config{MinVersion: tls.VersionTLS12}
+	// 经 SSH 隧道/负载均衡访问时，证书 SAN 与连接地址不同，按 kubeconfig 的 tls-server-name 校验。
+	tlsConfig := &tls.Config{MinVersion: tls.VersionTLS12, ServerName: meta.TLSServerName}
 	if ca := decodeMaterial(meta.CertificateAuthorityData); len(ca) > 0 {
 		pool := x509.NewCertPool()
 		if pool.AppendCertsFromPEM(ca) {
