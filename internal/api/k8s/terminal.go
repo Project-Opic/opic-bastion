@@ -10,6 +10,7 @@ import (
 	"crypto/sha1"
 	"encoding/base64"
 	"encoding/binary"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -278,11 +279,11 @@ func RegisterTerminalRoutes(v1 *gin.RouterGroup) {
 }
 
 // PodExecPreflight 在进入容器弹窗确认前调用，避免浏览器 WebSocket 握手失败后
-// 只能看到笼统的 400；返回节点/密码是否具备及不可用的具体原因。
+// 只能看到笼统的 400。改用 kubeconfig 直连后，前置条件仅为集群启用且凭据有效，
+// 不再要求机器台账节点托管 SSH 密码。
 func PodExecPreflight(c *gin.Context) {
 	clusterID, _ := strconv.ParseInt(strings.TrimSpace(c.Query("cluster")), 10, 64)
-	_, _, _, _, err := svc.PodExecTarget(clusterID)
-	if err != nil {
+	if err := svc.ExecPreflight(clusterID); err != nil {
 		common.OKJSON(c, map[string]any{"available": false, "reason": err.Error()}, "")
 		return
 	}
@@ -290,8 +291,9 @@ func PodExecPreflight(c *gin.Context) {
 }
 
 // PodExec GET /api/v1/k8s/pods/exec?cluster=&namespace=&pod=&container=&token=
-// 与上游 WebSocket exec 的区别见 04-k8s-parity.md P07：本机无 SPDY 客户端，
-// 改为在集群节点上执行 kubectl exec，再把 SSH 流桥接到 WebSocket。
+// 与参照站一致：用集群 kubeconfig 直连 API Server 的 exec 子资源（WebSocket
+// v4.channel.k8s.io），把 K8s 的 stdin/stdout/stderr/status 通道桥接到浏览器 WS。
+// 不再经 SSH 跳板，因此不依赖机器台账是否托管 SSH 密码。
 func PodExec(c *gin.Context) {
 	clusterID, _ := strconv.ParseInt(strings.TrimSpace(c.Query("cluster")), 10, 64)
 	namespace := strings.TrimSpace(c.Query("namespace"))
@@ -306,11 +308,14 @@ func PodExec(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "container 参数包含非法字符"})
 		return
 	}
-	host, port, user, password, err := svc.PodExecTarget(clusterID)
+	// 先直连 exec 子资源，握手成功后才升级浏览器 WS：失败时可用普通 JSON 返回具体原因。
+	exec, err := svc.DialPodExec(clusterID, namespace, pod, container)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
+	defer exec.Close()
+
 	ws, err := upgradeWebSocket(c.Writer, c.Request)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
@@ -318,102 +323,72 @@ func PodExec(c *gin.Context) {
 	}
 	defer ws.raw.Close()
 
-	parts := []string{"kubectl", "-n", namespace, "exec", "-it", pod}
-	if container != "" {
-		parts = append(parts, "-c", container)
-	}
-	parts = append(parts, "--", "sh")
-	command := strings.Join(parts, " ")
-	cfg := &ssh.ClientConfig{
-		User: user, Auth: []ssh.AuthMethod{ssh.Password(password)},
-		HostKeyCallback: ssh.InsecureIgnoreHostKey(), Timeout: 10 * time.Second,
-	}
-	client, err := ssh.Dial("tcp", net.JoinHostPort(host, fmt.Sprint(port)), cfg)
-	if err != nil {
-		_ = ws.writeText("\r\n[连接节点失败] " + err.Error() + "\r\n")
-		return
-	}
-	defer client.Close()
-	session, err := client.NewSession()
-	if err != nil {
-		_ = ws.writeText("\r\n[会话失败] " + err.Error() + "\r\n")
-		return
-	}
-	defer session.Close()
-	modes := ssh.TerminalModes{ssh.ECHO: 1, ssh.TTY_OP_ISPEED: 14400, ssh.TTY_OP_OSPEED: 14400}
-	if err := session.RequestPty("xterm-256color", 40, 120, modes); err != nil {
-		_ = ws.writeText("\r\n[PTY 失败] " + err.Error() + "\r\n")
-		return
-	}
-	stdin, err := session.StdinPipe()
-	if err != nil {
-		return
-	}
-	stdout, err := session.StdoutPipe()
-	if err != nil {
-		return
-	}
-	stderr, err := session.StderrPipe()
-	if err != nil {
-		return
-	}
-	if err := session.Start(command); err != nil {
-		_ = ws.writeText("\r\n[kubectl exec 启动失败] " + err.Error() + "\r\n")
-		return
-	}
-	_ = ws.writeText(fmt.Sprintf("\r\n已通过节点 %s 连接 %s/%s，输入 exit 退出。\r\n", host, namespace, pod))
+	_ = ws.writeText(fmt.Sprintf("\r\n已进入 %s/%s，输入 exit 退出。\r\n", namespace, pod))
 
 	var once sync.Once
 	closeAll := func() {
 		once.Do(func() {
-			_ = stdin.Close()
-			_ = ws.writeFrame(0x8, []byte{})
+			exec.SendClose()
+			_ = exec.Close()
+			_ = ws.writeFrame(0x8, nil)
 		})
 	}
+	// K8s exec → 浏览器：把 stdout/stderr 通道写成终端文本帧；status 通道判定正常/异常结束。
 	go func() {
-		buffer := make([]byte, 4096)
 		for {
-			n, err := stdout.Read(buffer)
-			if n > 0 && ws.writeText(string(buffer[:n])) != nil {
+			msg, err := exec.ReadMessage()
+			if err != nil {
+				if err != io.EOF && !strings.Contains(err.Error(), "closed") {
+					_ = ws.writeText("\r\n[Pod 连接断开] " + err.Error() + "\r\n")
+				}
 				closeAll()
 				return
 			}
-			if err != nil {
+			switch msg.Channel {
+			case svc.ChanStdout, svc.ChanStderr:
+				if len(msg.Payload) > 0 && ws.writeText(string(msg.Payload)) != nil {
+					closeAll()
+					return
+				}
+			case svc.ChanStatus:
+				if svc.StatusIsSuccess(msg.Payload) {
+					_ = ws.writeText("\r\n[会话已结束]\r\n")
+				} else {
+					_ = ws.writeText("\r\n[Pod exec 失败] " + svc.StatusMessage(msg.Payload) + "\r\n")
+				}
 				closeAll()
 				return
 			}
 		}
 	}()
-	go func() {
-		buffer := make([]byte, 4096)
-		for {
-			n, err := stderr.Read(buffer)
-			if n > 0 && ws.writeText(string(buffer[:n])) != nil {
-				closeAll()
-				return
-			}
-			if err != nil {
-				closeAll()
-				return
-			}
-		}
-	}()
+	// 浏览器 → K8s exec：文本帧写入 stdin；JSON 控制消息（xterm 尺寸）转 resize。
 	for {
 		opcode, payload, err := ws.readFrame()
 		if err != nil {
 			closeAll()
-			_ = session.Wait()
 			return
 		}
 		switch opcode {
 		case 0x1, 0x2:
-			if _, err := stdin.Write(payload); err != nil {
+			if len(payload) == 0 {
+				continue
+			}
+			if payload[0] == '{' {
+				var ctl struct {
+					Cols int `json:"cols"`
+					Rows int `json:"rows"`
+				}
+				if json.Unmarshal(payload, &ctl) == nil && ctl.Cols > 0 && ctl.Rows > 0 {
+					_ = exec.SendResize(ctl.Cols, ctl.Rows)
+					continue
+				}
+			}
+			if err := exec.SendStdin(payload); err != nil {
 				closeAll()
 				return
 			}
 		case 0x8:
 			closeAll()
-			_ = session.Wait()
 			return
 		case 0x9:
 			_ = ws.writeFrame(0xa, payload)

@@ -98,7 +98,7 @@
 
 | 编号 | 上游 | 移植侧 | 理由 |
 |---|---|---|---|
-| P07 | Pod exec 走 Kubernetes SPDY 协议 | 在集群节点上执行 `kubectl exec -it`，SSH 流桥接 WebSocket | 本地模块缓存无 SPDY 客户端且外网不可达；要求节点已托管 SSH 密码且装有 kubectl |
+| P07 | Pod exec 走 Kubernetes SPDY 协议 | 已在 2026-12-03 改为 kubeconfig 直连 WebSocket exec（`v4.channel.k8s.io`），与参照站同口径；不再要求节点托管 SSH 密码（详见下方「Pod exec 直连化」） | 早期因本地模块缓存无 SPDY 客户端退化为 SSH 跳板；K8s ≥1.20 的 exec 子资源支持 WebSocket，用标准库自研最小客户端即可绕开 SPDY 依赖 |
 | P08 | Channels / `gorilla-websocket` 终端 | 自实现最小 RFC 6455（握手、掩码帧、ping/pong、close） | 无新依赖，二进制不膨胀；仅文本帧，满足终端需求 |
 | P09 | 部署由 Django Celery worker 排队 | Go goroutine 异步执行，状态与日志落 PG | 底座已有 Temporal 但 K8s 域沿用轻量执行器；`simulated` 为默认模式，避免误操作真实机器 |
 | P10 | `K8sDeployment` 全字段快照 | 精简为 spec/request_snapshot JSONB | 保留编译内核所需的全部字段，其余审计字段由底座审计表承载 |
@@ -305,3 +305,41 @@
   → 删除确认 → 恢复 4 项；必填校验提示文案正确；折叠后分类栏 56px；`ERRORS []`。
 - 镜像：后端 `opic-k8smanager:69a463f-baseline3`、前端
   `opic-k8smanager-frontend:69a463f-baseline3`，迁移版本 18。
+
+## 九、Pod exec 直连化（2026-12-03 15:50）：修复「集群节点未托管 SSH 密码」
+
+### 问题与定性
+
+现网 `/k8s/pods` 点「进入容器」报「集群节点未托管 SSH 密码，无法打开 Pod 终端」。
+这不是随机故障，而是 P07 遗留的实现路径缺陷：Go 侧经 SSH 跳板（在机器台账选节点 →
+SSH 登录 → `kubectl exec -it`）强依赖节点托管密码；参照站用 kubeconfig 直连 exec
+子资源（`connect_get_namespaced_pod_exec`），不依赖节点密码。现网 6 台台账节点
+`encrypted_password` 全空、`cluster_name` 全空，且 cic3fs 集群 slug 为空串，
+JOIN `c.slug = m.cluster_name AND c.id=3` 的 `''=''` 命中无密码节点触发报错。
+
+### 修复方案（方案 A：kubeconfig 直连）
+
+- 新增 `internal/service/k8s/exec_client.go`：自研最小 RFC6455 **客户端**（握手、掩码帧、
+  分片重组、ping/pong、关闭帧），用 kubeconfig 的 CA/客户端证书/`tls-server-name` 建 mTLS，
+  直连 API Server 的 `exec` 子资源，子协议 `v4.channel.k8s.io`。
+  channel 语义：0=stdin、1=stdout、2=stderr、3=status(JSON `status:Success` 正常结束)、4=resize。
+  复用 `newK8sConnInfo` 统一 REST/WS 两条路径的 server/token/TLS 口径（从 `newK8sRESTForCluster`
+  抽出）。
+- `internal/api/k8s/terminal.go` 的 `PodExec` 改为：先 `DialPodExec` 握手（失败用普通 JSON 返回
+  具体原因），成功后升级浏览器 WS，双向桥接 stdout/stderr/status 与 stdin/resize；
+  `PodExecPreflight` 改为校验集群启用 + kubeconfig 有效，不再查机器密码。
+- 单元测试 `exec_client_test.go` 9 项：客户端帧掩码、服务端帧解掩码、ping→pong、
+  分片重组、握手 Accept/子协议校验（含失败分支）、status 判定、stdin/resize 帧。
+  `go build ./...` 与 `go test ./...` 全通过。
+
+### 可行性探针（HA-INFRA 节点，不回显凭据）
+
+- 集群 3 cic3fs 已托管 kubeconfig（凭据表 8312 字符，mTLS 客户端证书），
+  API Server `https://55.122.12.79:6443` TCP 可达，`/version` 返回 K8s **v1.35.4**。
+- 对 `exec` 子资源发 WebSocket 升级请求：`HTTP/1.1 101 Switching Protocols` +
+  `Sec-WebSocket-Protocol: v4.channel.k8s.io`，并收到 exec 通道首帧——协议可用。
+
+### 方案 B（机器管理 SSH 登录）
+
+机器台账 SSH 登录保持 SSH 直连路径（`MachineSSH` → `SSHCredentialsForMachine`），
+补齐台账节点的加密 SSH 密码即可使用，与方案 A 的 Pod exec 路径相互独立。

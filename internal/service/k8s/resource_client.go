@@ -35,8 +35,16 @@ type k8sREST struct {
 	client *http.Client
 }
 
-// newK8sRESTForCluster 从库里的加密 kubeconfig 构造句柄；调用方负责集群存在性校验。
-func newK8sRESTForCluster(clusterID int64) (*k8sREST, error) {
+// k8sConnInfo 是从 kubeconfig 解出的连接要素，REST 与 WebSocket exec 共用同一套
+// server / token / TLS 口径，避免两条路径对证书或 tls-server-name 的处理漂移。
+type k8sConnInfo struct {
+	server    string
+	token     string
+	tlsConfig *tls.Config
+}
+
+// newK8sConnInfo 校验集群与凭据状态，并从加密 kubeconfig 构造连接要素。
+func newK8sConnInfo(clusterID int64) (*k8sConnInfo, error) {
 	cluster, err := clusterDB.GetCluster(clusterID)
 	if err != nil {
 		return nil, err
@@ -81,10 +89,19 @@ func newK8sRESTForCluster(clusterID int64) (*k8sREST, error) {
 		}
 		tlsConfig.Certificates = []tls.Certificate{pair}
 	}
+	return &k8sConnInfo{server: server, token: meta.Token, tlsConfig: tlsConfig}, nil
+}
+
+// newK8sRESTForCluster 从库里的加密 kubeconfig 构造句柄；调用方负责集群存在性校验。
+func newK8sRESTForCluster(clusterID int64) (*k8sREST, error) {
+	info, err := newK8sConnInfo(clusterID)
+	if err != nil {
+		return nil, err
+	}
 	return &k8sREST{
-		server: server,
-		token:  meta.Token,
-		client: &http.Client{Timeout: k8sRequestTimeout, Transport: &http.Transport{TLSClientConfig: tlsConfig}},
+		server: info.server,
+		token:  info.token,
+		client: &http.Client{Timeout: k8sRequestTimeout, Transport: &http.Transport{TLSClientConfig: info.tlsConfig}},
 	}, nil
 }
 
