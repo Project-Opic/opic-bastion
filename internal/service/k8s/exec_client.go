@@ -65,16 +65,29 @@ const (
 	chanResize      = byte(4)
 	execFrameLimit  = 4 << 20 // 终端单帧上限 4 MiB，足够 TTY 输出
 	execDialTimeout = 10 * time.Second
+	execProbeWait   = 400 * time.Millisecond
 )
+
+// 交互 shell 候选，顺序对齐参照站：bash 的 readline 才支持上箭头历史；
+// /bin/sh 在很多镜像里是 dash，没有行编辑，按上箭头只会回显 ^[[A。
+// 最后保留裸 /bin/sh 作为极端精简镜像的兜底。
+var execShellCandidates = [][]string{
+	{"/bin/bash", "-i"},
+	{"/bin/sh", "-i"},
+	{"sh", "-i"},
+	{"/bin/sh"},
+}
 
 // execConn 是到 API Server exec 子资源的一条 WebSocket 连接（客户端模式）。
 type ExecConn struct {
-	raw net.Conn
-	rw  *bufio.ReadWriter
-	mu  sync.Mutex // 客户端帧写入必须串行（掩码帧头与载荷不能交错）
+	raw     net.Conn
+	rw      *bufio.ReadWriter
+	mu      sync.Mutex // 客户端帧写入必须串行（掩码帧头与载荷不能交错）
+	pending []ExecMessage // probeStartup 预读到的首屏输出，交给 ReadMessage 继续消费
 }
 
 // dialPodExec 用集群 kubeconfig 直连指定 Pod 的 exec 子资源。返回的连接在调用方 Close。
+// 按 execShellCandidates 顺序尝试交互式 shell：第一个可用的即返回，避免 dash 无历史的问题。
 func dialPodExec(clusterID int64, namespace, pod, container string) (*ExecConn, error) {
 	info, err := newK8sConnInfo(clusterID)
 	if err != nil {
@@ -84,14 +97,31 @@ func dialPodExec(clusterID int64, namespace, pod, container string) (*ExecConn, 
 	if err != nil || server.Host == "" {
 		return nil, errors.New("kubeconfig 中的 API Server 地址不合法")
 	}
+	var lastErr error
+	for _, args := range execShellCandidates {
+		conn, err := dialPodExecWithCommand(info, server, namespace, pod, container, args)
+		if err == nil {
+			return conn, nil
+		}
+		lastErr = err
+	}
+	if lastErr == nil {
+		lastErr = errors.New("没有可用的交互式 shell")
+	}
+	return nil, fmt.Errorf("建立 Pod exec 连接失败：%w", lastErr)
+}
+
+// dialPodExecWithCommand 用一组 command 参数建立 exec 连接，并探测 shell 是否立即可用。
+func dialPodExecWithCommand(info *k8sConnInfo, server *url.URL, namespace, pod, container string, command []string) (*ExecConn, error) {
 	query := url.Values{}
 	query.Set("stdin", "true")
 	query.Set("stdout", "true")
 	query.Set("stderr", "true")
 	query.Set("tty", "true")
-	// 参照站依次尝试 /bin/bash -i、/bin/sh -i、sh -i；这里以 /bin/sh 起交互式 shell，
-	// 与 SSH 跳板路径的 `kubectl exec ... -- sh` 行为一致。
-	query.Add("command", "/bin/sh")
+	// Kubernetes exec 的 command 是重复 query 参数，每个元素是一个 argv 元素。
+	for _, arg := range command {
+		query.Add("command", arg)
+	}
 	if container != "" {
 		query.Set("container", container)
 	}
@@ -104,11 +134,14 @@ func dialPodExec(clusterID int64, namespace, pod, container string) (*ExecConn, 
 		return nil, fmt.Errorf("连接 K8s API Server 失败：%w", err)
 	}
 	conn := &ExecConn{raw: rawConn, rw: bufio.NewReadWriter(bufio.NewReader(rawConn), bufio.NewWriter(rawConn))}
+	fail := func(err error) (*ExecConn, error) {
+		_ = rawConn.Close()
+		return nil, err
+	}
 
 	keyBytes := make([]byte, 16)
 	if _, err := rand.Read(keyBytes); err != nil {
-		_ = rawConn.Close()
-		return nil, err
+		return fail(err)
 	}
 	key := base64.StdEncoding.EncodeToString(keyBytes)
 	var req strings.Builder
@@ -123,18 +156,47 @@ func dialPodExec(clusterID int64, namespace, pod, container string) (*ExecConn, 
 	}
 	req.WriteString("\r\n")
 	if _, err := conn.rw.WriteString(req.String()); err != nil {
-		_ = rawConn.Close()
-		return nil, err
+		return fail(err)
 	}
 	if err := conn.rw.Flush(); err != nil {
-		_ = rawConn.Close()
-		return nil, err
+		return fail(err)
 	}
 	if err := conn.verifyHandshake(key); err != nil {
-		_ = rawConn.Close()
-		return nil, err
+		return fail(err)
+	}
+	// 命令不存在时握手仍可能成功，随后 status 通道立刻返回 Failure；
+	// 短暂预读一帧才能正确回退到下一个 shell 候选。
+	if err := conn.probeStartup(execProbeWait); err != nil {
+		return fail(err)
 	}
 	return conn, nil
+}
+
+// probeStartup 在握手后短暂等待首帧：status=Failure 说明该 shell 不可用；
+// 正常 stdout/stderr（提示符、bash 的 job control 警告）缓存下来，避免丢首屏。
+func (c *ExecConn) probeStartup(timeout time.Duration) error {
+	if c.raw == nil {
+		return nil
+	}
+	_ = c.raw.SetReadDeadline(time.Now().Add(timeout))
+	defer func() { _ = c.raw.SetReadDeadline(time.Time{}) }()
+	for {
+		msg, err := c.ReadMessage()
+		if err != nil {
+			if ne, ok := err.(net.Error); ok && ne.Timeout() {
+				return nil
+			}
+			return err
+		}
+		if msg.Channel == ChanStatus {
+			if statusIsSuccess(msg.Payload) {
+				return nil
+			}
+			return errors.New(statusMessage(msg.Payload))
+		}
+		c.pending = append(c.pending, msg)
+		return nil
+	}
 }
 
 // verifyHandshake 读取升级响应，校验 101、Accept 与子协议。非 101 时把响应体作为错误文案返回。
@@ -325,6 +387,11 @@ type ExecMessage struct {
 
 // readMessage 读下一条 exec 消息，跳过 ping/pong 控制帧。
 func (c *ExecConn) ReadMessage() (ExecMessage, error) {
+	if len(c.pending) > 0 {
+		msg := c.pending[0]
+		c.pending = c.pending[1:]
+		return msg, nil
+	}
 	for {
 		opcode, payload, err := c.ReadFrame()
 		if err != nil {

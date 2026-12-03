@@ -367,3 +367,26 @@ PTY 的 ANSI/光标/`\r` 覆盖不被解释；按键不逐字节进 PTY，bash r
   PodExec 的 resize 分支同步加 `type` 判别，避免终端里输入 JSON 被误判为控制消息。
 - 测试：`internal/api/k8s/terminal_test.go` 2 项（二进制帧 opcode/长度编码、非 UTF-8
   字节原样透传）；`go build ./...` 与 `go test ./...` 全通过；`npm run build` 通过。
+
+## 十一、Pod 终端上箭头历史修复（2026-12-03 17:00）：交互式 shell 口径
+
+### 问题定性
+真终端化后 SSH 正常、Pod 不按上箭头调历史。浏览器实测：输入命令后 `clear`，
+按 ArrowUp 屏幕出现字面量 `^[[A`，即按键字节已到对端但没有行编辑程序解释。
+根因在 `dialPodExec` 启动的是裸 `/bin/sh`（该 Pod 中 `/bin/sh -> dash`，
+`/bin/bash` 存在），dash 无 readline/history；SSH 走 `session.Shell()` 登录 shell，
+天然交互，故表现正常。此前回归脚本用 `echo HISTORY_MARK` 后直接查屏幕文本，
+命令输出本身就在屏幕上，造成假阳性。
+
+### 修复
+- `exec_client.go` 按参照站口径把 shell 候选改为
+  `/bin/bash -i` → `/bin/sh -i` → `sh -i` → `/bin/sh`（末位兜底极端精简镜像）；
+  `command` 以重复 query 参数逐元素传参。
+- 握手后新增 `probeStartup(400ms)`：命令不存在时 K8s 虽返回 101，但 status 通道会
+  立即给 Failure，预读一帧才能回退到下一个候选；正常首屏输出（提示符/警告）缓存进
+  `ExecConn.pending`，由 `ReadMessage` 先消费，避免丢首屏。
+- 补 2 项单测（候选顺序、pending 消费）；`go test ./...` 与 `go build ./...` 通过。
+- 现网镜像 `opic-k8smanager:405e447-history1`（digest `sha256:9c4e89d2`），
+  app/mcp healthy；严格回归：命令后 `clear` 再按两次 ArrowUp 能召回
+  `echo HIST_MARK_ZQ77`，提示符变为 `argocd@...:~$`，`ERRORS []`；
+  `verify-xterm-pod/ssh/resize`、`verify-ux`、`verify-baseline-flow` 全绿。

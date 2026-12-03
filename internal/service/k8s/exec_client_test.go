@@ -175,3 +175,32 @@ func TestSendStdinAndResize(t *testing.T) {
 		t.Fatalf("resize 载荷 = %q", body[1:])
 	}
 }
+
+func TestInteractiveShellCandidates(t *testing.T) {
+	if len(execShellCandidates) == 0 {
+		t.Fatal("交互 shell 候选不能为空")
+	}
+	first := execShellCandidates[0]
+	if len(first) != 2 || first[0] != "/bin/bash" || first[1] != "-i" {
+		t.Fatalf("首选必须是 bash 交互 shell，实际 %v", first)
+	}
+}
+
+func TestReadMessageDrainsPending(t *testing.T) {
+	c, _ := newTestExecConn(nil)
+	c.pending = []ExecMessage{
+		{Channel: chanStdout, Payload: []byte("prompt")},
+		{Channel: chanStdout, Payload: []byte("tail")},
+	}
+	first, err := c.ReadMessage()
+	if err != nil || string(first.Payload) != "prompt" {
+		t.Fatalf("预读首帧 = %q/%v", first.Payload, err)
+	}
+	second, err := c.ReadMessage()
+	if err != nil || string(second.Payload) != "tail" {
+		t.Fatalf("预读次帧 = %q/%v", second.Payload, err)
+	}
+	if len(c.pending) != 0 {
+		t.Fatalf("pending 未清空: %v", c.pending)
+	}
+}
