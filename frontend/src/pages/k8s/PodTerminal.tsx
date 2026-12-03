@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import { Alert, Button, Input, Modal, Space } from 'antd'
+import { Alert, Button, Modal, Space } from 'antd'
+import { useEffect } from 'react'
 import { getToken } from '../../api/request'
+import { useXtermTerminal } from '../../components/k8s/useXtermTerminal'
+import '../../styles/k8s-terminal.css'
 
 interface Props {
   target: { cluster?: number; namespace: string; pod: string; container?: string } | null
@@ -9,72 +11,66 @@ interface Props {
   embedded?: boolean
 }
 
+/** Pod 真终端：xterm.js ↔ WebSocket ↔ kubeconfig 直连的 K8s exec 字节流。 */
 export default function PodTerminal({ target, onClose, embedded = false }: Props) {
-  const [output, setOutput] = useState('')
-  const [command, setCommand] = useState('')
-  const [connected, setConnected] = useState(false)
-  const wsRef = useRef<WebSocket | null>(null)
-  const outputRef = useRef<HTMLDivElement | null>(null)
+  const { hostRef, connected, connect, disconnect, reset } = useXtermTerminal()
+  // 依赖拆成基本字段：外层每次渲染都会构造新的 target 对象，直接依赖它会反复重连。
+  const cluster = target?.cluster
+  const namespace = target?.namespace
+  const pod = target?.pod
+  const container = target?.container
 
   useEffect(() => {
-    if (!target) return
-    setOutput('正在连接…')
-    setConnected(false)
+    if (!cluster || !namespace || !pod) {
+      disconnect(true)
+      return
+    }
+    reset()
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
     const params = new URLSearchParams({
       token: getToken() ?? '',
-      cluster: String(target.cluster ?? ''),
-      namespace: target.namespace,
-      pod: target.pod,
-      ...(target.container ? { container: target.container } : {}),
+      cluster: String(cluster),
+      namespace,
+      pod,
+      ...(container ? { container } : {}),
     })
-    const socket = new WebSocket(`${protocol}//${window.location.host}/api/v1/k8s/pods/exec?${params.toString()}`)
-    wsRef.current = socket
-    socket.onopen = () => setConnected(true)
-    socket.onmessage = (event) => setOutput((prev) => (prev + String(event.data)).slice(-200000))
-    socket.onerror = () => setOutput((prev) => prev + '\r\n[WebSocket 错误]')
-    socket.onclose = () => {
-      setConnected(false)
-      setOutput((prev) => prev + '\r\n[连接已关闭]\r\n')
+    const url = `${protocol}//${window.location.host}/api/v1/k8s/pods/exec?${params.toString()}`
+    let cancelled = false
+    // 等 Modal 内容排版落地再量尺寸，否则第一屏折行位置是错的。
+    const raf = requestAnimationFrame(() => {
+      if (!cancelled) connect(url)
+    })
+    return () => {
+      cancelled = true
+      cancelAnimationFrame(raf)
+      disconnect(true)
     }
-    return () => { socket.close(); wsRef.current = null }
-  }, [target])
-
-  useEffect(() => {
-    if (outputRef.current) outputRef.current.scrollTop = outputRef.current.scrollHeight
-  }, [output])
+  }, [cluster, namespace, pod, container, connect, disconnect, reset])
 
   const content = (
     <>
-      {!connected ? <Alert type="warning" showIcon message="连接中或未找到集群节点" style={{ marginBottom: 8 }} /> : null}
-      <div ref={outputRef} style={{
-        background: '#0f172a', color: '#dbeafe', padding: 12, height: 420, overflow: 'auto',
-        fontFamily: 'Consolas, monospace', fontSize: 13, whiteSpace: 'pre-wrap', wordBreak: 'break-all',
-      }}>{output}</div>
-      <Input
-        value={command}
-        onChange={(e) => setCommand(e.target.value)}
-        onPressEnter={() => {
-          if (wsRef.current?.readyState === WebSocket.OPEN) wsRef.current.send(command + '\n')
-          setCommand('')
-        }}
-        placeholder="输入命令后回车（通过集群节点的 kubectl exec 执行）"
-        disabled={!connected}
-        style={{ marginTop: 8, fontFamily: 'monospace' }}
-      />
+      {!connected ? (
+        <Alert type="info" showIcon message="终端连接中，或会话已结束" style={{ marginBottom: 8 }} />
+      ) : null}
+      <div className="k8s-xterm-wrap">
+        <div ref={hostRef} className="k8s-xterm-host" />
+      </div>
     </>
   )
+
   if (embedded) return content
   return (
     <Modal
       title={`Pod 终端：${target ? `${target.namespace}/${target.pod}` : ''}`}
       open={!!target}
       onCancel={onClose}
-      width={860}
-      footer={<Space>
-        <Button onClick={onClose}>关闭</Button>
-        <Button danger onClick={() => wsRef.current?.close()}>断开连接</Button>
-      </Space>}
+      width={980}
+      footer={
+        <Space>
+          <Button onClick={onClose}>关闭</Button>
+          <Button danger onClick={() => disconnect()}>断开连接</Button>
+        </Space>
+      }
     >
       {content}
     </Modal>

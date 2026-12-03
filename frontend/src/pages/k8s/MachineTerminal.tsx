@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import { Alert, Button, Input, Modal, Space } from 'antd'
+import { Alert, Button, Modal, Space } from 'antd'
+import { useEffect } from 'react'
 import { getToken } from '../../api/request'
+import { useXtermTerminal } from '../../components/k8s/useXtermTerminal'
+import '../../styles/k8s-terminal.css'
 
 interface Props {
   machineId: number | null
@@ -8,81 +10,55 @@ interface Props {
   onClose: () => void
 }
 
-/** 机器 SSH Web 终端：浏览器原生 WebSocket ↔ 后端最小 RFC6455 ↔ x/crypto/ssh。 */
+/** 机器 SSH 真终端：xterm.js ↔ WebSocket ↔ x/crypto/ssh 的 PTY 字节流。 */
 export default function MachineTerminal({ machineId, machineName, onClose }: Props) {
-  const [output, setOutput] = useState('')
-  const [command, setCommand] = useState('')
-  const [connected, setConnected] = useState(false)
-  const wsRef = useRef<WebSocket | null>(null)
-  const outputRef = useRef<HTMLDivElement | null>(null)
+  const { hostRef, connected, dimensions, connect, disconnect, reset } = useXtermTerminal()
 
   useEffect(() => {
-    if (!machineId) return
-    setOutput('正在连接…')
-    setConnected(false)
+    if (!machineId) {
+      disconnect(true)
+      return
+    }
+    reset()
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const token = encodeURIComponent(getToken() ?? '')
-    const socket = new WebSocket(
-      `${protocol}//${window.location.host}/api/v1/machines/servers/${machineId}/ssh?token=${token}`,
-    )
-    wsRef.current = socket
-    socket.onopen = () => setConnected(true)
-    socket.onmessage = (event) => {
-      setOutput((prev) => (prev + String(event.data)).slice(-200000))
-    }
-    socket.onerror = () => setOutput((prev) => prev + '\r\n[WebSocket 错误]')
-    socket.onclose = () => {
-      setConnected(false)
-      setOutput((prev) => prev + '\r\n[连接已关闭]\r\n')
-    }
+    // 首屏按当前终端尺寸建 PTY（未初始化时用兜底值），连上后再 syncSizeNow 校正。
+    const { cols, rows } = dimensions()
+    const params = new URLSearchParams({
+      token: getToken() ?? '',
+      cols: String(cols),
+      rows: String(rows),
+    })
+    const url = `${protocol}//${window.location.host}/api/v1/machines/servers/${machineId}/ssh?${params.toString()}`
+    let cancelled = false
+    const raf = requestAnimationFrame(() => {
+      if (!cancelled) connect(url)
+    })
     return () => {
-      socket.close()
-      wsRef.current = null
+      cancelled = true
+      cancelAnimationFrame(raf)
+      disconnect(true)
     }
-  }, [machineId])
-
-  useEffect(() => {
-    if (outputRef.current) outputRef.current.scrollTop = outputRef.current.scrollHeight
-  }, [output])
-
-  const send = () => {
-    const value = command
-    setCommand('')
-    if (!wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) return
-    wsRef.current.send(value + '\n')
-  }
+  }, [machineId, dimensions, connect, disconnect, reset])
 
   return (
     <Modal
       title={`SSH 终端：${machineName ?? machineId}`}
       open={!!machineId}
       onCancel={onClose}
-      width={860}
+      width={980}
       footer={
         <Space>
           <Button onClick={onClose}>关闭</Button>
-          <Button danger onClick={() => wsRef.current?.close()}>断开连接</Button>
+          <Button danger onClick={() => disconnect()}>断开连接</Button>
         </Space>
       }
     >
-      {!connected ? <Alert type="warning" showIcon message="连接中或未托管 SSH 密码" style={{ marginBottom: 8 }} /> : null}
-      <div
-        ref={outputRef}
-        style={{
-          background: '#1f1f1f', color: '#d9d9d9', padding: 12, height: 420, overflow: 'auto',
-          fontFamily: 'monospace', fontSize: 13, whiteSpace: 'pre-wrap', wordBreak: 'break-all',
-        }}
-      >
-        {output}
+      {!connected ? (
+        <Alert type="info" showIcon message="终端连接中，或会话已结束" style={{ marginBottom: 8 }} />
+      ) : null}
+      <div className="k8s-xterm-wrap">
+        <div ref={hostRef} className="k8s-xterm-host" />
       </div>
-      <Input
-        value={command}
-        onChange={(e) => setCommand(e.target.value)}
-        onPressEnter={send}
-        placeholder="输入命令后回车（例如：hostname; uptime）"
-        disabled={!connected}
-        style={{ marginTop: 8, fontFamily: 'monospace' }}
-      />
     </Modal>
   )
 }

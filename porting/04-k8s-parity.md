@@ -343,3 +343,27 @@ JOIN `c.slug = m.cluster_name AND c.id=3` 的 `''=''` 命中无密码节点触�
 
 机器台账 SSH 登录保持 SSH 直连路径（`MachineSSH` → `SSHCredentialsForMachine`），
 补齐台账节点的加密 SSH 密码即可使用，与方案 A 的 Pod exec 路径相互独立。
+
+## 十、终端交互真终端化（2026-12-03 16:40）：从日志框改为 xterm.js
+
+### 问题定性
+"进入容器/SSH 登录"此前是 `div 累加字符串 + <Input> 整行发送`，不是终端模拟器：
+PTY 的 ANSI/光标/`\r` 覆盖不被解释；按键不逐字节进 PTY，bash readline 的方向键、
+退格、Tab、Ctrl、历史全失效；输入回显重复；尺寸不协商。参照站两个终端组件
+（`K8sPodTerminal.vue`、`MachineSshTerminal.vue`）本来就用 `@xterm/xterm` +
+`@xterm/addon-fit`，属移植时的实现降级，不是技术限制。
+
+### 实现
+- 前端新增 `components/k8s/useXtermTerminal.ts` 共享 hook + `styles/k8s-terminal.css`：
+  - 输出攒到 requestAnimationFrame 一次性 `term.write(Uint8Array)`，攒够 64KiB 立即写；
+  - 等 `document.fonts.ready` 再建终端并 fit；只用默认 DOM 渲染器，不挂 WebGL；
+  - `fitAddon.proposeDimensions()` 只在行列真变化时 `term.resize` 并上报，节流 250ms；
+  - `term.onData` 原字节转发，不做本地回显/按键翻译；宿主 0×0 时不 fit。
+- `PodTerminal.tsx`、`MachineTerminal.tsx` 改为真终端（保留弹窗、容器选择与断开按钮），
+  `package.json` 加 `@xterm/xterm@^6.0.0`、`@xterm/addon-fit@^0.11.0`，lockfile 已更新。
+- 后端 `terminal.go`：`writeTerminal` 统一发二进制帧（0x2），避免 PTY 非 UTF-8 字节
+  被浏览器按 UTF-8 替换；`MachineSSH` 从 query 读 `cols/rows` 建 PTY，输入循环识别
+  `{"type":"resize","cols":N,"rows":M}` → `session.WindowChange(rows, cols)`；
+  PodExec 的 resize 分支同步加 `type` 判别，避免终端里输入 JSON 被误判为控制消息。
+- 测试：`internal/api/k8s/terminal_test.go` 2 项（二进制帧 opcode/长度编码、非 UTF-8
+  字节原样透传）；`go build ./...` 与 `go test ./...` 全通过；`npm run build` 通过。

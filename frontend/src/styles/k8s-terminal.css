@@ -1,0 +1,55 @@
+/* xterm 真终端宿主：对齐参照站实测过的盒模型约束。 */
+
+.k8s-xterm-wrap {
+  width: 100%;
+  height: 420px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #020617;
+  border-radius: 6px;
+}
+
+.k8s-xterm-host {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #020617;
+}
+
+/* xterm 必须自己撑满；否则只按内容高度落地，终端缩在上半截。
+   padding 放在 .xterm 上而不是宿主上：fit 反推行列数时会减掉 .xterm 自己的 padding。 */
+.k8s-xterm-host .xterm {
+  height: 100%;
+  padding: 6px;
+  border: 0;
+}
+
+.k8s-xterm-host .xterm-viewport {
+  padding: 0;
+  min-height: 0;
+  background: #020617;
+}
+
+.k8s-xterm-host .xterm-scrollable-element {
+  padding: 0;
+  min-height: 0;
+}
+
+/* 字宽是靠 .xterm-char-measure-element 的真实宽度量出来的，多一个 padding/flex 就量错，
+   整屏列会错位。全局样式里若有宽选择器命中这些内部盒子，这里把它们钉死。 */
+.k8s-xterm-host .xterm-char-measure-element,
+.k8s-xterm-host .xterm-width-cache-measure-container {
+  display: inline-block;
+  padding: 0;
+  min-height: 0;
+}
+
+/* 连字（->、!= 合成一个字形）会让「一个字符一格」不成立，度量与渲染都关掉。 */
+.k8s-xterm-host .xterm-width-cache-measure-container,
+.k8s-xterm-host .xterm-rows {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}

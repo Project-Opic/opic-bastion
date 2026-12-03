@@ -149,14 +149,26 @@ func (ws *wsConn) writeFrame(opcode byte, payload []byte) error {
 	return err
 }
 
-func (ws *wsConn) writeText(text string) error {
-	return ws.writeFrame(0x1, []byte(text))
+// writeTerminal 把终端字节流以二进制帧发给浏览器。
+// 不用文本帧：PTY 可能输出任意字节（非 UTF-8 locale 的目录名、二进制文件内容），
+// 文本帧会被浏览器按 UTF-8 解码并替换非法字节，终端画面就会错乱。
+func (ws *wsConn) writeTerminal(text string) error {
+	return ws.writeFrame(0x2, []byte(text))
 }
 
 // MachineSSH GET /api/v1/machines/servers/:id/ssh?token=<jwt>
 // 浏览器原生 WebSocket 不能设置 Authorization 头，故由 WSQueryToken 把 token 转成头。
 func MachineSSH(c *gin.Context) {
 	id := common.PathID(c, "id")
+	// 首屏 PTY 尺寸由前端按 xterm 容器测量后带入；连上后还会再同步一次。
+	cols, _ := strconv.Atoi(strings.TrimSpace(c.Query("cols")))
+	rows, _ := strconv.Atoi(strings.TrimSpace(c.Query("rows")))
+	if cols <= 0 || cols > 500 {
+		cols = 120
+	}
+	if rows <= 0 || rows > 200 {
+		rows = 40
+	}
 	host, port, user, password, err := svc.SSHCredentialsForMachine(id)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
@@ -170,7 +182,7 @@ func MachineSSH(c *gin.Context) {
 	defer ws.raw.Close()
 
 	if password == "" {
-		_ = ws.writeText("\r\n[提示] 该机器未托管 SSH 密码，终端不可用。请先在机器台账登记密码。\r\n")
+		_ = ws.writeTerminal("\r\n[提示] 该机器未托管 SSH 密码，终端不可用。请先在机器台账登记密码。\r\n")
 	}
 	cfg := &ssh.ClientConfig{
 		User: user, Auth: []ssh.AuthMethod{ssh.Password(password)},
@@ -178,19 +190,19 @@ func MachineSSH(c *gin.Context) {
 	}
 	client, err := ssh.Dial("tcp", net.JoinHostPort(host, fmt.Sprint(port)), cfg)
 	if err != nil {
-		_ = ws.writeText("\r\n[连接失败] " + err.Error() + "\r\n")
+		_ = ws.writeTerminal("\r\n[连接失败] " + err.Error() + "\r\n")
 		return
 	}
 	defer client.Close()
 	session, err := client.NewSession()
 	if err != nil {
-		_ = ws.writeText("\r\n[会话失败] " + err.Error() + "\r\n")
+		_ = ws.writeTerminal("\r\n[会话失败] " + err.Error() + "\r\n")
 		return
 	}
 	defer session.Close()
 	modes := ssh.TerminalModes{ssh.ECHO: 1, ssh.TTY_OP_ISPEED: 14400, ssh.TTY_OP_OSPEED: 14400}
-	if err := session.RequestPty("xterm-256color", 40, 120, modes); err != nil {
-		_ = ws.writeText("\r\n[PTY 失败] " + err.Error() + "\r\n")
+	if err := session.RequestPty("xterm-256color", rows, cols, modes); err != nil {
+		_ = ws.writeTerminal("\r\n[PTY 失败] " + err.Error() + "\r\n")
 		return
 	}
 	stdin, err := session.StdinPipe()
@@ -206,10 +218,10 @@ func MachineSSH(c *gin.Context) {
 		return
 	}
 	if err := session.Shell(); err != nil {
-		_ = ws.writeText("\r\n[Shell 失败] " + err.Error() + "\r\n")
+		_ = ws.writeTerminal("\r\n[Shell 失败] " + err.Error() + "\r\n")
 		return
 	}
-	_ = ws.writeText(fmt.Sprintf("\r\n已连接 %s@%s:%d，输入 exit 退出。\r\n", user, host, port))
+	_ = ws.writeTerminal(fmt.Sprintf("\r\n已连接 %s@%s:%d，输入 exit 退出。\r\n", user, host, port))
 
 	var once sync.Once
 	closeAll := func() {
@@ -223,7 +235,7 @@ func MachineSSH(c *gin.Context) {
 		for {
 			n, err := stdout.Read(buffer)
 			if n > 0 {
-				if writeErr := ws.writeText(string(buffer[:n])); writeErr != nil {
+				if writeErr := ws.writeTerminal(string(buffer[:n])); writeErr != nil {
 					closeAll()
 					return
 				}
@@ -239,7 +251,7 @@ func MachineSSH(c *gin.Context) {
 		for {
 			n, err := stderr.Read(buffer)
 			if n > 0 {
-				if writeErr := ws.writeText(string(buffer[:n])); writeErr != nil {
+				if writeErr := ws.writeTerminal(string(buffer[:n])); writeErr != nil {
 					closeAll()
 					return
 				}
@@ -258,6 +270,22 @@ func MachineSSH(c *gin.Context) {
 		}
 		switch opcode {
 		case 0x1, 0x2:
+			if len(payload) == 0 {
+				continue
+			}
+			// 浏览器 xterm 上报的 resize 控制消息（{"cols":N,"rows":M}）转成 SIGWINCH；
+			// 其余字节一律原样写入 PTY，不做本地回显或按键「翻译」。
+			if payload[0] == '{' {
+				var ctl struct {
+					Type string `json:"type"`
+					Cols int    `json:"cols"`
+					Rows int    `json:"rows"`
+				}
+				if json.Unmarshal(payload, &ctl) == nil && ctl.Type == "resize" && ctl.Cols > 0 && ctl.Rows > 0 {
+					_ = session.WindowChange(ctl.Rows, ctl.Cols)
+					continue
+				}
+			}
 			if _, err := stdin.Write(payload); err != nil {
 				closeAll()
 				return
@@ -323,7 +351,7 @@ func PodExec(c *gin.Context) {
 	}
 	defer ws.raw.Close()
 
-	_ = ws.writeText(fmt.Sprintf("\r\n已进入 %s/%s，输入 exit 退出。\r\n", namespace, pod))
+	_ = ws.writeTerminal(fmt.Sprintf("\r\n已进入 %s/%s，输入 exit 退出。\r\n", namespace, pod))
 
 	var once sync.Once
 	closeAll := func() {
@@ -339,22 +367,22 @@ func PodExec(c *gin.Context) {
 			msg, err := exec.ReadMessage()
 			if err != nil {
 				if err != io.EOF && !strings.Contains(err.Error(), "closed") {
-					_ = ws.writeText("\r\n[Pod 连接断开] " + err.Error() + "\r\n")
+					_ = ws.writeTerminal("\r\n[Pod 连接断开] " + err.Error() + "\r\n")
 				}
 				closeAll()
 				return
 			}
 			switch msg.Channel {
 			case svc.ChanStdout, svc.ChanStderr:
-				if len(msg.Payload) > 0 && ws.writeText(string(msg.Payload)) != nil {
+				if len(msg.Payload) > 0 && ws.writeTerminal(string(msg.Payload)) != nil {
 					closeAll()
 					return
 				}
 			case svc.ChanStatus:
 				if svc.StatusIsSuccess(msg.Payload) {
-					_ = ws.writeText("\r\n[会话已结束]\r\n")
+					_ = ws.writeTerminal("\r\n[会话已结束]\r\n")
 				} else {
-					_ = ws.writeText("\r\n[Pod exec 失败] " + svc.StatusMessage(msg.Payload) + "\r\n")
+					_ = ws.writeTerminal("\r\n[Pod exec 失败] " + svc.StatusMessage(msg.Payload) + "\r\n")
 				}
 				closeAll()
 				return
@@ -375,10 +403,11 @@ func PodExec(c *gin.Context) {
 			}
 			if payload[0] == '{' {
 				var ctl struct {
-					Cols int `json:"cols"`
-					Rows int `json:"rows"`
+					Type string `json:"type"`
+					Cols int    `json:"cols"`
+					Rows int    `json:"rows"`
 				}
-				if json.Unmarshal(payload, &ctl) == nil && ctl.Cols > 0 && ctl.Rows > 0 {
+				if json.Unmarshal(payload, &ctl) == nil && ctl.Type == "resize" && ctl.Cols > 0 && ctl.Rows > 0 {
 					_ = exec.SendResize(ctl.Cols, ctl.Rows)
 					continue
 				}
