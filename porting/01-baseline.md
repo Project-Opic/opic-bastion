@@ -93,6 +93,10 @@ python3 $S/diff_corpus.py verify --cmd "go run ./var/e2e/k8s-corpus" --corpus co
 
 > **确定性纪律**：两侧 harness 的工作区根都钉死到 `/tmp/kubeasz-corpus-root`。`config_hash` 把 `base_dir`（工作区绝对路径）算进摘要，若用 `tempfile.TemporaryDirectory()` 每跑一次随机一次，语料永远录不稳——这一条踩过，`compile-full-ha` 与 `compile-version-warning` 曾双双假失败。
 
+> **hash 同口径纪律（2026-12-03 修订）**：`config_hash = sha256(hosts + \x00 + config)`。harness 最后会把工作区路径整体归一成哨兵 `<kubeasz_root>`，但摘要串里不含路径、不会被字符串替换命中。因此两侧 `compile` 分支都要**先把 hosts/config 归一成哨兵再算 hash**，让摘要与输出文本同口径；不能直接用 `CompileCluster`/`compile_cluster` 基于真实路径算出的 hash，否则语料摘要绑定录制机器的工作区根。修订前 `compile-full-ha` 产出 `ebc6da4f…`（真实路径）、expected 为 `da933618…`（哨兵），`compile-version-warning` 同理；修订后两侧都产出哨兵 hash，61/61 通过。产品代码 `CompileCluster` 仍按真实路径算 hash（平台内需反映真实配置变化），**不受此纪律影响**。
+
+> **harness 入库纪律**：`var/e2e/k8s-corpus/main.go` 直接调用 `compile.go` 的 `runCompile`/`isCompileOp`，两份源码必须同时入库。此前 `.gitignore` 的裸规则 `k8s-corpus` 把整个 `var/e2e/k8s-corpus/` 目录挡在版本库外，`compile.go` 从未被追踪——远端克隆后 `go build` 失败、语料无法复跑，这正是「重建 harness」提交只改了 expected 却没带 harness 代码的原因。现已把忽略规则收窄为只忽略 go build 产出的二进制 `/var/e2e/k8s-corpus/k8s-corpus`，源码目录恢复入库。
+
 > 录制纪律：**`record` 用参照实现，`verify` 用新实现**。语料升级先重录再看差异，不批量 `--update` 掩盖回归。
 
 ## 3. 线路形状测试

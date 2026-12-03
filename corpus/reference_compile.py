@@ -143,10 +143,18 @@ def run(payload, compiler, root):
         )
         hosts_text = Path(result["hosts_path"]).read_text(encoding="utf-8")
         config_text = Path(result["config_path"]).read_text(encoding="utf-8")
+        # config_hash 与输出文本同口径：main() 的 normalize 会把工作区路径替换成
+        # 哨兵，但 config_hash 是摘要串、不含路径，不会被替换命中。若仍用 compile_cluster
+        # 基于真实路径算出的 hash，语料就带着机器相关摘要，换环境就比不中。
+        # 这里先哨兵化再算 hash，与 Go 侧 harness 的归一化顺序一致。
+        normalized_hash = compiler.config_hash(
+            hosts_text.replace(str(root), ROOT_SENTINEL),
+            config_text.replace(str(root), ROOT_SENTINEL),
+        )
         return {
             "hosts": hosts_text,
             "config": config_text,
-            "config_hash": result["config_hash"],
+            "config_hash": normalized_hash,
             "template": result["template"],
             "install_source": result["install_source"],
             "resolved_versions": result["resolved_versions"],
