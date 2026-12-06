@@ -8,6 +8,7 @@ import (
 
 	"gitcode.com/opic-ontology/opic-techbase/internal/api/adminconsole"
 	"gitcode.com/opic-ontology/opic-techbase/internal/api/auth"
+	"gitcode.com/opic-ontology/opic-techbase/internal/api/bastion"
 	"gitcode.com/opic-ontology/opic-techbase/internal/api/business"
 	k8sapi "gitcode.com/opic-ontology/opic-techbase/internal/api/k8s"
 	"gitcode.com/opic-ontology/opic-techbase/internal/api/flow"
@@ -295,4 +296,8 @@ func SetupRoutes(r *gin.Engine) {
 	v1 := r.Group("/api/v1")
 	k8sapi.Register(v1)
 	k8sapi.RegisterTerminalRoutes(v1)
+
+	// 堡垒机管理（用户工作台）：next-terminal v3.10.3 行为等价通道。
+	// 独立 baseUrl /api/bastion，裸数据响应契约与底座 returnInfo 包络互不干扰。
+	bastion.Register(r)
 }
