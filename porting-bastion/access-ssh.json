@@ -1,0 +1,207 @@
+{
+  "base": "https://techbase.opic-ai.ccoe.tech",
+  "asset": "10.26.8.51 SSH 验收",
+  "steps": [
+    {
+      "name": "login",
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/dashboard"
+    },
+    {
+      "name": "access-page",
+      "hasRenderError": false,
+      "text": "Next Terminal\nDefault"
+    },
+    {
+      "name": "expand-tree",
+      "text": "Next Terminal\nDefault\n1\n10.26.8.51 SSH 验收\n1\n10.26.8.196"
+    },
+    {
+      "name": "double-click-asset",
+      "found": true
+    },
+    {
+      "name": "terminal",
+      "terminalText": ""
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "pageErrors": [],
+  "api": [
+    {
+      "url": "/api/bastion/license",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 401,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/branding",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/login-status",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/login",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "url": "/api/bastion/license",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/branding",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/monitoring/global-status",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/time-counter",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/v2/date-counter",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/asset-types",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/sessions/paging?pageIndex=1&pageSize=5&status=disconnected",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/license",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/branding",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/portal/assets/tree?protocol=&keyword=",
+      "status": 200,
+      "method": "GET",
+      "body": "[{\"children\":[{\"children\":null,\"extra\":{\"aiEnabled\":false,\"logo\":\"\",\"network\":\"10.26.8.51:22\",\"protocol\":\"ssh\",\"restrictedShell\":false,\"sftpDirectoryFollow\":true,\"status\":\"active\",\"wolEnabled\":false},\"isLeaf\":true,\"key\":\"98b250433e134b15827fcb54\",\"title\":\"10.26.8.51 SSH 验收\"},{\"children\":null,\"extra\""
+    },
+    {
+      "url": "/api/bastion/access/settings",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/portal/access-require-mfa",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/portal/sessions",
+      "status": 201,
+      "method": "POST",
+      "body": "{\"accessMode\":\"terminal\",\"assetName\":\"10.26.8.51 SSH 验收\",\"attrs\":{},\"fileSystem\":true,\"height\":0,\"id\":\"SN_6cd13b96ae17e3c619f72329f3802daa\",\"idle\":-1,\"protocol\":\"ssh\",\"readonly\":false,\"strategy\":{\"copy\":true,\"createDir\":true,\"createFile\":true,\"delete\":true,\"download\":true,\"edit\":true,\"paste\":true,\"r"
+    }
+  ],
+  "result": {
+    "accessPageNoWhiteScreen": true,
+    "assetTreeLoaded": true,
+    "sessionCreated": true,
+    "terminalOpened": true,
+    "wsFramesReceived": true,
+    "remoteHostname": true,
+    "remoteUser": true,
+    "noRenderError": true,
+    "noTypeError": true,
+    "ok": true
+  },
+  "fatal": null,
+  "accessText": "Next Terminal\nDefault",
+  "treeText": "Next Terminal\nDefault\n1\n10.26.8.51 SSH 验收\n1\n10.26.8.196",
+  "terminalMounted": true,
+  "wsFrames": [
+    "1Activate the web console with: systemctl enable --now cockpit.socket\r\n\r\nLast login: Sun Dec  6 22:16:47 2026 from 10.26.8.200\r\r\n",
+    "91796566842655",
+    "1\u001b]0;root@nv-m2-k8s-0ae0-10:~\u0007(base) [root@nv-m2-k8s-0ae0-10 ~]# ",
+    "91796566843654",
+    "91796566844654",
+    "91796566845656",
+    "91796566846655",
+    "91796566847655",
+    "1h",
+    "1o",
+    "1s",
+    "1t"
+  ],
+  "terminalText": "",
+  "bodyText": "Next Terminal\nDefault\n1\n10.26.8.51 SSH 验收\n1\n10.26.8.196\n10.26.8.51 SSH 验收\nPing\n102 ms\n10.26.8.51:22"
+}

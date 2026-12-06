@@ -1,0 +1,152 @@
+{
+  "base": "https://techbase.opic-ai.ccoe.tech",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "pageErrors": [],
+  "api": [
+    {
+      "url": "/api/bastion/license",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 401
+    },
+    {
+      "url": "/api/bastion/branding",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/login-status",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/login",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/license",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/branding",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/admin/properties/latest-version",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/admin/monitoring/global-status",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/time-counter",
+      "status": 200,
+      "body": "{\"assetActiveCount\":0,\"assetTotalCount\":0,\"gatewayActiveCount\":0,\"gatewayTotalCount\":0,\"loginFailedTimes\":0,\"sessionOnlineCount\":0,\"sessionTotalCount\":0,\"userOnlineCount\":0,\"userTotalCount\":1,\"websiteActiveCount\":0,\"webs"
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/v2/date-counter",
+      "status": 200,
+      "body": "[]"
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/asset-types",
+      "status": 200,
+      "body": "[]"
+    },
+    {
+      "url": "/api/bastion/admin/sessions/paging?pageIndex=1&pageSize=5&status=disconnected",
+      "status": 200,
+      "body": "{\"items\":[],\"total\":0}"
+    }
+  ],
+  "loginForm": [
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "",
+      "placeholder": "请输入",
+      "id": "username"
+    },
+    {
+      "tag": "input",
+      "type": "password",
+      "name": "",
+      "placeholder": "请输入",
+      "id": "password"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "",
+      "placeholder": "",
+      "id": "_r_1_"
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "登 录"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": ""
+    }
+  ],
+  "before": {
+    "url": "https://techbase.opic-ai.ccoe.tech/bastion/login",
+    "text": "Next Terminal\n登录\n账户\n密码\n登 录\n简体中文"
+  },
+  "after": {
+    "url": "https://techbase.opic-ai.ccoe.tech/bastion/dashboard",
+    "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n数据概览\n简体中文\n超级管理员\n数据概览\n登录失败次数\n0\n在线用户\n0\n在线会话\n0\n在线网关\n0\n存活资产\n0\n网站\n0\n每日活动统计\n连接资产数\n登录尝试次数\n连接用户数\n最近结束的会话\n客户端 IP\t用户\t协议\t主机资产\t接入时间\t持续时长\n资产类型\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜\n0",
+    "hasUnexpectedError": false,
+    "hasMapError": false
+  },
+  "fatal": null,
+  "verdict": {
+    "loggedIn": true,
+    "noRenderError": true,
+    "noTypeError": true,
+    "sessionPaging": {
+      "url": "/api/bastion/admin/sessions/paging?pageIndex=1&pageSize=5&status=disconnected",
+      "status": 200,
+      "body": "{\"items\":[],\"total\":0}"
+    },
+    "ok": true
+  }
+}

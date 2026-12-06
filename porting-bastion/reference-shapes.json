@@ -1,0 +1,47 @@
+{
+  "source": "next-terminal v3.10.3 reference corpus",
+  "templates": [
+    {
+      "const": "adminMenusTemplate",
+      "source": "admin_menus.json",
+      "zeroed": false,
+      "note": "GET /admin/menus → TreeNode[]（role-api.ts:29），9 组 48 节点"
+    },
+    {
+      "const": "adminLicenseTemplate",
+      "source": "admin_license.json",
+      "zeroed": false,
+      "note": "GET /admin/license → License 对象（license-api.ts:39 as License）"
+    },
+    {
+      "const": "simpleLicenseTemplate",
+      "source": "license.json",
+      "zeroed": false,
+      "note": "GET /license → SimpleLicense 输入形状（license-api.ts:44）"
+    },
+    {
+      "const": "monitoringOverviewTemplate",
+      "source": "monitoring_overview.json",
+      "zeroed": true,
+      "note": "GET /admin/monitoring/overview → MonitoringOverview（monitoring-api.ts:143），运行时指标零值化"
+    },
+    {
+      "const": "globalStatusTemplate",
+      "source": "global_status.json",
+      "zeroed": true,
+      "note": "GET /admin/monitoring/global-status → {level,items,generatedAt}"
+    },
+    {
+      "const": "timeCounterTemplate",
+      "source": "dashboard_time_counter_old.json",
+      "zeroed": true,
+      "note": "GET /admin/dashboard/time-counter → TimeCounter 对象"
+    },
+    {
+      "const": "setupStatusTemplate",
+      "source": "setup_status.json",
+      "zeroed": false,
+      "note": "GET /setup-status → {needSetup:boolean}（user-api.ts:133）"
+    }
+  ]
+}

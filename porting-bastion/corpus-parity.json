@@ -1,0 +1,569 @@
+{
+  "source": {
+    "reference": "next-terminal v3.10.3 @ 192.168.3.200:18088 (官方镜像，同版本可运行后端)",
+    "implementation": "opic-bastion /api/bastion @ techbase.opic-ai.ccoe.tech",
+    "judgement": "形状级差分；值/长度差异归 data_only，不算缺陷"
+  },
+  "summary": {
+    "total": 22,
+    "implementation_superset": 3,
+    "match": 5,
+    "data_only": 14
+  },
+  "endpoints": [
+    {
+      "endpoint": "access_settings",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [],
+      "impl_keys": [
+        "createdAt",
+        "id",
+        "name",
+        "updatedAt"
+      ],
+      "missing_keys": [],
+      "extra_keys": [
+        "createdAt",
+        "id",
+        "name",
+        "updatedAt"
+      ],
+      "verdict": "implementation_superset",
+      "issues": []
+    },
+    {
+      "endpoint": "account_info",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "accessRequestEnabled",
+        "apiKeyAccessEnabled",
+        "createdAt",
+        "departments",
+        "enabledTotp",
+        "forceTotpEnabled",
+        "id",
+        "language",
+        "lastLoginAt",
+        "mail",
+        "mailVerificationEnabled",
+        "menus",
+        "mfaEnabled",
+        "needChangePassword",
+        "nickname",
+        "passwordSet",
+        "permissions",
+        "phone",
+        "recording",
+        "roleDetails",
+        "roles",
+        "smsVerificationEnabled",
+        "status",
+        "type",
+        "username",
+        "watermark"
+      ],
+      "impl_keys": [
+        "accessRequestEnabled",
+        "apiKeyAccessEnabled",
+        "createdAt",
+        "departments",
+        "dev",
+        "enabledTotp",
+        "forceTotpEnabled",
+        "id",
+        "language",
+        "lastLoginAt",
+        "mail",
+        "mailVerificationEnabled",
+        "menus",
+        "mfaEnabled",
+        "needChangePassword",
+        "nickname",
+        "passwordSet",
+        "permissions",
+        "phone",
+        "recording",
+        "roleDetails",
+        "roles",
+        "smsVerificationEnabled",
+        "status",
+        "type",
+        "username",
+        "watermark"
+      ],
+      "missing_keys": [],
+      "extra_keys": [
+        "dev"
+      ],
+      "verdict": "implementation_superset",
+      "issues": []
+    },
+    {
+      "endpoint": "admin_license",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "asset",
+        "expired",
+        "machineId",
+        "name",
+        "source",
+        "timestamp",
+        "type",
+        "user",
+        "userName"
+      ],
+      "impl_keys": [
+        "asset",
+        "expired",
+        "machineId",
+        "name",
+        "source",
+        "timestamp",
+        "type",
+        "user",
+        "userName"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "match",
+      "issues": []
+    },
+    {
+      "endpoint": "admin_menus",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "array",
+      "impl_kind": "array",
+      "reference_keys": [
+        "key",
+        "title"
+      ],
+      "impl_keys": [
+        "key",
+        "title"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "match",
+      "issues": []
+    },
+    {
+      "endpoint": "agent_version",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "version"
+      ],
+      "impl_keys": [
+        "version"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "assets_paging",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "items",
+        "total"
+      ],
+      "impl_keys": [
+        "items",
+        "total"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "branding",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "copyright",
+        "debug",
+        "icp",
+        "name",
+        "version"
+      ],
+      "impl_keys": [
+        "copyright",
+        "debug",
+        "icp",
+        "name",
+        "version"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "client_ips",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "direct",
+        "x-forwarded-for",
+        "x-real-ip"
+      ],
+      "impl_keys": [
+        "direct",
+        "x-forwarded-for",
+        "x-real-ip"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "credentials",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "array",
+      "impl_kind": "array",
+      "reference_keys": [],
+      "impl_keys": [],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "match",
+      "issues": []
+    },
+    {
+      "endpoint": "dashboard_asset_types",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "null",
+      "impl_kind": "array",
+      "reference_keys": [],
+      "impl_keys": [],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "dashboard_date_counter",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "array",
+      "impl_kind": "array",
+      "reference_keys": [
+        "asset",
+        "date",
+        "login",
+        "user"
+      ],
+      "impl_keys": [],
+      "missing_keys": [
+        "asset",
+        "date",
+        "login",
+        "user"
+      ],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "dashboard_time_counter",
+      "reference_status": 404,
+      "impl_status": 404,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "code",
+        "message"
+      ],
+      "impl_keys": [
+        "code",
+        "message"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "dashboard_time_counter_old",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "assetActiveCount",
+        "assetTotalCount",
+        "gatewayActiveCount",
+        "gatewayTotalCount",
+        "loginFailedTimes",
+        "sessionOnlineCount",
+        "sessionTotalCount",
+        "userOnlineCount",
+        "userTotalCount",
+        "websiteActiveCount",
+        "websiteTotalCount"
+      ],
+      "impl_keys": [
+        "assetActiveCount",
+        "assetTotalCount",
+        "gatewayActiveCount",
+        "gatewayTotalCount",
+        "loginFailedTimes",
+        "sessionOnlineCount",
+        "sessionTotalCount",
+        "userOnlineCount",
+        "userTotalCount",
+        "websiteActiveCount",
+        "websiteTotalCount"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "global_status",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "generatedAt",
+        "items",
+        "level"
+      ],
+      "impl_keys": [
+        "generatedAt",
+        "items",
+        "level"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "latest_version",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "content",
+        "currentVersion",
+        "latestVersion",
+        "upgrade"
+      ],
+      "impl_keys": [
+        "content",
+        "currentVersion",
+        "latestVersion",
+        "upgrade"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "license",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "expired",
+        "oem",
+        "source",
+        "type"
+      ],
+      "impl_keys": [
+        "expired",
+        "oem",
+        "source",
+        "type"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "match",
+      "issues": []
+    },
+    {
+      "endpoint": "login_status",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "status"
+      ],
+      "impl_keys": [
+        "captchaEnabled",
+        "ldapEnabled",
+        "oidcEnabled",
+        "passwordEnabled",
+        "smsEnabled",
+        "status",
+        "webauthnEnabled",
+        "wechatWorkEnabled"
+      ],
+      "missing_keys": [],
+      "extra_keys": [
+        "captchaEnabled",
+        "ldapEnabled",
+        "oidcEnabled",
+        "passwordEnabled",
+        "smsEnabled",
+        "webauthnEnabled",
+        "wechatWorkEnabled"
+      ],
+      "verdict": "implementation_superset",
+      "issues": []
+    },
+    {
+      "endpoint": "monitoring_overview",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "alertStates",
+        "alerts",
+        "database",
+        "generatedAt",
+        "health",
+        "host",
+        "protocols",
+        "resources",
+        "service",
+        "sessions",
+        "storage"
+      ],
+      "impl_keys": [
+        "alertStates",
+        "alerts",
+        "database",
+        "generatedAt",
+        "health",
+        "host",
+        "protocols",
+        "resources",
+        "service",
+        "sessions",
+        "storage"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "roles",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "array",
+      "impl_kind": "array",
+      "reference_keys": [
+        "createdAt",
+        "deletable",
+        "editable",
+        "id",
+        "menus",
+        "name",
+        "permissionsEditable",
+        "type"
+      ],
+      "impl_keys": [],
+      "missing_keys": [
+        "createdAt",
+        "deletable",
+        "editable",
+        "id",
+        "menus",
+        "name",
+        "permissionsEditable",
+        "type"
+      ],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "sessions_paging",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "items",
+        "total"
+      ],
+      "impl_keys": [
+        "items",
+        "total"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    },
+    {
+      "endpoint": "setup_status",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "needSetup"
+      ],
+      "impl_keys": [
+        "needSetup"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "match",
+      "issues": []
+    },
+    {
+      "endpoint": "users_paging",
+      "reference_status": 200,
+      "impl_status": 200,
+      "reference_kind": "object",
+      "impl_kind": "object",
+      "reference_keys": [
+        "items",
+        "total"
+      ],
+      "impl_keys": [
+        "items",
+        "total"
+      ],
+      "missing_keys": [],
+      "extra_keys": [],
+      "verdict": "data_only",
+      "issues": []
+    }
+  ]
+}

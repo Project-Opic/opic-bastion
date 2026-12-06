@@ -1,0 +1,1286 @@
+{
+  "reference": "next-terminal v3.10.3 @ a43c7d8",
+  "total": 256,
+  "endpoints": [
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/${filesystemId}/upload/tasks/${taskId}",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/${groupId}/rules/${ruleId}",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/${id}",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/${jobId}/logs",
+      "source": "scheduled-task-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/${name}",
+      "source": "logo-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/${userId}/access-tokens/${tokenId}",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/${userId}/client-cert",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/${userId}/external-identities/${identityId}",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/${userId}/oidc-server-consents/${clientId}",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/${userId}/ssh-keys/${sshKeyId}",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/${userId}/webauthn/credentials/${credentialId}",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/access-token/${id}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/client-cert",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/config",
+      "source": "dns-provider-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/files/${encodeURIComponent(name)}",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/groups/${groupId}",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/oidc-server-consents/${clientId}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/scopes/${departmentId}",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/sessions/${sessionId}/share",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/ssh-keys/${encodeURIComponent(id)}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/${this.group}/webauthn/credentials/${id}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/ai/profiles/${encodeURIComponent(id)}",
+      "source": "ai-settings-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/website-temp-allow?websiteId=${websiteId}&ip=${encodeURIComponent(ip)}",
+      "source": "website-temp-allow-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/ai/conversations",
+      "source": "ai-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/ai/conversations/${encodeURIComponent(id)}",
+      "source": "ai-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "${this.group}",
+      "source": "license-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "${this.group}/machine-id",
+      "source": "license-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}",
+      "source": "ip-set-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}${query}",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${departmentId}/users",
+      "source": "department-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${filesystemId}/upload/tasks/${taskId}",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${groupId}/bindings",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${groupId}/rules",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${groupId}/rules/${ruleId}",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${id}",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${id}/decrypted",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${id}/public-key",
+      "source": "credential-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${id}/stat",
+      "source": "agent-gateway-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${jobId}/logs/paging?${paramsStr}",
+      "source": "scheduled-task-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${sessionId}/ls?dir=${dir}&hiddenFileVisible=${hiddenFileVisible}",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${userId}/access-tokens",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${userId}/client-cert",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${userId}/external-identities",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${userId}/oidc-server-consents",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${userId}/ssh-keys",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/${userId}/webauthn/credentials",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/access-authorizations/${encodeURIComponent(authorizeId)}",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/access-preferences",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/access-require-mfa",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/access-token",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/assets/group-tree",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/assets/tree?protocol=${protocol}&keyword=${keyword}",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/assets?type=asset",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/assets?type=website",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/bindings/departments/${departmentId}",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/bindings/users/${userId}",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/client-cert",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/client-ips",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/config",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/database-assets${params}",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/db-proxy-info",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/effective/users/${userId}",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/favicon?url=${encodeURIComponent(url)}",
+      "source": "website-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/files",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/get-register-param",
+      "source": "agent-gateway-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/groups",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/info",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/latest-version",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/logos",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/notification-preferences",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/oidc-server-consents",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/options",
+      "source": "ip-set-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/paging",
+      "source": "core/api.ts:getPaging"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/paging?${paramsStr}",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/paging?${qs.stringify(params)}",
+      "source": "authorised-website-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/password-policy",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/realtime-metrics?${params}",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/recording-uploads/failed-count",
+      "source": "session-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/resources?${paramsStr}",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/scopes",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/security-token/support-types",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/selected?${paramsStr}",
+      "source": "authorised-asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/sessions/${sessionId}${query}",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/sessions/${sessionId}/share",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/shares",
+      "source": "storage-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/ssh-keys",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/tags",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/tasks/${encodeURIComponent(id)}",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/top-pages?${params}",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/top-referers?${params}",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/tree",
+      "source": "department-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/tree?protocol=${protocol}",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/webauthn/credentials",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/website-hourly-stats?${params}",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/website-stats?${params}",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/website-status-code-stats?${params}",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/website-traffic-trend?${params}",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/website/access?websiteId=${id}",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/${this.group}/websites/group-tree",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/access/settings",
+      "source": "access-setting-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/access/terminal/${sessionId}/stats",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/account/reload-totp?host=${encodeURIComponent(host)}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/ai/profiles",
+      "source": "ai-settings-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/assets/ssh/available-for-gateway",
+      "source": "ssh-gateway-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/credential-rotation-logs/paging?${qs.stringify(params)}",
+      "source": "credential-rotation-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard/asset-types",
+      "source": "dashboard-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard/time-counter",
+      "source": "dashboard-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard/v2/date-counter",
+      "source": "dashboard-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/geodata",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/geodata/tasks/${taskId}",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/http-proxy/config",
+      "source": "http-proxy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/http-proxy/default-pages",
+      "source": "http-proxy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/menus",
+      "source": "role-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/monitoring/global-status",
+      "source": "monitoring-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/monitoring/overview",
+      "source": "monitoring-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/notifications/approval",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/notifications/recipients",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/website-temp-allow?websiteId=${websiteId}",
+      "source": "website-temp-allow-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/agent/version",
+      "source": "agent-gateway-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/ai/conversations",
+      "source": "ai-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/ai/conversations/${encodeURIComponent(id)}",
+      "source": "ai-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/ai/model-options",
+      "source": "ai-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/ai/preferences",
+      "source": "ai-preferences-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/branding",
+      "source": "branding-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/captcha",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/license",
+      "source": "license-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/login-status",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/oauth/consent?authorize_id=${encodeURIComponent(authorizeId)}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize${params}",
+      "source": "oidc-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/server/consent?${queryParams.toString()}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/setup-status",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/sms-login/captcha",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/wechat-work/authorize",
+      "source": "wechat-work-api.ts"
+    },
+    {
+      "method": "PATCH",
+      "path": "/${this.group}/${id}/basic",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "PATCH",
+      "path": "/${this.group}/${id}/default",
+      "source": "certificate-api.ts"
+    },
+    {
+      "method": "PATCH",
+      "path": "/${this.group}/${id}/enabled",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "PATCH",
+      "path": "/${this.group}/${id}/status",
+      "source": "oidc-client-api.ts"
+    },
+    {
+      "method": "PATCH",
+      "path": "/${this.group}/${id}/status?status=${status}",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "${this.group}",
+      "source": "license-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "${this.group}/request",
+      "source": "license-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${departmentId}/users",
+      "source": "department-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${filesystemId}/upload/tasks",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${filesystemId}/upload/tasks/${taskId}/cancel",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${groupId}/rules",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/approve",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/cancel",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/change-status",
+      "source": "credential-rotation-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/change-status?enabled=${enabled}",
+      "source": "scheduled-task-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/detect-os",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/exec",
+      "source": "scheduled-task-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/regenerate-secret",
+      "source": "oidc-client-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/reject",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/renew",
+      "source": "certificate-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/sync",
+      "source": "ip-set-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/test",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${id}/wol",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${sessionId}/chmod?filename=${filename}&mode=${mode}",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${sessionId}/disconnect",
+      "source": "session-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${sessionId}/edit",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${sessionId}/mkdir?dir=${dir}",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${sessionId}/recording-convert",
+      "source": "session-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${sessionId}/recording-upload/retry",
+      "source": "session-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${sessionId}/rename?oldName=${oldName}&newName=${newName}",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${sessionId}/rm?filename=${filename}",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/${sessionId}/touch?filename=${filename}",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/access-authorizations/${encodeURIComponent(authorizeId)}/cancel",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/access-authorizations/${encodeURIComponent(authorizeId)}/complete",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/access-token",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/actions/s3/test",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/actions/sftp/test",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/actions/webdav/test",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/assets/${assetId}/ping",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/assets/${assetId}/wol",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/batch-update",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/change-group",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/change-info",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/change-password",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/checking",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/clear",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/clear-passkeys",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/confirm-totp",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/external-login/bind-current",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/files",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/files/${encodeURIComponent(name)}/restore",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/gen-private-key",
+      "source": "credential-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/gen-rsa-private-key",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/next-ten-runs",
+      "source": "scheduled-task-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/rdp-proxy/tickets",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/recording-uploads/retry-failed",
+      "source": "session-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/reset-password",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/reset-totp",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/security-token/mfa?passcode=${passcode}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/security-token/validate",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/security-token/webauthn-finish?token=${token}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/security-token/webauthn-start",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/send-mail",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/send-sms",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/sessions",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/sessions/${sessionId}/share",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/set-register-addr?endpoint=${endpoint}",
+      "source": "agent-gateway-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/sort",
+      "source": "agent-gateway-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/ssh-keys",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/test",
+      "source": "database-asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/test-ldap",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/verification-code",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/verification-code/verify",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/webauthn/credentials/finish",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/webauthn/credentials/start",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/${this.group}/website/allow-ip",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/ai/models",
+      "source": "ai-settings-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/ai/profiles",
+      "source": "ai-settings-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/assets/rotate-credential",
+      "source": "credential-rotation-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/credentials/${id}/rotate",
+      "source": "credential-rotation-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/geodata/check",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/geodata/update",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/monitoring/alerts/acknowledge",
+      "source": "monitoring-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/notifications/channels/${channel}/test-personal",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/captcha/verify",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/external-login/complete",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/login",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/logout",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/oauth/consent",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/oidc/login?${params.toString()}",
+      "source": "oidc-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/oidc/server/consent?${queryParams.toString()}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/setup-user",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/sms-login",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/sms-login/code",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/webauthn-login-finish?token=${token}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/webauthn-login-start",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/validate-totp",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/wechat-work/login?${params.toString()}",
+      "source": "wechat-work-api.ts"
+    },
+    {
+      "method": "POSTFORM",
+      "path": "/${this.group}/files/upload-restore",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POSTFORM",
+      "path": "/${this.group}/import",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POSTFORM",
+      "path": "/${this.group}/upload",
+      "source": "logo-api.ts"
+    },
+    {
+      "method": "POSTFORM",
+      "path": "/admin/geodata/upload",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/${groupId}/bindings/departments",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/${groupId}/bindings/users",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/${groupId}/rules/${ruleId}",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/${id}",
+      "source": "authorised-asset-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/access-token/${encodeURIComponent(id)}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/bindings/departments/${departmentId}",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/bindings/users/${userId}",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/config",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/groups",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/notification-preferences",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/scopes/${scope.departmentId}",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/ssh-keys/${encodeURIComponent(id)}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/${this.group}/webauthn/credentials/${id}",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/access/settings",
+      "source": "access-setting-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/ai/profiles/${encodeURIComponent(id)}",
+      "source": "ai-settings-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/geodata/config",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/notifications/approval",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/notifications/bindings/${userId}",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/ai/preferences",
+      "source": "ai-preferences-api.ts"
+    }
+  ]
+}

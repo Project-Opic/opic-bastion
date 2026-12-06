@@ -1,0 +1,491 @@
+{
+  "base": "https://techbase.opic-ai.ccoe.tech",
+  "steps": [
+    {
+      "name": "login",
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/dashboard"
+    },
+    {
+      "name": "asset-page",
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/asset",
+      "buttons": [
+        "超级管理员",
+        "收起分组",
+        "刷新",
+        "授 权",
+        "新 建",
+        "导入资产",
+        "导 出",
+        "是\n否",
+        "更多",
+        "是\n否",
+        "更多"
+      ]
+    },
+    {
+      "name": "open-drawer",
+      "clicked": true,
+      "patternFound": 1
+    },
+    {
+      "name": "drawer",
+      "inputs": 24,
+      "text": "新建\n取 消\n保 存\n常规\n连接方式\n终端设置\nAI 设置\nWOL 唤醒配置\n图标\n名称\n别名\n分组\n协议\nSSH\nRDP\nVNC\nTelnet\n网络地址\n认证方式\n密码\n私钥\n访问凭据\n登录用户名\n密码\n标签\n备注"
+    },
+    {
+      "name": "fill",
+      "filled": 4,
+      "inputs": 24,
+      "fields": [
+        "#name",
+        "#ip",
+        "#username",
+        "#password"
+      ]
+    },
+    {
+      "name": "after-save",
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/asset",
+      "showsNewAsset": true
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "pageErrors": [],
+  "api": [
+    {
+      "url": "/api/bastion/license",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"expired\":-1,\"oem\":false,\"source\":\"local\",\"type\":\"free\"}"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET",
+      "body": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1668dc\"/><path d=\"M18 22h28M18 32h20M18 42h28\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 401,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/login-status",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"captchaEnabled\":false,\"ldapEnabled\":false,\"oidcEnabled\":false,\"passwordEnabled\":true,\"smsEnabled\":false,\"status\":\"Unlogged\",\"webauthnEnabled\":false,\"wechatWorkEnabled\":false}"
+    },
+    {
+      "url": "/api/bastion/branding",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"copyright\":\"Copyright © 2020-2026 dushixiang, All Rights Reserved.\",\"debug\":false,\"icp\":\"\",\"name\":\"Next Terminal\",\"version\":\"v3.10.3\"}"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET",
+      "body": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1668dc\"/><path d=\"M18 22h28M18 32h20M18 42h28\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "url": "/api/bastion/login",
+      "status": 200,
+      "method": "POST",
+      "body": "{\"needTotp\":false,\"token\":\"ef2e06c8036e965f0d6d52ca77cf9b08e2bee3e2e94998a7e9e887b62acf9028\"}",
+      "request": "{\"username\":\"admin\",\"password\":\"admin\",\"source\":\"password\",\"key\":\"\"}"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET",
+      "body": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1668dc\"/><path d=\"M18 22h28M18 32h20M18 42h28\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "url": "/api/bastion/license",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"expired\":-1,\"oem\":false,\"source\":\"local\",\"type\":\"free\"}"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"accessRequestEnabled\":true,\"apiKeyAccessEnabled\":true,\"createdAt\":0,\"departments\":[],\"dev\":false,\"enabledTotp\":false,\"forceTotpEnabled\":false,\"id\":\"admin\",\"language\":\"zh-CN\",\"lastLoginAt\":0,\"mail\":\"\",\"mailVerificationEnabled\":false,\"menus\":[{\"checked\":true,\"key\":\"dashboard\"},{\"checked\":true,\"key\":\"resource\"},{\"checked\":true,\"key\":\"asset\"},{\"checked\":true,\"key\":\"database-asset\"},{\"checked\":true,\"key\":\"website\"},{\"checked\":true,\"key\":\"credential\"},{\"checked\":true,\"key\":\"certificate\"},{\"checked\":true,\"key\":\"ip-set\"},{\"checked\":true,\"key\":\"snippet\"},{\"checked\":true,\"key\":\"storage\"},{\"checked\":tr"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET",
+      "body": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1668dc\"/><path d=\"M18 22h28M18 32h20M18 42h28\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET",
+      "body": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1668dc\"/><path d=\"M18 22h28M18 32h20M18 42h28\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "url": "/api/bastion/branding",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"copyright\":\"Copyright © 2020-2026 dushixiang, All Rights Reserved.\",\"debug\":false,\"icp\":\"\",\"name\":\"Next Terminal\",\"version\":\"v3.10.3\"}"
+    },
+    {
+      "url": "/api/bastion/admin/monitoring/global-status",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"generatedAt\":0,\"items\":[],\"level\":\"\"}"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"accessRequestEnabled\":true,\"apiKeyAccessEnabled\":true,\"createdAt\":0,\"departments\":[],\"dev\":false,\"enabledTotp\":false,\"forceTotpEnabled\":false,\"id\":\"admin\",\"language\":\"zh-CN\",\"lastLoginAt\":0,\"mail\":\"\",\"mailVerificationEnabled\":false,\"menus\":[{\"checked\":true,\"key\":\"dashboard\"},{\"checked\":true,\"key\":\"resource\"},{\"checked\":true,\"key\":\"asset\"},{\"checked\":true,\"key\":\"database-asset\"},{\"checked\":true,\"key\":\"website\"},{\"checked\":true,\"key\":\"credential\"},{\"checked\":true,\"key\":\"certificate\"},{\"checked\":true,\"key\":\"ip-set\"},{\"checked\":true,\"key\":\"snippet\"},{\"checked\":true,\"key\":\"storage\"},{\"checked\":tr"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"accessRequestEnabled\":true,\"apiKeyAccessEnabled\":true,\"createdAt\":0,\"departments\":[],\"dev\":false,\"enabledTotp\":false,\"forceTotpEnabled\":false,\"id\":\"admin\",\"language\":\"zh-CN\",\"lastLoginAt\":0,\"mail\":\"\",\"mailVerificationEnabled\":false,\"menus\":[{\"checked\":true,\"key\":\"dashboard\"},{\"checked\":true,\"key\":\"resource\"},{\"checked\":true,\"key\":\"asset\"},{\"checked\":true,\"key\":\"database-asset\"},{\"checked\":true,\"key\":\"website\"},{\"checked\":true,\"key\":\"credential\"},{\"checked\":true,\"key\":\"certificate\"},{\"checked\":true,\"key\":\"ip-set\"},{\"checked\":true,\"key\":\"snippet\"},{\"checked\":true,\"key\":\"storage\"},{\"checked\":tr"
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/v2/date-counter",
+      "status": 200,
+      "method": "GET",
+      "body": "[]"
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/time-counter",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"assetActiveCount\":0,\"assetTotalCount\":0,\"gatewayActiveCount\":0,\"gatewayTotalCount\":0,\"loginFailedTimes\":0,\"sessionOnlineCount\":0,\"sessionTotalCount\":0,\"userOnlineCount\":0,\"userTotalCount\":1,\"websiteActiveCount\":0,\"websiteTotalCount\":0}"
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/asset-types",
+      "status": 200,
+      "method": "GET",
+      "body": "[]"
+    },
+    {
+      "url": "/api/bastion/admin/sessions/paging?pageIndex=1&pageSize=5&status=disconnected",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"items\":[{\"accessMode\":\"terminal\",\"accessTokenId\":\"\",\"assetId\":\"98b250433e134b15827fcb54\",\"assetName\":\"10.26.8.51 SSH 验收\",\"attrs\":{},\"auditStatus\":\"\",\"clientIp\":\"192.168.3.10\",\"commandCount\":0,\"commandFilterId\":\"\",\"connectedAt\":1796566606797,\"connectionMode\":\"direct\",\"disconnectedAt\":1796566618365,\"fileSystem\":true,\"gatewayChain\":[],\"guacd\":\"\",\"id\":\"SN_3c126202c73af834d2437cb276ddf170\",\"ip\":\"10.26.8.51\",\"message\":\"\",\"passphrase\":\"\",\"password\":\"\",\"port\":22,\"privateKey\":\"******\",\"protocol\":\"ssh\",\"proxyId\":\"\",\"readonly\":false,\"recordingConvertProgress\":0,\"recordingConvertStatus\":\"\",\"recordingPat"
+    },
+    {
+      "url": "/api/bastion/license",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"expired\":-1,\"oem\":false,\"source\":\"local\",\"type\":\"free\"}"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET",
+      "body": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1668dc\"/><path d=\"M18 22h28M18 32h20M18 42h28\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "url": "/api/bastion/branding",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"copyright\":\"Copyright © 2020-2026 dushixiang, All Rights Reserved.\",\"debug\":false,\"icp\":\"\",\"name\":\"Next Terminal\",\"version\":\"v3.10.3\"}"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"accessRequestEnabled\":true,\"apiKeyAccessEnabled\":true,\"createdAt\":0,\"departments\":[],\"dev\":false,\"enabledTotp\":false,\"forceTotpEnabled\":false,\"id\":\"admin\",\"language\":\"zh-CN\",\"lastLoginAt\":0,\"mail\":\"\",\"mailVerificationEnabled\":false,\"menus\":[{\"checked\":true,\"key\":\"dashboard\"},{\"checked\":true,\"key\":\"resource\"},{\"checked\":true,\"key\":\"asset\"},{\"checked\":true,\"key\":\"database-asset\"},{\"checked\":true,\"key\":\"website\"},{\"checked\":true,\"key\":\"credential\"},{\"checked\":true,\"key\":\"certificate\"},{\"checked\":true,\"key\":\"ip-set\"},{\"checked\":true,\"key\":\"snippet\"},{\"checked\":true,\"key\":\"storage\"},{\"checked\":tr"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"accessRequestEnabled\":true,\"apiKeyAccessEnabled\":true,\"createdAt\":0,\"departments\":[],\"dev\":false,\"enabledTotp\":false,\"forceTotpEnabled\":false,\"id\":\"admin\",\"language\":\"zh-CN\",\"lastLoginAt\":0,\"mail\":\"\",\"mailVerificationEnabled\":false,\"menus\":[{\"checked\":true,\"key\":\"dashboard\"},{\"checked\":true,\"key\":\"resource\"},{\"checked\":true,\"key\":\"asset\"},{\"checked\":true,\"key\":\"database-asset\"},{\"checked\":true,\"key\":\"website\"},{\"checked\":true,\"key\":\"credential\"},{\"checked\":true,\"key\":\"certificate\"},{\"checked\":true,\"key\":\"ip-set\"},{\"checked\":true,\"key\":\"snippet\"},{\"checked\":true,\"key\":\"storage\"},{\"checked\":tr"
+    },
+    {
+      "url": "/api/bastion/admin/assets/groups",
+      "status": 200,
+      "method": "GET",
+      "body": "[]"
+    },
+    {
+      "url": "/api/bastion/admin/assets/tags",
+      "status": 200,
+      "method": "GET",
+      "body": "[]"
+    },
+    {
+      "url": "/api/bastion/portal/access-preferences",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"assetAccessMode\":\"access-page\",\"rdpProxyEnabled\":false}"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET",
+      "body": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1668dc\"/><path d=\"M18 22h28M18 32h20M18 42h28\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "url": "/api/bastion/admin/assets/paging?pageIndex=1&pageSize=10&sortOrder=desc&sortField=sort&groupId=",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"items\":[{\"accountType\":\"private-key\",\"alias\":\"10.26.8.51\",\"attrs\":{},\"connectionMode\":\"direct\",\"createdAt\":1796542335924,\"credentialId\":\"\",\"description\":\"opic-bastion SSH 网关端到端验收资产\",\"enabled\":true,\"gatewayChain\":[],\"groupFullName\":\"\",\"groupId\":\"\",\"id\":\"98b250433e134b15827fcb54\",\"ip\":\"10.26.8.51\",\"logo\":\"\",\"name\":\"10.26.8.51 SSH 验收\",\"os\":\"\",\"passphrase\":\"\",\"password\":\"\",\"port\":22,\"privateKey\":\"******\",\"protocol\":\"ssh\",\"proxyId\":\"\",\"sort\":\"\",\"status\":\"active\",\"statusText\":\"\",\"tags\":[\"e2e\"],\"updatedAt\":1796542335924,\"username\":\"root\"},{\"accountType\":\"private-key\",\"alias\":\"\",\"attrs\":{\"backspaceM"
+    },
+    {
+      "url": "/api/bastion/admin/monitoring/global-status",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"generatedAt\":0,\"items\":[],\"level\":\"\"}"
+    },
+    {
+      "url": "/api/bastion/admin/assets/groups",
+      "status": 200,
+      "method": "GET",
+      "body": "[]"
+    },
+    {
+      "url": "/api/bastion/admin/assets/logos",
+      "status": 200,
+      "method": "GET",
+      "body": "[]"
+    },
+    {
+      "url": "/api/bastion/admin/assets/tags",
+      "status": 200,
+      "method": "GET",
+      "body": "[]"
+    },
+    {
+      "url": "/api/bastion/admin/assets",
+      "status": 201,
+      "method": "POST",
+      "body": "{\"accountType\":\"password\",\"alias\":\"\",\"attrs\":{\"backspaceMode\":\"del\",\"connectTimeout\":15,\"enableAliveCheck\":true,\"enableDetectOS\":true,\"sftp-directory-follow\":true},\"connectionMode\":\"direct\",\"createdAt\":1796566868431,\"credentialId\":\"\",\"description\":\"\",\"enabled\":true,\"gatewayChain\":[],\"groupFullName\":\"\",\"groupId\":\"\",\"id\":\"f28cdfa3bb4107f9dfbf520c\",\"ip\":\"10.26.8.51\",\"logo\":\"\",\"name\":\"UI 创建验收资产\",\"os\":\"\",\"passphrase\":\"\",\"password\":\"******\",\"port\":22,\"privateKey\":\"\",\"protocol\":\"ssh\",\"proxyId\":\"\",\"sort\":\"\",\"status\":\"active\",\"statusText\":\"\",\"tags\":[],\"updatedAt\":1796566868431,\"username\":\"root\"}",
+      "request": "{\"name\":\"UI 创建验收资产\",\"groupId\":\"\",\"protocol\":\"ssh\",\"ip\":\"10.26.8.51\",\"port\":22,\"accountType\":\"password\",\"connectionMode\":\"direct\",\"username\":\"root\",\"password\":\"ui-probe-pass\",\"attrs\":{\"enableAliveCheck\":true,\"enableDetectOS\":true,\"sftp-directory-follow\":true,\"connectTimeout\":15,\"backspaceMode\":\"del\"}}"
+    },
+    {
+      "url": "/api/bastion/admin/assets/paging?pageIndex=1&pageSize=10&sortOrder=desc&sortField=sort&groupId=",
+      "status": 200,
+      "method": "GET",
+      "body": "{\"items\":[{\"accountType\":\"private-key\",\"alias\":\"10.26.8.51\",\"attrs\":{},\"connectionMode\":\"direct\",\"createdAt\":1796542335924,\"credentialId\":\"\",\"description\":\"opic-bastion SSH 网关端到端验收资产\",\"enabled\":true,\"gatewayChain\":[],\"groupFullName\":\"\",\"groupId\":\"\",\"id\":\"98b250433e134b15827fcb54\",\"ip\":\"10.26.8.51\",\"logo\":\"\",\"name\":\"10.26.8.51 SSH 验收\",\"os\":\"\",\"passphrase\":\"\",\"password\":\"\",\"port\":22,\"privateKey\":\"******\",\"protocol\":\"ssh\",\"proxyId\":\"\",\"sort\":\"\",\"status\":\"active\",\"statusText\":\"\",\"tags\":[\"e2e\"],\"updatedAt\":1796542335924,\"username\":\"root\"},{\"accountType\":\"private-key\",\"alias\":\"\",\"attrs\":{\"backspaceM"
+    },
+    {
+      "url": "/api/bastion/admin/assets",
+      "status": 200,
+      "method": "GET",
+      "body": "[{\"accountType\":\"private-key\",\"alias\":\"10.26.8.51\",\"attrs\":{},\"connectionMode\":\"direct\",\"createdAt\":1796542335924,\"credentialId\":\"\",\"description\":\"opic-bastion SSH 网关端到端验收资产\",\"enabled\":true,\"gatewayChain\":[],\"groupFullName\":\"\",\"groupId\":\"\",\"id\":\"98b250433e134b15827fcb54\",\"ip\":\"10.26.8.51\",\"logo\":\"\",\"name\":\"10.26.8.51 SSH 验收\",\"os\":\"\",\"passphrase\":\"\",\"password\":\"\",\"port\":22,\"privateKey\":\"******\",\"protocol\":\"ssh\",\"proxyId\":\"\",\"sort\":\"\",\"status\":\"active\",\"statusText\":\"\",\"tags\":[\"e2e\"],\"updatedAt\":1796542335924,\"username\":\"root\"},{\"accountType\":\"private-key\",\"alias\":\"\",\"attrs\":{\"backspaceMode\":\"del"
+    },
+    {
+      "url": "/api/bastion/admin/assets/f28cdfa3bb4107f9dfbf520c",
+      "status": 204,
+      "method": "DELETE",
+      "body": ""
+    },
+    {
+      "url": "/api/bastion/admin/assets",
+      "status": 201,
+      "method": "POST",
+      "body": "{\"accountType\":\"password\",\"alias\":\"\",\"attrs\":{\"backspaceMode\":\"del\",\"connectTimeout\":10},\"connectionMode\":\"direct\",\"createdAt\":1796566871891,\"credentialId\":\"\",\"description\":\"\",\"enabled\":true,\"gatewayChain\":[],\"groupFullName\":\"\",\"groupId\":\"\",\"id\":\"84811962843b840d6ca01dda\",\"ip\":\"10.26.8.51\",\"logo\":\"\",\"name\":\"direct-from-page\",\"os\":\"\",\"passphrase\":\"\",\"password\":\"******\",\"port\":22,\"privateKey\":\"\",\"protocol\":\"ssh\",\"proxyId\":\"\",\"sort\":\"\",\"status\":\"active\",\"statusText\":\"\",\"tags\":[],\"updatedAt\":1796566871891,\"username\":\"root\"}",
+      "request": "{\"name\":\"direct-from-page\",\"protocol\":\"ssh\",\"ip\":\"10.26.8.51\",\"port\":22,\"accountType\":\"password\",\"username\":\"root\",\"password\":\"x\",\"connectionMode\":\"direct\",\"attrs\":{\"connectTimeout\":10,\"backspaceMode\":\"del\"},\"tags\":[],\"gatewayChain\":[]}"
+    }
+  ],
+  "formInputs": [
+    {
+      "type": "text",
+      "name": "",
+      "id": "id",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "name",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "alias",
+      "placeholder": "仅英文、数字、下划线或中划线，且以字母开头"
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "groupId",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "_r_2r_",
+      "id": "",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "_r_2r_",
+      "id": "",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "_r_2r_",
+      "id": "",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "_r_2r_",
+      "id": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "ip",
+      "placeholder": "127.0.0.1"
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "port",
+      "placeholder": "0"
+    },
+    {
+      "type": "radio",
+      "name": "accountType",
+      "id": "",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "accountType",
+      "id": "",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "accountType",
+      "id": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "username",
+      "placeholder": ""
+    },
+    {
+      "type": "password",
+      "name": "",
+      "id": "password",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "tags",
+      "placeholder": ""
+    },
+    {
+      "type": "textarea",
+      "name": "",
+      "id": "description",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "connectionMode",
+      "id": "",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "connectionMode",
+      "id": "",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "connectionMode",
+      "id": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "attrs_connectTimeout",
+      "placeholder": "15"
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "attrs_backspaceMode",
+      "placeholder": ""
+    },
+    {
+      "type": "textarea",
+      "name": "",
+      "id": "attrs_env",
+      "placeholder": "格式：name=value 每行一个。"
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "attrs_ai-command-policy",
+      "placeholder": ""
+    }
+  ],
+  "buttons": [
+    "超级管理员",
+    "收起分组",
+    "刷新",
+    "授 权",
+    "新 建",
+    "导入资产",
+    "导 出",
+    "是\n否",
+    "更多",
+    "是\n否",
+    "更多"
+  ],
+  "finalText": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n主机资产\n简体中文\n超级管理员\n分组\n新建分组\n收起分组\n主机资产\n全部\n活跃\n离线\n刷新\n授 权\n新 建\n导入资产\n导 出\n\t排序\t图标\t\n名称\n\t启用\t分组\t\n协议\n\t网络\t标签\t\n状态\n\t操作\n\n\t\n排序\n\t\n图标\n\t\n名称\n\t\n启用\n\t\n分组\n\t\n协议\n\t\n网络\n\t\n标签\n\t\n状态\n\t\n操作\n\n\n\t\n\t\n1\n\t\n10.26.8.51 SSH 验收\n10.26.8.51\nopic-bastion SSH 网关端到端验收资产\n\t\n是\n否\n\t\n\tSSH\t10.26.8.51:22\te2e\t活跃\t\n接入\n更多\n\n\n\t\n\t\n1\n\t\n10.26.8.196\nopic-bastion SSH 网关端到端验收资产\n\t\n是\n否\n\t\n\tSSH\t10.26.8.196:22\te2e\t活跃\t\n接入\n更多\n1\n10 条/页\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+  "fatal": null,
+  "result": {
+    "pageErrors": 0,
+    "consoleErrors": 1,
+    "badApi": 1,
+    "created": true,
+    "drawerOpened": true,
+    "formSubmitted": true,
+    "listShowsAsset": true,
+    "noWhiteScreen": true,
+    "cleanup": {
+      "removed": [
+        {
+          "name": "UI 创建验收资产",
+          "status": 204
+        }
+      ]
+    },
+    "directPost": {
+      "status": 201,
+      "body": "{\"accountType\":\"password\",\"alias\":\"\",\"attrs\":{\"backspaceMode\":\"del\",\"connectTimeout\":10},\"connectionMode\":\"direct\",\"createdAt\":1796566871891,\"credentialId\":\"\",\"description\":\"\",\"enabled\":true,\"gatewayChain\":[],\"groupFullName\":\"\",\"groupId\":\"\",\"id\":\"84811962843b840d6ca01dda\",\"ip\":\"10.26.8.51\",\"logo\":\"\",\"name\":\"direct-from-page\",\"os\":\"\",\"passphrase\":\"\",\"password\":\"******\",\"port\":22,\"privateKey\":\"\",\"pr"
+    }
+  },
+  "drawerText": "新建\n取 消\n保 存\n常规\n连接方式\n终端设置\nAI 设置\nWOL 唤醒配置\n图标\n名称\n别名\n分组\n协议\nSSH\nRDP\nVNC\nTelnet\n网络地址\n认证方式\n密码\n私钥\n访问凭据\n登录用户名\n密码\n标签\n备注",
+  "afterText": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n主机资产\n简体中文\n超级管理员\n分组\n新建分组\n收起分组\n主机资产\n全部\n活跃\n离线\n刷新\n授 权\n新 建\n导入资产\n导 出\n\t排序\t图标\t\n名称\n\t启用\t分组\t\n协议\n\t网络\t标签\t\n状态\n\t操作\n\n\t\n排序\n\t\n图标\n\t\n名称\n\t\n启用\n\t\n分组\n\t\n协议\n\t\n网络\n\t\n标签\n\t\n状态\n\t\n操作\n\n\n\t\n\t\n1\n\t\n10.26.8.51 SSH 验收\n10.26.8.51\nopic-bastion SSH 网关端到端验收资产\n\t\n是\n否\n\t\n\tSSH\t10.26.8.51:22\te2e\t活跃\t\n接入\n更多\n\n\n\t\n\t\n1\n\t\n10.26.8.196\nopic-bastion SSH 网关端到端验收资产\n\t\n是\n否\n\t\n\tSSH\t10.26.8.196:22\te2e\t活跃\t\n接入\n更多\n\n\n\t\n\t\nU\n\t\nUI 创建验收资产\n\t\n是\n否\n\t\n\tSSH\t10.26.8.51:22\t\t活跃\t\n接入\n更多\n1\n10 条/页\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3\n我的资产\n个人中心\nAgent 接入\nOpenAPI\n退出登录",
+  "cleanup": {
+    "removed": [
+      {
+        "name": "UI 创建验收资产",
+        "status": 204
+      }
+    ]
+  },
+  "directPost": {
+    "status": 201,
+    "body": "{\"accountType\":\"password\",\"alias\":\"\",\"attrs\":{\"backspaceMode\":\"del\",\"connectTimeout\":10},\"connectionMode\":\"direct\",\"createdAt\":1796566871891,\"credentialId\":\"\",\"description\":\"\",\"enabled\":true,\"gatewayChain\":[],\"groupFullName\":\"\",\"groupId\":\"\",\"id\":\"84811962843b840d6ca01dda\",\"ip\":\"10.26.8.51\",\"logo\":\"\",\"name\":\"direct-from-page\",\"os\":\"\",\"passphrase\":\"\",\"password\":\"******\",\"port\":22,\"privateKey\":\"\",\"pr"
+  }
+}

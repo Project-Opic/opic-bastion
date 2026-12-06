@@ -1,0 +1,60 @@
+# 隔离式参照实例：next-terminal 官方最新版（用于获取真实 DB schema 与行为语料）
+#
+# 来源：https://www.next-terminal.com/docs/install/
+# 官方分发模板：https://license.next-terminal.com/api/distribution/install/docker-compose.yaml
+#   官方 sha256 = 95b9097bf1ce64992d0154ff280fd0c4ed98d3c494b8e39376884f2f06ef2ad6
+# 本文件仅做三处隔离改写，镜像 tag / 服务拓扑 / 数据卷语义与官方模板一致：
+#   1) name + container_name 加 ntv3 前缀  —— 避免与主机既有 next-terminal 部署同名
+#   2) 端口 8088 -> 18088                  —— 主机 8088 已被 v1.3.9 原生进程占用
+#   3) POSTGRES_PASSWORD 改由 .env 注入    —— 不在仓库内存明文凭据
+# PG 不向主机暴露端口；导 schema 走 docker exec pg_dump。
+name: ntv3
+
+services:
+  guacd:
+    container_name: ntv3-guacd
+    image: docker.io/dushixiang/guacd:latest
+    volumes:
+      - ./data:/usr/local/next-terminal/data
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  postgresql:
+    container_name: ntv3-postgresql
+    image: postgres:18
+    environment:
+      POSTGRES_DB: bastion
+      POSTGRES_USER: bastion
+      POSTGRES_PASSWORD: ${NT_DB_PASSWORD}
+    volumes:
+      - ./data/postgresql:/var/lib/postgresql
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  next-terminal:
+    container_name: ntv3-app
+    image: docker.io/dushixiang/next-terminal:latest-pg18
+    ports:
+      - "18088:8088"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./data:/usr/local/next-terminal/data
+      - ./logs:/usr/local/next-terminal/logs
+      - ./config.yaml:/etc/next-terminal/config.yaml
+    depends_on:
+      - postgresql
+      - guacd
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

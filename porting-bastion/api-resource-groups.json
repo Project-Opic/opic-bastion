@@ -1,0 +1,174 @@
+{
+  "source": "frontend/bastion/src/api/*.ts :: super(group) / new Api(group) / group = ...",
+  "reference": "next-terminal v3.10.3 @ a43c7d8",
+  "group_count": 52,
+  "multi_segment_count": 48,
+  "groups": {
+    "access-requests": [
+      "access-request-api.ts"
+    ],
+    "access/filesystem": [
+      "filesystem-api.ts"
+    ],
+    "account": [
+      "account-api.ts",
+      "oidc-api.ts",
+      "wechat-work-api.ts"
+    ],
+    "admin/access-logs": [
+      "access-log-api.ts"
+    ],
+    "admin/access-policy-groups": [
+      "access-policy-api.ts"
+    ],
+    "admin/access-requests": [
+      "access-request-api.ts"
+    ],
+    "admin/agent-gateway-tokens": [
+      "agent-gateway-token-api.ts"
+    ],
+    "admin/agent-gateways": [
+      "agent-gateway-api.ts"
+    ],
+    "admin/assets": [
+      "asset-api.ts"
+    ],
+    "admin/authorised-asset": [
+      "authorised-asset-api.ts"
+    ],
+    "admin/authorised-database-assets": [
+      "authorised-database-asset-api.ts"
+    ],
+    "admin/authorised-website": [
+      "authorised-website-api.ts"
+    ],
+    "admin/backup": [
+      "backup-api.ts"
+    ],
+    "admin/certificates": [
+      "certificate-api.ts"
+    ],
+    "admin/command-filter-rules": [
+      "command-filter-rule-api.ts"
+    ],
+    "admin/command-filters": [
+      "command-filter-api.ts"
+    ],
+    "admin/credential-rotation-policies": [
+      "credential-rotation-api.ts"
+    ],
+    "admin/credentials": [
+      "credential-api.ts"
+    ],
+    "admin/database-assets": [
+      "database-asset-api.ts"
+    ],
+    "admin/database-sql-logs": [
+      "database-sql-log-api.ts"
+    ],
+    "admin/db-work-orders": [
+      "db-work-order-api.ts"
+    ],
+    "admin/departments": [
+      "department-api.ts"
+    ],
+    "admin/dns-providers": [
+      "dns-provider-api.ts"
+    ],
+    "admin/exec-command-logs": [
+      "exec-command-log-api.ts"
+    ],
+    "admin/filesystem-logs": [
+      "fileystem-log-api.ts"
+    ],
+    "admin/gateway-groups": [
+      "gateway-group-api.ts"
+    ],
+    "admin/ip-sets": [
+      "ip-set-api.ts"
+    ],
+    "admin/license": [
+      "license-api.ts"
+    ],
+    "admin/login-locked": [
+      "login-locked-api.ts"
+    ],
+    "admin/login-logs": [
+      "login-log-api.ts"
+    ],
+    "admin/logos": [
+      "logo-api.ts"
+    ],
+    "admin/network-proxies": [
+      "network-proxy-api.ts"
+    ],
+    "admin/notifications/channels": [
+      "notification-api.ts"
+    ],
+    "admin/notifications/deliveries": [
+      "notification-api.ts"
+    ],
+    "admin/notifications/rules": [
+      "notification-api.ts"
+    ],
+    "admin/oidc-clients": [
+      "oidc-client-api.ts"
+    ],
+    "admin/operation-logs": [
+      "operation-log-api.ts"
+    ],
+    "admin/properties": [
+      "property-api.ts"
+    ],
+    "admin/roles": [
+      "role-api.ts"
+    ],
+    "admin/scheduled-tasks": [
+      "scheduled-task-api.ts"
+    ],
+    "admin/session-commands": [
+      "session-command-api.ts"
+    ],
+    "admin/sessions": [
+      "session-api.ts"
+    ],
+    "admin/snippets": [
+      "snippet-api.ts"
+    ],
+    "admin/ssh-gateways": [
+      "ssh-gateway-api.ts"
+    ],
+    "admin/storages": [
+      "storage-api.ts"
+    ],
+    "admin/strategies": [
+      "strategy-api.ts"
+    ],
+    "admin/system-events": [
+      "system-event-api.ts"
+    ],
+    "admin/users": [
+      "user-api.ts"
+    ],
+    "admin/websites": [
+      "website-api.ts"
+    ],
+    "db-work-orders": [
+      "db-work-order-api.ts"
+    ],
+    "portal": [
+      "portal-api.ts"
+    ],
+    "portal/snippets": [
+      "snippet-user-api.ts"
+    ]
+  },
+  "base_class_methods": {
+    "getAll": "GET /{group}",
+    "getPaging": "GET /{group}/paging?{qs}",
+    "getById": "GET /{group}/{id}",
+    "create": "POST /{group}",
+    "updateById": "PUT /{group}/{id}",
+    "deleteById": "DELETE /{group}/{id}"
+  }
+}

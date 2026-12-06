@@ -1,0 +1,2427 @@
+{
+  "base": "https://techbase.opic-ai.ccoe.tech",
+  "reference": "next-terminal v3.10.3 @ a43c7d8",
+  "endpoint_total": 256,
+  "checks": [
+    {
+      "name": "login-contract",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "body": "{\"needTotp\":false,\"token\":\"7b9efa922600d17319789b5d4971ab69b4df30781be4febae14da2bc58e3d6d1\"}",
+        "cookie": true
+      }
+    },
+    {
+      "name": "error-envelope",
+      "status": 400,
+      "pass": true,
+      "detail": {
+        "body": "{\"code\":10004,\"message\":\"账号或密码不正确\"}"
+      }
+    },
+    {
+      "name": "auth-guard",
+      "status": 401,
+      "pass": true,
+      "detail": {
+        "body": "{\"code\":1000,\"message\":\"令牌无效。\"}"
+      }
+    },
+    {
+      "name": "static:/account/info",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "body": "{\"accessRequestEnabled\":true,\"apiKeyAccessEnabled\":true,\"createdAt\":0,\"departments\":[],\"dev\":false,\"enabledTotp\":false,\"forceTotpEnabled\":false,\"id\":\"admin\",\"la"
+      }
+    },
+    {
+      "name": "static:/admin/menus",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "body": "[{\"key\":\"dashboard\",\"title\":\"dashboard\"},{\"children\":[{\"key\":\"asset\",\"title\":\"asset\"},{\"key\":\"database-asset\",\"title\":\"database-asset\"},{\"key\":\"credential\",\"tit"
+      }
+    },
+    {
+      "name": "static:/branding",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "body": "{\"copyright\":\"Copyright © 2020-2026 dushixiang, All Rights Reserved.\",\"debug\":false,\"icp\":\"\",\"name\":\"Next Terminal\",\"version\":\"v3.10.3\"}"
+      }
+    },
+    {
+      "name": "static:/license",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "body": "{\"expired\":-1,\"oem\":false,\"source\":\"local\",\"type\":\"free\"}"
+      }
+    },
+    {
+      "name": "static:/login-status",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "body": "{\"captchaEnabled\":false,\"ldapEnabled\":false,\"oidcEnabled\":false,\"passwordEnabled\":true,\"smsEnabled\":false,\"status\":\"Logged In\",\"webauthnEnabled\":false,\"wechatWo"
+      }
+    },
+    {
+      "name": "static:/properties",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "body": "{\"id\":\"global\",\"language\":\"zh-CN\",\"ldapEnabled\":false,\"oidcEnabled\":false,\"passwordLoginEnabled\":true,\"smsEnabled\":false,\"systemName\":\"Next Terminal\",\"theme\":\"l"
+      }
+    },
+    {
+      "name": "resource-crud-parity",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "create": 201,
+        "list": "array",
+        "paging": "page"
+      }
+    },
+    {
+      "name": "first-screen-shapes",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "probed": 11,
+        "mismatched": []
+      }
+    },
+    {
+      "name": "resource-group-parity",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "probed": 52,
+        "mismatched": [],
+        "mismatch_total": 0
+      }
+    },
+    {
+      "name": "shape-table-parity",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "probed": 49,
+        "mismatched": [],
+        "mismatch_total": 0
+      }
+    },
+    {
+      "name": "endpoint-coverage",
+      "status": 200,
+      "pass": true,
+      "detail": {
+        "probed": 247,
+        "bad": [],
+        "bad_total": 0
+      }
+    }
+  ],
+  "summary": {
+    "checks_total": 14,
+    "checks_passed": 14,
+    "checks_failed": 0,
+    "endpoints_in_contract": 256,
+    "endpoints_probed": 247,
+    "endpoints_bad": 0,
+    "verdict": "PASS"
+  },
+  "group_rows": [
+    {
+      "path": "/access-requests/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/access/filesystem/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/account/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/access-logs/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/access-policy-groups/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/access-requests/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/agent-gateway-tokens/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/agent-gateways/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/assets/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/authorised-asset/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/authorised-database-assets/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/authorised-website/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/backup/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/certificates/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/command-filter-rules/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/command-filters/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/credential-rotation-policies/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/credentials/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/database-assets/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/database-sql-logs/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/db-work-orders/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/departments/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/dns-providers/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/exec-command-logs/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/filesystem-logs/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/gateway-groups/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/ip-sets/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/license/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/login-locked/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/login-logs/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/logos/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/network-proxies/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/notifications/channels/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/notifications/deliveries/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/notifications/rules/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/oidc-clients/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/operation-logs/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/properties/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/roles/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/scheduled-tasks/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/session-commands/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/sessions/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/snippets/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/ssh-gateways/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/storages/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/strategies/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/system-events/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/users/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/admin/websites/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/db-work-orders/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/portal/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    },
+    {
+      "path": "/portal/snippets/paging?pageIndex=1&pageSize=5",
+      "status": 200,
+      "shape": "page"
+    }
+  ],
+  "shape_rows": [
+    {
+      "path": "/access/settings",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/account/access-token",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/account/client-cert",
+      "status": 200,
+      "shape": "null",
+      "want": "null"
+    },
+    {
+      "path": "/account/info",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/account/notification-preferences",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/account/oidc-server-consents",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/account/password-policy",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/account/security-token/support-types",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/account/ssh-keys",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/account/webauthn/credentials",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/access-requests/scopes",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/agent-gateways/get-register-param",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/ai/profiles",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/assets/groups",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/assets/logos",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/assets/ssh/available-for-gateway",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/assets/tags",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/backup/config",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/backup/files",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/dashboard/asset-types",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/dashboard/time-counter",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/dashboard/v2/date-counter",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/dns-providers/config",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/geodata",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/http-proxy/config",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/http-proxy/default-pages",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/ip-sets",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/ip-sets/options",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/license",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/logos",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/menus",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/monitoring/global-status",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/monitoring/overview",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/notifications/approval",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/notifications/recipients",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/sessions/recording-uploads/failed-count",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/admin/storages/shares",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/websites/groups",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/admin/websites/tags",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/ai/conversations",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/ai/model-options",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/ai/preferences",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/branding",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/captcha",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/portal/assets",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/portal/assets/group-tree",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/portal/websites/group-tree",
+      "status": 200,
+      "shape": "array",
+      "want": "array"
+    },
+    {
+      "path": "/setup-status",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    },
+    {
+      "path": "/sms-login/captcha",
+      "status": 200,
+      "shape": "object",
+      "want": "object"
+    }
+  ],
+  "endpoint_rows": [
+    {
+      "method": "DELETE",
+      "path": "/probe/probe/upload/tasks/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/probe/rules/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/probe/logs",
+      "status": 204,
+      "shape": "void",
+      "source": "scheduled-task-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/probe/access-tokens/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/probe/client-cert",
+      "status": 204,
+      "shape": "void",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/probe/external-identities/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/probe/oidc-server-consents/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/probe/ssh-keys/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/probe/webauthn/credentials/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/access-token/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/client-cert",
+      "status": 204,
+      "shape": "void",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/config",
+      "status": 204,
+      "shape": "void",
+      "source": "dns-provider-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/files/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/groups/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/oidc-server-consents/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/scopes/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/sessions/probe/share",
+      "status": 204,
+      "shape": "void",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/ssh-keys/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/probe/webauthn/credentials/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/ai/profiles/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "ai-settings-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/website-temp-allow",
+      "status": 204,
+      "shape": "void",
+      "source": "website-temp-allow-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/ai/conversations",
+      "status": 204,
+      "shape": "void",
+      "source": "ai-api.ts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/ai/conversations/probe",
+      "status": 204,
+      "shape": "void",
+      "source": "ai-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe",
+      "status": 200,
+      "shape": "array",
+      "source": "license-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/machine-id",
+      "status": 200,
+      "shape": "object",
+      "source": "license-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probeprobe",
+      "status": 200,
+      "shape": "array",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/users",
+      "status": 200,
+      "shape": "array",
+      "source": "department-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/upload/tasks/probe",
+      "status": 200,
+      "shape": "array",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/bindings",
+      "status": 200,
+      "shape": "array",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/rules",
+      "status": 200,
+      "shape": "array",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/rules/probe",
+      "status": 200,
+      "shape": "array",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe",
+      "status": 200,
+      "shape": "array",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/decrypted",
+      "status": 200,
+      "shape": "array",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/public-key",
+      "status": 200,
+      "shape": "array",
+      "source": "credential-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/stat",
+      "status": 200,
+      "shape": "object",
+      "source": "agent-gateway-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/logs/paging",
+      "status": 200,
+      "shape": "page",
+      "source": "scheduled-task-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/ls",
+      "status": 200,
+      "shape": "array",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/access-tokens",
+      "status": 200,
+      "shape": "array",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/client-cert",
+      "status": 200,
+      "shape": "array",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/external-identities",
+      "status": 200,
+      "shape": "array",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/oidc-server-consents",
+      "status": 200,
+      "shape": "object",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/ssh-keys",
+      "status": 200,
+      "shape": "array",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/probe/webauthn/credentials",
+      "status": 200,
+      "shape": "array",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/access-authorizations/probe",
+      "status": 200,
+      "shape": "array",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/access-preferences",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/access-require-mfa",
+      "status": 200,
+      "shape": "array",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/access-token",
+      "status": 200,
+      "shape": "array",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/assets/group-tree",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/assets/tree",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/assets",
+      "status": 200,
+      "shape": "array",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/bindings/departments/probe",
+      "status": 200,
+      "shape": "array",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/bindings/users/probe",
+      "status": 200,
+      "shape": "array",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/client-cert",
+      "status": 200,
+      "shape": "array",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/client-ips",
+      "status": 200,
+      "shape": "array",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/config",
+      "status": 200,
+      "shape": "object",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/database-assetsprobe",
+      "status": 200,
+      "shape": "array",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/db-proxy-info",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/effective/users/probe",
+      "status": 200,
+      "shape": "array",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/favicon",
+      "status": 200,
+      "shape": "array",
+      "source": "website-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/files",
+      "status": 200,
+      "shape": "array",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/get-register-param",
+      "status": 200,
+      "shape": "object",
+      "source": "agent-gateway-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/groups",
+      "status": 200,
+      "shape": "array",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/info",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/latest-version",
+      "status": 200,
+      "shape": "object",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/logos",
+      "status": 200,
+      "shape": "array",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/notification-preferences",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/oidc-server-consents",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/options",
+      "status": 200,
+      "shape": "object",
+      "source": "ip-set-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/paging",
+      "status": 200,
+      "shape": "page",
+      "source": "core/api.ts:getPaging"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/password-policy",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/realtime-metrics",
+      "status": 200,
+      "shape": "object",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/recording-uploads/failed-count",
+      "status": 200,
+      "shape": "array",
+      "source": "session-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/resources",
+      "status": 200,
+      "shape": "array",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/scopes",
+      "status": 200,
+      "shape": "object",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/security-token/support-types",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/selected",
+      "status": 200,
+      "shape": "array",
+      "source": "authorised-asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/sessions/probeprobe",
+      "status": 200,
+      "shape": "array",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/sessions/probe/share",
+      "status": 200,
+      "shape": "array",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/shares",
+      "status": 200,
+      "shape": "array",
+      "source": "storage-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/ssh-keys",
+      "status": 200,
+      "shape": "array",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/tags",
+      "status": 200,
+      "shape": "array",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/tasks/probe",
+      "status": 200,
+      "shape": "array",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/top-pages",
+      "status": 200,
+      "shape": "array",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/top-referers",
+      "status": 200,
+      "shape": "array",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/tree",
+      "status": 200,
+      "shape": "object",
+      "source": "department-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/webauthn/credentials",
+      "status": 200,
+      "shape": "array",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/website-hourly-stats",
+      "status": 200,
+      "shape": "object",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/website-stats",
+      "status": 200,
+      "shape": "object",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/website-status-code-stats",
+      "status": 200,
+      "shape": "object",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/website-traffic-trend",
+      "status": 200,
+      "shape": "array",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/website/access",
+      "status": 200,
+      "shape": "array",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/probe/websites/group-tree",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/access/settings",
+      "status": 200,
+      "shape": "object",
+      "source": "access-setting-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/access/terminal/probe/stats",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/account/reload-totp",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/ai/profiles",
+      "status": 200,
+      "shape": "array",
+      "source": "ai-settings-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/assets/ssh/available-for-gateway",
+      "status": 200,
+      "shape": "array",
+      "source": "ssh-gateway-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/credential-rotation-logs/paging",
+      "status": 200,
+      "shape": "page",
+      "source": "credential-rotation-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard/asset-types",
+      "status": 200,
+      "shape": "array",
+      "source": "dashboard-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard/time-counter",
+      "status": 200,
+      "shape": "object",
+      "source": "dashboard-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard/v2/date-counter",
+      "status": 200,
+      "shape": "array",
+      "source": "dashboard-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/geodata",
+      "status": 200,
+      "shape": "object",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/geodata/tasks/probe",
+      "status": 200,
+      "shape": "object",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/http-proxy/config",
+      "status": 200,
+      "shape": "object",
+      "source": "http-proxy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/http-proxy/default-pages",
+      "status": 200,
+      "shape": "object",
+      "source": "http-proxy-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/menus",
+      "status": 200,
+      "shape": "array",
+      "source": "role-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/monitoring/global-status",
+      "status": 200,
+      "shape": "object",
+      "source": "monitoring-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/monitoring/overview",
+      "status": 200,
+      "shape": "object",
+      "source": "monitoring-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/notifications/approval",
+      "status": 200,
+      "shape": "object",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/notifications/recipients",
+      "status": 200,
+      "shape": "array",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/website-temp-allow",
+      "status": 200,
+      "shape": "array",
+      "source": "website-temp-allow-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/agent/version",
+      "status": 200,
+      "shape": "object",
+      "source": "agent-gateway-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/ai/conversations",
+      "status": 200,
+      "shape": "array",
+      "source": "ai-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/ai/conversations/probe",
+      "status": 200,
+      "shape": "object",
+      "source": "ai-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/ai/model-options",
+      "status": 200,
+      "shape": "object",
+      "source": "ai-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/ai/preferences",
+      "status": 200,
+      "shape": "object",
+      "source": "ai-preferences-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/branding",
+      "status": 200,
+      "shape": "object",
+      "source": "branding-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/captcha",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/license",
+      "status": 200,
+      "shape": "object",
+      "source": "license-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/login-status",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/oauth/consent",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorizeprobe",
+      "status": 200,
+      "shape": "array",
+      "source": "oidc-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/server/consent",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/setup-status",
+      "status": 200,
+      "shape": "object",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/sms-login/captcha",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/wechat-work/authorize",
+      "status": 200,
+      "shape": "array",
+      "source": "wechat-work-api.ts"
+    },
+    {
+      "method": "PATCH",
+      "path": "/probe/probe/basic",
+      "status": 204,
+      "shape": "void",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "PATCH",
+      "path": "/probe/probe/default",
+      "status": 204,
+      "shape": "void",
+      "source": "certificate-api.ts"
+    },
+    {
+      "method": "PATCH",
+      "path": "/probe/probe/enabled",
+      "status": 204,
+      "shape": "void",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "PATCH",
+      "path": "/probe/probe/status",
+      "status": 204,
+      "shape": "void",
+      "source": "oidc-client-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe",
+      "status": 200,
+      "shape": "object",
+      "source": "license-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/request",
+      "status": 200,
+      "shape": "object",
+      "source": "license-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/users",
+      "status": 200,
+      "shape": "object",
+      "source": "department-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/upload/tasks",
+      "status": 200,
+      "shape": "object",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/upload/tasks/probe/cancel",
+      "status": 200,
+      "shape": "object",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/rules",
+      "status": 200,
+      "shape": "object",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/approve",
+      "status": 200,
+      "shape": "object",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/cancel",
+      "status": 200,
+      "shape": "object",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/change-status",
+      "status": 200,
+      "shape": "object",
+      "source": "credential-rotation-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/detect-os",
+      "status": 200,
+      "shape": "object",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/exec",
+      "status": 200,
+      "shape": "object",
+      "source": "scheduled-task-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/regenerate-secret",
+      "status": 200,
+      "shape": "object",
+      "source": "oidc-client-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/reject",
+      "status": 200,
+      "shape": "object",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/renew",
+      "status": 200,
+      "shape": "object",
+      "source": "certificate-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/sync",
+      "status": 200,
+      "shape": "object",
+      "source": "ip-set-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/test",
+      "status": 200,
+      "shape": "object",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/wol",
+      "status": 200,
+      "shape": "object",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/chmod",
+      "status": 200,
+      "shape": "object",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/disconnect",
+      "status": 200,
+      "shape": "object",
+      "source": "session-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/edit",
+      "status": 200,
+      "shape": "object",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/mkdir",
+      "status": 200,
+      "shape": "object",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/recording-convert",
+      "status": 200,
+      "shape": "object",
+      "source": "session-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/recording-upload/retry",
+      "status": 200,
+      "shape": "object",
+      "source": "session-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/rename",
+      "status": 200,
+      "shape": "object",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/rm",
+      "status": 200,
+      "shape": "object",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/probe/touch",
+      "status": 200,
+      "shape": "object",
+      "source": "filesystem-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/access-authorizations/probe/cancel",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/access-authorizations/probe/complete",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/access-token",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/actions/s3/test",
+      "status": 200,
+      "shape": "object",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/actions/sftp/test",
+      "status": 200,
+      "shape": "object",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/actions/webdav/test",
+      "status": 200,
+      "shape": "object",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/assets/probe/ping",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/assets/probe/wol",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/batch-update",
+      "status": 200,
+      "shape": "object",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/change-group",
+      "status": 200,
+      "shape": "object",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/change-info",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/change-password",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/checking",
+      "status": 200,
+      "shape": "object",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/clear",
+      "status": 200,
+      "shape": "object",
+      "source": "access-log-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/clear-passkeys",
+      "status": 200,
+      "shape": "object",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/confirm-totp",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/external-login/bind-current",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/files",
+      "status": 200,
+      "shape": "object",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/files/probe/restore",
+      "status": 200,
+      "shape": "object",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/gen-private-key",
+      "status": 200,
+      "shape": "object",
+      "source": "credential-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/gen-rsa-private-key",
+      "status": 200,
+      "shape": "object",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/next-ten-runs",
+      "status": 200,
+      "shape": "object",
+      "source": "scheduled-task-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/rdp-proxy/tickets",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/recording-uploads/retry-failed",
+      "status": 200,
+      "shape": "object",
+      "source": "session-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/reset-password",
+      "status": 200,
+      "shape": "object",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/reset-totp",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/security-token/mfa",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/security-token/validate",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/security-token/webauthn-finish",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/security-token/webauthn-start",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/send-mail",
+      "status": 200,
+      "shape": "object",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/send-sms",
+      "status": 200,
+      "shape": "object",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/sessions",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/sessions/probe/share",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/set-register-addr",
+      "status": 200,
+      "shape": "object",
+      "source": "agent-gateway-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/sort",
+      "status": 200,
+      "shape": "object",
+      "source": "agent-gateway-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/ssh-keys",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/test",
+      "status": 200,
+      "shape": "object",
+      "source": "database-asset-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/test-ldap",
+      "status": 200,
+      "shape": "object",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/verification-code",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/verification-code/verify",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/webauthn/credentials/finish",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/webauthn/credentials/start",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/probe/website/allow-ip",
+      "status": 200,
+      "shape": "object",
+      "source": "portal-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/ai/models",
+      "status": 200,
+      "shape": "object",
+      "source": "ai-settings-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/ai/profiles",
+      "status": 200,
+      "shape": "object",
+      "source": "ai-settings-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/assets/rotate-credential",
+      "status": 200,
+      "shape": "object",
+      "source": "credential-rotation-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/credentials/probe/rotate",
+      "status": 200,
+      "shape": "object",
+      "source": "credential-rotation-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/geodata/check",
+      "status": 200,
+      "shape": "object",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/geodata/update",
+      "status": 200,
+      "shape": "object",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/monitoring/alerts/acknowledge",
+      "status": 200,
+      "shape": "object",
+      "source": "monitoring-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/notifications/channels/probe/test-personal",
+      "status": 200,
+      "shape": "object",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/captcha/verify",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/external-login/complete",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/login",
+      "status": 400,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/logout",
+      "status": 204,
+      "shape": "void",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/oauth/consent",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/oidc/login",
+      "status": 200,
+      "shape": "object",
+      "source": "oidc-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/oidc/server/consent",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/setup-user",
+      "status": 204,
+      "shape": "void",
+      "source": "user-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/sms-login",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/sms-login/code",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/webauthn-login-finish",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/webauthn-login-start",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/validate-totp",
+      "status": 200,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "POST",
+      "path": "/wechat-work/login",
+      "status": 200,
+      "shape": "object",
+      "source": "wechat-work-api.ts"
+    },
+    {
+      "method": "POSTFORM",
+      "path": "/probe/files/upload-restore",
+      "status": 404,
+      "shape": "text",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "POSTFORM",
+      "path": "/probe/import",
+      "status": 404,
+      "shape": "text",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "POSTFORM",
+      "path": "/probe/upload",
+      "status": 404,
+      "shape": "text",
+      "source": "logo-api.ts"
+    },
+    {
+      "method": "POSTFORM",
+      "path": "/admin/geodata/upload",
+      "status": 404,
+      "shape": "text",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe",
+      "status": 401,
+      "shape": "object",
+      "source": "property-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/probe/bindings/departments",
+      "status": 401,
+      "shape": "object",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/probe/bindings/users",
+      "status": 401,
+      "shape": "object",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/probe/rules/probe",
+      "status": 401,
+      "shape": "object",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/probe",
+      "status": 401,
+      "shape": "object",
+      "source": "authorised-asset-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/access-token/probe",
+      "status": 401,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/bindings/departments/probe",
+      "status": 401,
+      "shape": "object",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/bindings/users/probe",
+      "status": 401,
+      "shape": "object",
+      "source": "access-policy-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/config",
+      "status": 401,
+      "shape": "object",
+      "source": "backup-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/groups",
+      "status": 401,
+      "shape": "object",
+      "source": "asset-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/notification-preferences",
+      "status": 401,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/scopes/probe",
+      "status": 401,
+      "shape": "object",
+      "source": "access-request-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/ssh-keys/probe",
+      "status": 401,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/probe/webauthn/credentials/probe",
+      "status": 401,
+      "shape": "object",
+      "source": "account-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/access/settings",
+      "status": 401,
+      "shape": "object",
+      "source": "access-setting-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/ai/profiles/probe",
+      "status": 401,
+      "shape": "object",
+      "source": "ai-settings-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/geodata/config",
+      "status": 401,
+      "shape": "object",
+      "source": "geodata-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/notifications/approval",
+      "status": 401,
+      "shape": "object",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/notifications/bindings/probe",
+      "status": 401,
+      "shape": "object",
+      "source": "notification-api.ts"
+    },
+    {
+      "method": "PUT",
+      "path": "/ai/preferences",
+      "status": 401,
+      "shape": "object",
+      "source": "ai-preferences-api.ts"
+    }
+  ]
+}

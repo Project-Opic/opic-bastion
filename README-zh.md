@@ -258,7 +258,7 @@ HA-INFRA 的 techbase / K8s 域使用私有仓库 `registry.opic-dev.ccoe.tech/o
 
 本仓库不维护长期功能路线图，计划与进展以下列方式公开：
 
-- **已完成**（近期）：控制台六大模块补全、租户与套餐、登录地域分布地图、流程实例 / 任务管理切换 Temporal、工作台四接口切换 Temporal、MCP Server 落地；K8s / 机器管理 / 部署基线全量对齐参照站、Pod exec 改为 kubeconfig 直连、终端升级为 xterm.js 并修复上箭头历史。
+- **已完成**（近期）：控制台六大模块补全、租户与套餐、登录地域分布地图、流程实例 / 任务管理切换 Temporal、工作台四接口切换 Temporal、MCP Server 落地；K8s / 机器管理 / 部署基线全量对齐参照站、Pod exec 改为 kubeconfig 直连、终端升级为 xterm.js 并修复上箭头历史；用户工作台新增「堡垒机管理」（next-terminal v3.10.3 全量功能面，10 组菜单 / 256 端点 / 511 前端源文件）。
 - **待办**（已知缺口）：系统工具中的代码生成 / 文件管理 / OAuth2 应用 / Webhook 订阅；用户工作台「流程管理」菜单仍指向 V1 页面；MCP 写操作工具扩展与二次确认；对外发布场景的地图合规替换（当前为内部示意图）。
 - **限制**：流程引擎的「退回指定节点」在 Temporal 解释器下不支持（仅 APPROVE / REJECT）；V1 引擎保留运行兼容但不再演进。
 
@@ -284,4 +284,5 @@ Copyright © 2026 wjluo
 
 - **gopherforge**（MIT）：管理控制台视觉体系（玻璃主题、登录页、Dashboard 样式）移植自其前端，移植文件头部保留来源注释；其 MIT 许可声明继续适用于该部分代码。
 - **k8smanager（功能参照）**：K8s 管理、机器管理与部署基线的菜单 / 字段 / 交互以 `liuhaixiao837-collab/k8smanager` 为对齐来源，逐页比对后由本仓独立用 Go / React 实现，未引入其 Django / Vue 源码。
+- **next-terminal v3.10.3（功能参照）**：用户工作台「堡垒机管理」以 `next-terminal/next-terminal` @ `a43c7d8` 前端源码为唯一行为参照（v2 起后端闭源），511 个前端源文件源码级集成于 `frontend/bastion/`，Go 侧在独立通道 `/api/bastion` 实现 256 条端点契约；原始 LICENSE 保留于该子目录。移植台账见 [`porting-bastion/00-reference.md`](porting-bastion/00-reference.md)，差异清单见 [`porting-bastion/02-differences.md`](porting-bastion/02-differences.md)。
 - **地图数据**：`frontend/src/assets/china-provinces.json` 为 34 个省级行政区（含台湾省、香港特别行政区、澳门特别行政区）；`world-countries.json` 不含中国要素，中国版图统一由省级图层绘制。当前地图用于内部后台的来源示意，**不作为对外发布的正式地图**；对外场景需改用具备测绘资质的在线底图。

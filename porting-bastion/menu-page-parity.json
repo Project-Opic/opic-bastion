@@ -1,0 +1,996 @@
+{
+  "base": "https://techbase.opic-ai.ccoe.tech",
+  "generatedAt": "2026-12-06T14:17:17.174Z",
+  "pages": [
+    {
+      "route": "/access",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\nDefault",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/access-log",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n在线会话\n离线会话\n命令审计\n文件日志\n访问日志\n访问日志统计\n登录日志\n操作日志\nSQL 日志\n系统运维\n接入网关\n系统设置\n首页\n/\n访问日志\n简体中文\n超级管理员\n访问日志\n筛选\n刷 新\n清 空\n请求 ID\t域名\t\n用户\n\t请求方法\t请求URI\t客户端响应状态码\t源站响应状态码\t发送给客户端的响应大小\t源站 Content-Length\t客户端 IP\t总耗时\tUser-Agent\t请求时间\n\n请求 ID\n\t\n域名\n\t\n用户\n\t\n请求方法\n\t\n请求URI\n\t\n客户端响应状态码\n\t\n源站响应状态码\n\t\n发",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/access-log-stats",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n在线会话\n离线会话\n命令审计\n文件日志\n访问日志\n访问日志统计\n登录日志\n操作日志\nSQL 日志\n系统运维\n接入网关\n系统设置\n首页\n/\n访问日志统计\n简体中文\n超级管理员\n网站访问统计\n全部网站\n今日\n请求量（PV）\n0\n独立访客（UV）\n0\n独立IP数\n0\n流量大小\n0 B\n请求数量\n0\n平均响应时间\n0.00ms\n实时指标\n近 5 分钟活跃访客\n0\n平均每秒请求（近 1 分钟）\n0.0/s\n流量速率（近 1 分钟平均）\n0 B/s\n错误率（近 1 分钟）\n0.00%\n流量趋势\n请求量（PV）\n独立访客",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/access-policy",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n身份访问策略\n简体中文\n超级管理员\n高级功能\n身份访问策略\n\n按人员、来源和时间定义访问边界，适合有分部门管理或异地接入要求的团队。\n\n组合 IP 地址集、地域与时间条件，细化访问范围。\n将策略绑定到用户或部门，减少重复配置。\n按优先级执行允许或拒绝规则，让访问要求保持一致。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dushixiang, All ",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/access-policy/new",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n身份访问策略\n简体中文\n超级管理员\n新建策略组\n高级功能\n身份访问策略\n\n按人员、来源和时间定义访问边界，适合有分部门管理或异地接入要求的团队。\n\n组合 IP 地址集、地域与时间条件，细化访问范围。\n将策略绑定到用户或部门，减少重复配置。\n按优先级执行允许或拒绝规则，让访问要求保持一致。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dushixiang",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/access-policy/probe",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n身份访问策略\n简体中文\n超级管理员\n高级功能\n身份访问策略\n\n按人员、来源和时间定义访问边界，适合有分部门管理或异地接入要求的团队。\n\n组合 IP 地址集、地域与时间条件，细化访问范围。\n将策略绑定到用户或部门，减少重复配置。\n按优先级执行允许或拒绝规则，让访问要求保持一致。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dushixiang, All ",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/access-policy/probe/rules/new",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n身份访问策略\n简体中文\n超级管理员\n新建规则\n高级功能\n身份访问策略\n\n按人员、来源和时间定义访问边界，适合有分部门管理或异地接入要求的团队。\n\n组合 IP 地址集、地域与时间条件，细化访问范围。\n将策略绑定到用户或部门，减少重复配置。\n按优先级执行允许或拒绝规则，让访问要求保持一致。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dushixiang,",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/access-request",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\nSQL 执行申请\n访问申请\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n访问申请\n简体中文\n超级管理员\n访问申请\n可申请资源范围\n状态\n资源类型\n用户\n申请资源\n\t资源类型\t申请人\t申请原因\t申请访问时长（分钟）\t申请生效时间\t状态\t审批人\t\n创建时间\n\t过期时间\t操作\n\n申请资源\n\t\n资源类型\n\t\n申请人\n\t\n申请原因\n\t\n申请访问时长（分钟）\n\t\n申请生效时间\n\t\n状态\n\t\n审批人\n\t\n创建时间\n\t\n过期时间\n\t\n操作\n\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 d",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/agent-access",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\nAgent 接入\n简体中文\n超级管理员\nAgent 接入\n1\n创建 API Key\n前往访问令牌页面，选择「API 令牌」类型并设置有效期。创建后复制令牌；如果已有可用的 API Key，可直接进入下一步。\n创建 API Key\n2\n配置持久的 API Key\n在 Agent 的环境变量、密钥设置或启动配置中添加 NT_API_KEY，值为刚才创建的令牌。保存后按平台要求重新加载或重启 Agent。\nNT_API_KEY\n变量名为 NT_API_KEY。请使用能在后续",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/agent-gateway",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\nSSH 网关\n安全网关\n网关分组\n代理服务器\n系统设置\n首页\n/\n安全网关\n简体中文\n超级管理员\n高级功能\nAgent 网关\n\n在目标网络部署 Agent，为跨网络资产连接提供统一入口。\n\n由 Agent 建立连接通道，适应资产位于内网的场景。\n集中查看网关在线状态和版本，便于日常维护。\n复用网关连接多台资产，简化跨网络接入配置。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reser",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/ai",
+      "pageErrors": [],
+      "consoleErrors": [
+        "WebSocket connection to 'wss://techbase.opic-ai.ccoe.tech/api/bastion/ai/ws' failed: Error during WebSocket handshake: Unexpected response code: 501",
+        "WebSocket connection to 'wss://techbase.opic-ai.ccoe.tech/api/bastion/ai/ws' failed: Error during WebSocket handshake: Unexpected response code: 501"
+      ],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n简体中文\n超级管理员\nAI 助手\n上下文\n—\n输入问题开始使用 AI 助手\n暂无模型\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/asset",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n主机资产\n简体中文\n超级管理员\n分组\n新建分组\n收起分组\n主机资产\n全部\n活跃\n离线\n刷新\n授 权\n新 建\n导入资产\n导 出\n\t排序\t图标\t\n名称\n\t启用\t分组\t\n协议\n\t网络\t标签\t\n状态\n\t操作\n\n\t\n排序\n\t\n图标\n\t\n名称\n\t\n启用\n\t\n分组\n\t\n协议\n\t\n网络\n\t\n标签\n\t\n状态\n\t\n操作\n\n\n\t\n\t\n1\n\t\n10.26.8.51 SSH 验收\n10.26.8.51\nopic-ba",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/asset-authorization",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "错误\n失败",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/authorised-asset",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n主机授权\n数据库授权\n网站\n授权策略\n命令拦截器\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n主机授权\n简体中文\n超级管理员\n授权\n筛选\n刷 新\n授 权\n\t#\t部门\t用户\t资产组\t主机资产\t失效时间\t授权时间\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/authorised-asset/post",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n主机授权\n数据库授权\n网站\n授权策略\n命令拦截器\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n主机授权\n简体中文\n超级管理员\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3\n主机授权\n部门\n部门\n用户\n用户\n资产组\n资产组\n主机资产\n主机资产\n失效时间\n永不失效\n取 消\n保 存",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/authorised-database-asset",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n主机授权\n数据库授权\n网站\n授权策略\n命令拦截器\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n数据库授权\n简体中文\n超级管理员\n授权\n筛选\n刷 新\n授 权\n\t#\t部门\t用户\t数据库资产\t失效时间\t授权时间\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/authorised-database-asset/post",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n主机授权\n数据库授权\n网站\n授权策略\n命令拦截器\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n数据库授权\n简体中文\n超级管理员\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3\n数据库授权\n部门\n部门\n用户\n用户\n数据库资产\n数据库资产\n失效时间\n永不失效\n取 消\n保 存",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/authorised-website",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n主机授权\n数据库授权\n网站\n授权策略\n命令拦截器\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n网站\n简体中文\n超级管理员\n授权\n筛选\n刷 新\n授 权\n\t#\t部门\t用户\t网站组\t网站\t失效时间\t授权时间\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/authorised-website/post",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n主机授权\n数据库授权\n网站\n授权策略\n命令拦截器\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n网站\n简体中文\n超级管理员\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3\n网站访问授权\n部门\n部门\n用户\n用户\n网站组\n网站组\n网站\n网站\n失效时间\n永不失效\n取 消\n保 存",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/browser",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "错误\n加载网站数据失败",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/certificate",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n证书管理\n简体中文\n超级管理员\n证书管理\n刷 新\n新 建\n设置 DNS 供应商\n证书申请日志\n#\t域名\t证书类型\tmTLS\t默认证书\t签发机构\t签发状态\t\n过期时间\n\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/command-filter",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n主机授权\n数据库授权\n网站\n授权策略\n命令拦截器\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n命令拦截器\n简体中文\n超级管理员\n高级功能\n命令拦截器\n\n为终端操作配置命令规则，适合需要限制高风险命令的运维场景。\n\n集中维护命令匹配规则，统一操作要求。\n将命令规则用于资源授权，按对象配置限制。\n减少误执行高风险命令的机会，补充日常操作管控。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/command-filter/probe",
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "badApi": [
+        {
+          "url": "/api/bastion/admin/command-filters/probe",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        },
+        {
+          "url": "/api/bastion/admin/command-filters/probe",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        }
+      ],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n主机授权\n数据库授权\n网站\n授权策略\n命令拦截器\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n命令拦截器\n简体中文\n超级管理员\n详情\n规则\n名称\n\n\n创建时间\n-\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3\n请求的记录不存在。\n请求的记录不存在。",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/credential",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n访问凭据\n简体中文\n超级管理员\n访问凭据\n刷 新\n新 建\n#\t名称\t类型\t登录用户名\t资产数量\t\n创建时间\n\t操作\n\n#\n\t\n名称\n\t\n类型\n\t\n登录用户名\n\t\n资产数量\n\t\n创建时间\n\t\n操作\n\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/credential-rotation",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n定时任务\n凭据轮换\n实用工具\n系统监控\n系统事件\n接入网关\n系统设置\n首页\n/\n凭据轮换\n简体中文\n超级管理员\n高级功能\n凭据轮换\n\n集中更新 SSH 资产的密码与私钥，减少长期使用固定凭据带来的维护负担。\n\n支持手动批量轮换与定时策略，按计划维护凭据。\n共享凭据关联多台资产时统一处理，减少逐台修改。\n记录每次轮换的结果与失败原因，便于核对和后续处理。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/dashboard",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n数据概览\n简体中文\n超级管理员\n数据概览\n登录失败次数\n0\n在线用户\n0\n在线会话\n0\n在线网关\n0\n存活资产\n0\n网站\n0\n每日活动统计\n连接资产数\n登录尝试次数\n连接用户数\n最近结束的会话\n客户端 IP\t用户\t协议\t主机资产\t接入时间\t持续时长\n\n192.168.3.10\n\tadmin\tssh\troot@10.26.8.51:22\t2026-12-06 22:16:46\t\n\n192.168.3.10\n\tadmin\tssh\troot@10.26.8.51:22\t20",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/database-asset",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n数据库资产\n简体中文\n超级管理员\n数据库资产\n刷 新\n新 建\n#\t名称\t启用\t数据库类型\t主机\t登录用户名\t连接方式\t标签\t\n创建时间\n\t操作\n\n#\n\t\n名称\n\t\n启用\n\t\n数据库类型\n\t\n主机\n\t\n登录用户名\n\t\n连接方式\n\t\n标签\n\t\n创建时间\n\t\n操作\n\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights R",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/database-sql-log",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n在线会话\n离线会话\n命令审计\n文件日志\n访问日志\n访问日志统计\n登录日志\n操作日志\nSQL 日志\n系统运维\n接入网关\n系统设置\n首页\n/\nSQL 日志\n简体中文\n超级管理员\nSQL 日志\n筛选\n刷 新\n清 空\n#\t数据库资产\t数据库\t数据库类型\t用户\t来源\t申请 ID\t申请人\t审批人\t执行账号\t状态\t耗时（ms）\t影响行数\t客户端 IP\tSQL\t\n创建时间\n\n\n#\n\t\n数据库资产\n\t\n数据库\n\t\n数据库类型\n\t\n用户\n\t\n来源\n\t\n申请 ID\n\t\n申请人\n\t\n审批人\n\t\n执行账号\n\t\n状态\n\t\n耗时（ms）",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/db-work-order",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\nSQL 执行申请\n访问申请\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\nSQL 执行申请\n简体中文\n超级管理员\n高级功能\nSQL 执行审批\n\n将数据库变更纳入申请、审批和执行流程，减少未经审核的 SQL 操作。\n\n执行前审核 SQL 内容与目标数据库，明确变更范围。\n审批通过后由平台执行，减少人工交接与重复操作。\n集中记录申请人、审批人和执行结果，方便追溯。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Res",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/department",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n部门\n简体中文\n超级管理员\n表格视图\n树形视图\n部门\n刷 新\n新 建\n排序\t名称\t上级部门\t成员数量\t创建时间\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/department/probe",
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "badApi": [
+        {
+          "url": "/api/bastion/admin/departments/probe",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        },
+        {
+          "url": "/api/bastion/admin/departments/probe",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        }
+      ],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n部门\n简体中文\n超级管理员\n详情\n访问控制\n详情\n名称\n\n\n上级部门\n根部门\n\n\n创建时间\n-\n\n\nID\n\n\n授权\n主机资产授权\n网站授权\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3\n请求的记录不存在。\n请求的记录不存在。",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/exec-command-log",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n在线会话\n离线会话\n命令审计\n文件日志\n访问日志\n访问日志统计\n登录日志\n操作日志\nSQL 日志\n系统运维\n接入网关\n系统设置\n首页\n/\n命令审计\n简体中文\n超级管理员\nSSH 会话命令\n远程执行命令\n筛选\n刷 新\n#\t用户\t主机资产\t客户端 IP\t命令\t风险等级\t\n输入时间\n\t操作\n\n#\n\t\n用户\n\t\n主机资产\n\t\n客户端 IP\n\t\n命令\n\t\n风险等级\n\t\n输入时间\n\t\n操作\n\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/filesystem-log",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n在线会话\n离线会话\n命令审计\n文件日志\n访问日志\n访问日志统计\n登录日志\n操作日志\nSQL 日志\n系统运维\n接入网关\n系统设置\n首页\n/\n文件日志\n简体中文\n超级管理员\n文件日志\n操作类型\n刷 新\n清 空\n#\t主机资产\t用户\t操作类型\t文件名称\t客户端 IP\t操作时间\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/gateway-group",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\nSSH 网关\n安全网关\n网关分组\n代理服务器\n系统设置\n首页\n/\n网关分组\n简体中文\n超级管理员\n高级功能\n网关分组\n\n把多个网关组织成可复用的连接组，适合多入口和多网络环境。\n\n统一维护组内成员，减少资产侧重复配置。\n支持优先级、延迟或随机选择，适配不同连接需求。\n资产复用同一网关组，后续调整连接入口更方便。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/graphics",
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "badApi": [
+        {
+          "url": "/api/bastion/portal/sessions/",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        }
+      ],
+      "text": "连接失败\n错误代码:10000\n错误信息:请求的记录不存在。\n请求的记录不存在。",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/graphics-monitor",
+      "pageErrors": [],
+      "consoleErrors": [
+        "WebSocket connection to 'wss://techbase.opic-ai.ccoe.tech/api/bastion/admin/sessions//graphics-monitor?' failed: Error during WebSocket handshake: Unexpected response code: 501"
+      ],
+      "badApi": [],
+      "text": "连接失败\n错误代码:519",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/graphics-playback",
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "badApi": [
+        {
+          "url": "/api/bastion/admin/sessions//recording",
+          "method": "GET",
+          "status": 404,
+          "body": ""
+        }
+      ],
+      "text": "空格键: 播放/暂停\n← →: 快退/快进 10秒\nF: 全屏切换\n00:00 / 00:00",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/info",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n简体中文\n超级管理员\n个人中心\n通知偏好\n修改密码\nOTP 认证\nPasskey\nSSH 密钥\n访问令牌\n客户端证书\nOIDC 授权管理\n基本资料\n编辑资料\n账号\nadmin\n\t\n姓名\n超级管理员\n\n\n邮箱\n未填写\n编辑\n\t\n邮件与短信通知语言\n简体中文\n\n\n手机号\n未填写\n编辑\n组织与身份\n部门\n未分配\n\n\n用户类型\n管理员\n\t\n账号状态\n启用\n\n\n角色\n未分配\n组织、角色和账户状态由管理员维护。\n会话策略\n录屏状态\n启用\n\t\n水印状态\n禁用\n以下为用户级配置，由管理员",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/ip-set",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\nIP 地址集\n简体中文\n超级管理员\nIP 地址集\n刷 新\n新 建\n#\t名称\t来源\t状态\t最近同步时间\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/login-locked",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n登录锁定\n简体中文\n超级管理员\n登录锁定\n刷 新\n#\t\nIP\n\t\n账号\n\t锁定类型\t\n锁定时间\n\t\n失效时间\n\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/login-log",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n在线会话\n离线会话\n命令审计\n文件日志\n访问日志\n访问日志统计\n登录日志\n操作日志\nSQL 日志\n系统运维\n接入网关\n系统设置\n首页\n/\n登录日志\n简体中文\n超级管理员\n登录日志\n刷 新\n清 空\n#\t账号\t客户端 IP\t登录结果\t失败原因\t客户端标识\t\n登录时间\n\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/monitoring",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n定时任务\n凭据轮换\n实用工具\n系统监控\n系统事件\n接入网关\n系统设置\n首页\n/\n系统监控\n简体中文\n超级管理员\n系统监控\nsysops.monitoring.status.\n集中查看 CPU、内存、本地存储和关键后台服务状态。\n采集时间: 1970/1/1 08:00:00\n刷新\nCPU\n0 逻辑核心\n正常\n0%\n0 逻辑核心\n1m/5m: 0/0\n内存\n0 B / 0 B\n正常\n0%\n可用: 0 B\n交换分区: 0 B / 0 B\n存储\n-\n正常\n0%\n0 B / 0 B\n0 B\n服务运行状态\n",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/network-proxy",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\nSSH 网关\n安全网关\n网关分组\n代理服务器\n系统设置\n首页\n/\n代理服务器\n简体中文\n超级管理员\n代理服务器\n刷 新\n新 建\n#\t名称\t代理协议\t主机\t端口\t账号\t创建时间\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/offline-session",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n在线会话\n离线会话\n命令审计\n文件日志\n访问日志\n访问日志统计\n登录日志\n操作日志\nSQL 日志\n系统运维\n接入网关\n系统设置\n首页\n/\n离线会话\n简体中文\n超级管理员\n离线会话\n协议\n刷 新\n清 空\n\t用户\t主机资产\t客户端 IP\t\n协议\n\t接入时间\t持续时长\t录屏\t命令数\t操作\n\n\tadmin\t\n10.26.8.51 SSH 验收\nssh root@10.26.8.51:22\n\t\n192.168.3.10\n\tSSH\t2026-12-06 22:16:46\t\t-\t-\t\n删除\n\n\n\tadmin\t\n10.26",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/oidc-client",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\nOIDC 客户端\n简体中文\n超级管理员\nOIDC 客户端列表\n筛选\n刷 新\n新 建\n\t名称\t客户端 ID\t回调地址\t授权类型\t响应类型\t授权范围（Scopes）\t状态\t描述\t\n创建时间\n\t操作\n\n\t\n名称\n\t\n客户端 ID\n\t\n回调地址\n\t\n授权类型\n\t\n响应类型\n\t\n授权范围（Scopes）\n\t\n状态\n\t\n描述\n\t\n创建时间\n\t\n操作\n\n\n暂无数据\nNext Terminal｜Copyright © 202",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/online-session",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n在线会话\n离线会话\n命令审计\n文件日志\n访问日志\n访问日志统计\n登录日志\n操作日志\nSQL 日志\n系统运维\n接入网关\n系统设置\n首页\n/\n在线会话\n简体中文\n超级管理员\n在线会话\n协议\n刷 新\n用户\t主机资产\t客户端 IP\t\n协议\n\t接入时间\t持续时长\t操作\nadmin\t\n10.26.8.51 SSH 验收\nssh root@10.26.8.51:22\n\t\n192.168.3.10\n\t\nSSH\n\t2026-12-06 22:16:46\t\t\n监控\n断开\n\nadmin\t\n10.26.8.51 SSH 验收\nss",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/operation-log",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n在线会话\n离线会话\n命令审计\n文件日志\n访问日志\n访问日志统计\n登录日志\n操作日志\nSQL 日志\n系统运维\n接入网关\n系统设置\n首页\n/\n操作日志\n简体中文\n超级管理员\n操作日志\n筛选\n刷 新\n#\t账户\t模块\t资源\t操作类型\t状态\t客户端 IP\t请求\t客户端标识\t\n操作时间\n\n\n#\n\t\n账户\n\t\n模块\n\t\n资源\n\t\n操作类型\n\t\n状态\n\t\n客户端 IP\n\t\n请求\n\t\n客户端标识\n\t\n操作时间\n\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/role",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n角色\n简体中文\n超级管理员\n角色\n刷 新\n新 建\n#\t名称\t\n角色类型\n\t创建时间\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/role/probe",
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "badApi": [
+        {
+          "url": "/api/bastion/admin/roles/probe",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        },
+        {
+          "url": "/api/bastion/admin/roles/probe",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        }
+      ],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n角色\n简体中文\n超级管理员\n详情\n名称\n\n\n权限\n数据概览\n资源管理\n申请审批\n接入网关\n日志审计\n系统运维\n身份管理\n资源授权\n系统设置\n\n\n创建时间\n-\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3\n请求的记录不存在。\n请求的记录不存在。",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/scheduled-task",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n定时任务\n凭据轮换\n实用工具\n系统监控\n系统事件\n接入网关\n系统设置\n首页\n/\n定时任务\n简体中文\n超级管理员\n定时任务\n刷 新\n新 建\n#\t\n名称\n\t状态\t类型\tcron 表达式\t\n创建时间\n\t\n最后执行时间\n\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/setting",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n系统设置\n简体中文\n超级管理员\n基本\n资产访问\n代理服务\n安全\n身份认证\n身份提供服务\n验证与消息服务\n通知与集成\nAI 助手\n日志保留\n系统维护\n基本信息\n网络\n高级功能\n品牌定制\n\n为运维入口设置企业名称和标识，让团队获得统一的品牌体验。\n\n使用自己的系统名称与 Logo，方便用户识别。\n配置备案与版权信息，完善平台展示。\n统一登录和管理界面的品牌标识。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dush",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/snippet",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n命令片段\n简体中文\n超级管理员\n命令片段\n刷 新\n新 建\n#\t名称\t内容\t可见性\t创建人\t\n创建时间\n\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/ssh-gateway",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\nSSH 网关\n安全网关\n网关分组\n代理服务器\n系统设置\n首页\n/\nSSH 网关\n简体中文\n超级管理员\nSSH 网关\n刷 新\n新 建\n#\t名称\t认证配置方式\t\nIP\n\t端口\t认证方式\t账号\t创建时间\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/standalone-access",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Error",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/storage",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n存储\n简体中文\n超级管理员\n存储\n刷 新\n新 建\n#\t名称\t默认\t共享存储\t已用空间\t容量上限\t创建人\t\n创建时间\n\t操作\n\n#\n\t\n名称\n\t\n默认\n\t\n共享存储\n\t\n已用空间\n\t\n容量上限\n\t\n创建人\n\t\n创建时间\n\t\n操作\n\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/strategy",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n主机授权\n数据库授权\n网站\n授权策略\n命令拦截器\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n授权策略\n简体中文\n超级管理员\n高级功能\n操作权限策略\n\n把文件操作和剪贴板能力纳入授权范围，为不同岗位配置合适的操作权限。\n\n分别控制文件上传、下载，约束数据传输。\n细分创建、编辑、删除和重命名等文件操作。\n控制复制与粘贴能力，按工作需要分配权限。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/system-event",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n定时任务\n凭据轮换\n实用工具\n系统监控\n系统事件\n接入网关\n系统设置\n首页\n/\n系统事件\n简体中文\n超级管理员\n系统事件\n筛选\n刷 新\n#\t\n发生时间\n\t级别\t事件分类\t事件类型\t摘要\t操作人\t目标\t来源\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/terminal",
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "badApi": [
+        {
+          "url": "/api/bastion/portal/sessions/",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        }
+      ],
+      "text": "连接中...\nget session err，请求的记录不存在。 \n \n请求的记录不存在。",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/terminal-monitor",
+      "pageErrors": [],
+      "consoleErrors": [
+        "WebSocket connection to 'wss://techbase.opic-ai.ccoe.tech/api/bastion/admin/sessions//terminal-monitor?cols=80&rows=24&sessionId=' failed: Error during WebSocket handshake: Unexpected response code: 501"
+      ],
+      "badApi": [],
+      "text": "连接中...\n连接发生错误 \n连接已关闭 \n ",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/terminal-playback",
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "badApi": [
+        {
+          "url": "/api/bastion/admin/sessions//recording",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        }
+      ],
+      "text": "--:--\n💥",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/tools",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n定时任务\n凭据轮换\n实用工具\n系统监控\n系统事件\n接入网关\n系统设置\n首页\n/\n实用工具\n简体中文\n超级管理员\n检测请求从服务端发出，结果反映服务端到目标的连通性。Ping 检查 ICMP 响应，TCP Ping 检查指定端口是否能建立连接。\nPing\nTCP Ping\n目标地址\n次数\n开始检测\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/user",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n用户\n简体中文\n超级管理员\n超级管理员\n管理员\n普通用户\n筛选\n刷 新\n新 建\n导 入\n\t\n姓名\n\t\n账号\n\t邮箱\t部门\t备注\t账号状态\t登录结果\t最后登录时间\t\n创建时间\n\t操作\n\n\t\n姓名\n\t\n账号\n\t\n邮箱\n\t\n部门\n\t\n备注\n\t\n账号状态\n\t\n登录结果\n\t\n最后登录时间\n\t\n创建时间\n\t\n操作\n\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang,",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/user/probe",
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "badApi": [
+        {
+          "url": "/api/bastion/admin/users/probe",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        },
+        {
+          "url": "/api/bastion/admin/users/probe",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        }
+      ],
+      "text": "Next Terminal\n数据概览\n资源管理\n身份管理\n用户\n角色\n部门\n身份访问策略\n登录锁定\nOIDC 客户端\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n用户\n简体中文\n超级管理员\n详情\n认证方式\n第三方账号\n访问令牌\nOIDC 授权管理\n访问控制\n客户端证书\n账号\n\n\n姓名\n\n\n邮箱\n\n\n备注\n\n\n账号状态\n启用\n\n\nOTP 认证\n禁用\n\n\n授权\n主机资产授权\n网站授权\n\n\n创建时间\n-\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3\n请求的记录不存在。",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/video-playback",
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "badApi": [
+        {
+          "url": "/api/bastion/admin/sessions//video-recording",
+          "method": "GET",
+          "status": 404,
+          "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+        }
+      ],
+      "text": "Play\n00:00\n00:00\n00:00\nMute\nSettings\nEnter fullscreen\nPlay",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/website",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n网站\n简体中文\n超级管理员\n分组\n新建分组\n收起分组\n网站\n刷新\n授 权\n新 建\n\t排序\t图标\t名称\t启用\t分组\t公开访问\t标签\t域名\t连接方式\t创建时间\t操作\n\n\t\n排序\n\t\n图标\n\t\n名称\n\t\n启用\n\t\n分组\n\t\n公开访问\n\t\n标签\n\t\n域名\n\t\n连接方式\n\t\n创建时间\n\t\n操作\n\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang,",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/x-access-request",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n主机资产\n网站\n数据库资产\n命令片段\nSQL 执行申请\n访问申请\n简体中文\n超级管理员\n访问申请\n新建申请\n申请资源\n\t资源类型\t申请原因\t申请访问时长（分钟）\t申请生效时间\t状态\t审批人\t\n创建时间\n\t过期时间\t操作\n\n申请资源\n\t\n资源类型\n\t\n申请原因\n\t\n申请访问时长（分钟）\n\t\n申请生效时间\n\t\n状态\n\t\n审批人\n\t\n创建时间\n\t\n过期时间\n\t\n操作\n\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/x-agent-access",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n主机资产\n网站\n数据库资产\n命令片段\nSQL 执行申请\n访问申请\n简体中文\n超级管理员\nAgent 接入\n1\n创建 API Key\n前往访问令牌页面，选择「API 令牌」类型并设置有效期。创建后复制令牌；如果已有可用的 API Key，可直接进入下一步。\n创建 API Key\n2\n配置持久的 API Key\n在 Agent 的环境变量、密钥设置或启动配置中添加 NT_API_KEY，值为刚才创建的令牌。保存后按平台要求重新加载或重启 Agent。\nNT_API_KEY\n变量名为 NT_API_KEY。请使用能在后续会话继续生效的配置，不要只在临时终端设置，也不要将密",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/x-asset",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n主机资产\n网站\n数据库资产\n命令片段\nSQL 执行申请\n访问申请\n简体中文\n超级管理员\n主机资产\n列表\n卡片\n分组\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/x-database-asset",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n主机资产\n网站\n数据库资产\n命令片段\nSQL 执行申请\n访问申请\n简体中文\n超级管理员\n数据库资产\n全部\nMySQL\nPostgreSQL\n前往 SQL 执行申请\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/x-db-work-order",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n主机资产\n网站\n数据库资产\n命令片段\nSQL 执行申请\n访问申请\n简体中文\n超级管理员\n高级功能\nSQL 执行审批\n\n将数据库变更纳入申请、审批和执行流程，减少未经审核的 SQL 操作。\n\n执行前审核 SQL 内容与目标数据库，明确变更范围。\n审批通过后由平台执行，减少人工交接与重复操作。\n集中记录申请人、审批人和执行结果，方便追溯。\n\n当前许可证未包含此功能。\n\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/x-info",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n主机资产\n网站\n数据库资产\n命令片段\nSQL 执行申请\n访问申请\n简体中文\n超级管理员\n个人中心\n个人中心\n通知偏好\n修改密码\nOTP 认证\nPasskey\nSSH 密钥\n访问令牌\n客户端证书\nOIDC 授权管理\n基本资料\n编辑资料\n账号\nadmin\n\t\n姓名\n超级管理员\n\n\n邮箱\n未填写\n编辑\n\t\n邮件与短信通知语言\n简体中文\n\n\n手机号\n未填写\n编辑\n组织与身份\n部门\n未分配\n\n\n用户类型\n管理员\n\t\n账号状态\n启用\n\n\n角色\n未分配\n组织、角色和账户状态由管理员维护。\n会话策略\n录屏状态\n启用\n\t\n水印状态\n禁用\n以下为用户级配置，由管理员维护；实际会话行为还",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/x-snippet",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n主机资产\n网站\n数据库资产\n命令片段\nSQL 执行申请\n访问申请\n简体中文\n超级管理员\n命令片段\n新建\n#\t名称\t内容\t可见性\t创建时间\t操作\n\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    },
+    {
+      "route": "/x-website",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badApi": [],
+      "text": "Next Terminal\n主机资产\n网站\n数据库资产\n命令片段\nSQL 执行申请\n访问申请\n简体中文\n超级管理员\n网站\n列表\n卡片\n分组\n暂无数据\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+      "renderError": false,
+      "ok": true,
+      "typeError": false
+    }
+  ],
+  "summary": {
+    "total": 73,
+    "ok": 73,
+    "failed": 0,
+    "failedRoutes": [],
+    "pagesWithBadApi": [
+      {
+        "route": "/command-filter/probe",
+        "api": [
+          {
+            "url": "/api/bastion/admin/command-filters/probe",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          },
+          {
+            "url": "/api/bastion/admin/command-filters/probe",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          }
+        ]
+      },
+      {
+        "route": "/department/probe",
+        "api": [
+          {
+            "url": "/api/bastion/admin/departments/probe",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          },
+          {
+            "url": "/api/bastion/admin/departments/probe",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          }
+        ]
+      },
+      {
+        "route": "/graphics",
+        "api": [
+          {
+            "url": "/api/bastion/portal/sessions/",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          }
+        ]
+      },
+      {
+        "route": "/graphics-playback",
+        "api": [
+          {
+            "url": "/api/bastion/admin/sessions//recording",
+            "method": "GET",
+            "status": 404,
+            "body": ""
+          }
+        ]
+      },
+      {
+        "route": "/role/probe",
+        "api": [
+          {
+            "url": "/api/bastion/admin/roles/probe",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          },
+          {
+            "url": "/api/bastion/admin/roles/probe",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          }
+        ]
+      },
+      {
+        "route": "/terminal",
+        "api": [
+          {
+            "url": "/api/bastion/portal/sessions/",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          }
+        ]
+      },
+      {
+        "route": "/terminal-playback",
+        "api": [
+          {
+            "url": "/api/bastion/admin/sessions//recording",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          }
+        ]
+      },
+      {
+        "route": "/user/probe",
+        "api": [
+          {
+            "url": "/api/bastion/admin/users/probe",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          },
+          {
+            "url": "/api/bastion/admin/users/probe",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          }
+        ]
+      },
+      {
+        "route": "/video-playback",
+        "api": [
+          {
+            "url": "/api/bastion/admin/sessions//video-recording",
+            "method": "GET",
+            "status": 404,
+            "body": "{\"code\":10000,\"message\":\"请求的记录不存在。\"}"
+          }
+        ]
+      }
+    ],
+    "distinctBadApi": [
+      "GET /api/bastion/admin/command-filters/probe => 404",
+      "GET /api/bastion/admin/departments/probe => 404",
+      "GET /api/bastion/portal/sessions/ => 404",
+      "GET /api/bastion/admin/sessions//recording => 404",
+      "GET /api/bastion/admin/roles/probe => 404",
+      "GET /api/bastion/admin/users/probe => 404",
+      "GET /api/bastion/admin/sessions//video-recording => 404"
+    ],
+    "verdict": "PASS"
+  },
+  "fatal": null,
+  "loggedInAt": "https://techbase.opic-ai.ccoe.tech/bastion/dashboard",
+  "routeCount": 73
+}

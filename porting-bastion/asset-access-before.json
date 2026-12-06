@@ -1,0 +1,363 @@
+{
+  "base": "https://techbase.opic-ai.ccoe.tech",
+  "asset": "10.26.8.51 SSH 验收",
+  "steps": [
+    {
+      "name": "login",
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/dashboard",
+      "hasCpToken": false
+    },
+    {
+      "name": "asset-page",
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/asset",
+      "text": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n主机资产\n简体中文\n超级管理员\n分组\n新建分组\n收起分组\n主机资产\n全部\n活跃\n离线\n刷新\n授 权\n新 建\n导入资产\n导 出\n\t排序\t图标\t\n名称\n\t启用\t分组\t\n协议\n\t网络\t标签\t\n状态\n\t操作\n\n\t\n排序\n\t\n图标\n\t\n名称\n\t"
+    },
+    {
+      "name": "find-access-button",
+      "found": true,
+      "rowCount": 1
+    },
+    {
+      "name": "popup-opened",
+      "url": "https://techbase.opic-ai.ccoe.tech/access?asset=eyJpZCI6Ijk4YjI1MDQzM2UxMzRiMTU4MjdmY2I1NCIsIm5hbWUiOiIxMC4yNi44LjUxIFNTSCDpqozmlLYiLCJwcm90b2NvbCI6InNzaCIsInN0YXR1cyI6ImFjdGl2ZSIsIndvbEVuYWJsZWQiOmZhbHNlfQ"
+    },
+    {
+      "name": "popup-settled",
+      "url": "https://techbase.opic-ai.ccoe.tech/login",
+      "parentUrl": "https://techbase.opic-ai.ccoe.tech/bastion/asset"
+    },
+    {
+      "name": "terminal",
+      "mounted": false,
+      "text": ""
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "pageErrors": [],
+  "api": [
+    {
+      "url": "/api/bastion/license",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 401,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/branding",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/login-status",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/login",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "url": "/api/bastion/license",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/branding",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/monitoring/global-status",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/time-counter",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/v2/date-counter",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/dashboard/asset-types",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/sessions/paging?pageIndex=1&pageSize=5&status=disconnected",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/license",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/branding",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/logo",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/account/info",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/assets/groups",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/assets/tags",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/monitoring/global-status",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/portal/access-preferences",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "/api/bastion/admin/assets/paging?pageIndex=1&pageSize=10&sortOrder=desc&sortField=sort&groupId=",
+      "status": 200,
+      "method": "GET"
+    }
+  ],
+  "wsFrames": [],
+  "navigations": [
+    "https://techbase.opic-ai.ccoe.tech/bastion/",
+    "https://techbase.opic-ai.ccoe.tech/bastion/",
+    "https://techbase.opic-ai.ccoe.tech/bastion/login",
+    "https://techbase.opic-ai.ccoe.tech/bastion/login",
+    "https://techbase.opic-ai.ccoe.tech/bastion",
+    "https://techbase.opic-ai.ccoe.tech/bastion/dashboard",
+    "https://techbase.opic-ai.ccoe.tech/bastion/asset",
+    "https://techbase.opic-ai.ccoe.tech/bastion/asset",
+    "https://techbase.opic-ai.ccoe.tech/access?asset=eyJpZCI6Ijk4YjI1MDQzM2UxMzRiMTU4MjdmY2I1NCIsIm5hbWUiOiIxMC4yNi44LjUxIFNTSCDpqozmlLYiLCJwcm90b2NvbCI6InNzaCIsInN0YXR1cyI6ImFjdGl2ZSIsIndvbEVuYWJsZWQiOmZhbHNlfQ",
+    "https://techbase.opic-ai.ccoe.tech/",
+    "https://techbase.opic-ai.ccoe.tech/login"
+  ],
+  "documentRequests": [
+    "https://techbase.opic-ai.ccoe.tech/bastion/",
+    "https://techbase.opic-ai.ccoe.tech/bastion/login",
+    "https://techbase.opic-ai.ccoe.tech/bastion/asset",
+    "https://techbase.opic-ai.ccoe.tech/access?asset=eyJpZCI6Ijk4YjI1MDQzM2UxMzRiMTU4MjdmY2I1NCIsIm5hbWUiOiIxMC4yNi44LjUxIFNTSCDpqozmlLYiLCJwcm90b2NvbCI6InNzaCIsInN0YXR1cyI6ImFjdGl2ZSIsIndvbEVuYWJsZWQiOmZhbHNlfQ"
+  ],
+  "redirects": [
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/index-DKtXYPDj.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/rolldown-runtime-hePW80VL.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/antd-KPjJ1jev.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/monaco-DVptdGKb.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/chunk-62JRHF6Z-B_Hnpnad.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/requests-CfRJOpZy.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/i18n-yYHYQgYR.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/charts-ulLxnA7Y.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/react-NZYk81nU.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/useTranslation-BtnAXdpj.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/permission-DVq9RKpe.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/xterm-DF9mFFrE.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/useQuery-CqaUXcw0.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/utils-BD7TqEQb.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/xterm-kHJ-D0s7.css",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/useMutation-DKqiUZ-B.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/createLucideIcon-BOOjlbwN.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/lib-loa-0R8R.js",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/monaco-B7g4O5dU.css",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/index-CDV_lPwE.css",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/index-CDV_lPwE.css",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/monaco-B7g4O5dU.css",
+      "status": 304,
+      "location": ""
+    },
+    {
+      "url": "https://techbase.opic-ai.ccoe.tech/bastion/assets/xterm-kHJ-D0s7.css",
+      "status": 304,
+      "location": ""
+    }
+  ],
+  "popupUrl": "https://techbase.opic-ai.ccoe.tech/login",
+  "parentUrl": "https://techbase.opic-ai.ccoe.tech/bastion/asset",
+  "cpTokenBefore": null,
+  "cpTokenAfter": null,
+  "terminalText": "",
+  "bodyText": "OPIC 技术底座\n算力服务,\n一站式高效办理\n\n客户接入 · 在线审批 · 进度可查,\n一体化算力服务门户。\n\n客户接入 · 申请在线提交\n待办审批 · 高效协同处理\n进度可查 · 全程留痕可追溯\n用户登录 ✓\n进入用户工作台\n管理员登录\n进入管理控制台\n用户工作台入口\n面向业务用户 · 办理申请与审批\nCasdoor 账号\n默认\n本地账号\n欢迎回来\n\n登录用户工作台,继续业务办理\n\n认证源:Casdoor(单点登录)　在 Casdoor 页面输入账号密码完成认证\n使用 Casdoor 单点登录",
+  "fatal": null,
+  "result": {
+    "accessButtonFound": true,
+    "popupOpened": true,
+    "popupIsBastionAccess": false,
+    "noBareAccessDocument": false,
+    "notRedirectedToMainLogin": false,
+    "parentStayedOnAssetPage": true,
+    "cpTokenPreserved": false,
+    "sessionCreated": false,
+    "terminalOpened": false,
+    "wsFramesReceived": false,
+    "remoteHostname": false,
+    "remoteUser": false,
+    "noRenderError": true,
+    "noTypeError": true,
+    "ok": false,
+    "bareAccessDocs": [
+      "https://techbase.opic-ai.ccoe.tech/access?asset=eyJpZCI6Ijk4YjI1MDQzM2UxMzRiMTU4MjdmY2I1NCIsIm5hbWUiOiIxMC4yNi44LjUxIFNTSCDpqozmlLYiLCJwcm90b2NvbCI6InNzaCIsInN0YXR1cyI6ImFjdGl2ZSIsIndvbEVuYWJsZWQiOmZhbHNlfQ"
+    ]
+  },
+  "assetPageText": "Next Terminal\n数据概览\n资源管理\n主机资产\n数据库资产\n网站\n访问凭据\n证书管理\nIP 地址集\n命令片段\n存储\n身份管理\n资源授权\n申请审批\n日志审计\n系统运维\n接入网关\n系统设置\n首页\n/\n主机资产\n简体中文\n超级管理员\n分组\n新建分组\n收起分组\n主机资产\n全部\n活跃\n离线\n刷新\n授 权\n新 建\n导入资产\n导 出\n\t排序\t图标\t\n名称\n\t启用\t分组\t\n协议\n\t网络\t标签\t\n状态\n\t操作\n\n\t\n排序\n\t\n图标\n\t\n名称\n\t\n启用\n\t\n分组\n\t\n协议\n\t\n网络\n\t\n标签\n\t\n状态\n\t\n操作\n\n\n\t\n\t\n1\n\t\n10.26.8.51 SSH 验收\n10.26.8.51\nopic-bastion SSH 网关端到端验收资产\n\t\n是\n否\n\t\n\tSSH\t10.26.8.51:22\te2e\t活跃\t\n接入\n更多\n\n\n\t\n\t\n1\n\t\n10.26.8.196\nopic-bastion SSH 网关端到端验收资产\n\t\n是\n否\n\t\n\tSSH\t10.26.8.196:22\te2e\t活跃\t\n接入\n更多\n1\n10 条/页\nNext Terminal｜Copyright © 2020-2026 dushixiang, All Rights Reserved.｜v3.10.3",
+  "popupInitialUrl": "https://techbase.opic-ai.ccoe.tech/access?asset=eyJpZCI6Ijk4YjI1MDQzM2UxMzRiMTU4MjdmY2I1NCIsIm5hbWUiOiIxMC4yNi44LjUxIFNTSCDpqozmlLYiLCJwcm90b2NvbCI6InNzaCIsInN0YXR1cyI6ImFjdGl2ZSIsIndvbEVuYWJsZWQiOmZhbHNlfQ",
+  "terminalMounted": false
+}

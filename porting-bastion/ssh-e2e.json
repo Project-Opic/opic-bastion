@@ -1,0 +1,76 @@
+{
+  "base": "https://techbase.opic-ai.ccoe.tech",
+  "assetId": "98b250433e134b15827fcb54",
+  "session": {
+    "status": 201,
+    "body": {
+      "accessMode": "terminal",
+      "assetName": "10.26.8.51 SSH 验收",
+      "attrs": {},
+      "fileSystem": true,
+      "height": 0,
+      "id": "SN_4f2235503e056eb76e5a81cb29d4fe05",
+      "idle": -1,
+      "protocol": "ssh",
+      "readonly": false,
+      "strategy": {
+        "copy": true,
+        "createDir": true,
+        "createFile": true,
+        "delete": true,
+        "download": true,
+        "edit": true,
+        "paste": true,
+        "rename": true,
+        "upload": true
+      },
+      "url": "",
+      "watermark": {
+        "color": "",
+        "content": [],
+        "enabled": false,
+        "size": 1
+      },
+      "width": 0
+    }
+  },
+  "ws": {
+    "url": "wss://techbase.opic-ai.ccoe.tech/api/bastion/access/terminal?sessionId=SN_4f2235503e056eb76e5a81cb29d4fe05&cols=100&rows=30",
+    "open": true,
+    "messages": [
+      "1Activate the web console with: systemctl enable --now cockpit.socket\r\n\r\nLast login: Sun Dec  6 22:20:42 2026 from 10.26.8.200\r\r\n",
+      "1hostname\r\n",
+      "1whoami\r\n",
+      "1\u001b]0;root@nv-m2-k8s-0ae0-10:~\u0007(base) [root@nv-m2-k8s-0ae0-10 ~]# ",
+      "1hostname\r\n",
+      "1nv-m2-k8s-0ae0-10.26.8.51\r\n\u001b]0;root@nv-m2-k8s-0ae0-10:~\u0007(base) [root@nv-m2-k8s-0ae0-10 ~]# whoami\r\n",
+      "1root\r\n\u001b]0;root@nv-m2-k8s-0ae0-10:~\u0007(base) [root@nv-m2-k8s-0ae0-10 ~]# ",
+      "1echo OPIC_SSH_E2E_OK\r\n",
+      "1OPIC_SSH_E2E_OK\r\n",
+      "1\u001b]0;root@nv-m2-k8s-0ae0-10:~\u0007",
+      "1(base) [root@nv-m2-k8s-0ae0-10 ~]# "
+    ],
+    "error": null,
+    "closeCode": null
+  },
+  "page": {
+    "url": "https://techbase.opic-ai.ccoe.tech/bastion/terminal?sessionId=SN_4f2235503e056eb76e5a81cb29d4fe05",
+    "title": "10.26.8.51 SSH 验收",
+    "terminalText": "Activate the web console with: systemctl enable --now cockpit.socket\nLast login: Sun Dec  6 22:23:15 2026 from 10.26.8.200\n(base) [root@nv-m2-k8s-0ae0-10 ~]#  ",
+    "bodyText": "Activate the web console with: systemctl enable --now cockpit.socket\nLast login: Sun Dec  6 22:23:15 2026 from 10.26.8.200\n(base) [root@nv-m2-k8s-0ae0-10 ~]#  ",
+    "hasRenderError": false
+  },
+  "fatal": null,
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "verdict": {
+    "sessionCreated": true,
+    "websocketOpened": true,
+    "remoteHostnameSeen": true,
+    "remoteCommandEchoSeen": true,
+    "terminalPageRendered": true,
+    "terminalPageShowsRemote": true,
+    "ok": true
+  }
+}
