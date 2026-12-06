@@ -1,2 +1,4 @@
 node_modules
-dist
+bastion/node_modules
+# 只忽略主应用产物；堡垒机子应用产物 frontend/bastion/dist 需进入镜像
+/dist

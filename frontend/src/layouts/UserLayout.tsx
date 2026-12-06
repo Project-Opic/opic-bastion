@@ -192,6 +192,89 @@ const WORKBENCH_MACHINE_MENU: AntdMenuItem = {
   ],
 }
 
+/**
+ * 堡垒机管理：next-terminal v3.10.3 全量功能入口。
+ *
+ * 参照前端是独立 Vite 子应用（独立 React 根 + basename=/bastion），
+ * 因此菜单项是整页跳转而非 react-router navigate；进入后由子应用自带的
+ * 10 组菜单继续导航，功能面与参照实现一一对应。
+ */
+const WORKBENCH_BASTION_MENU: AntdMenuItem = {
+  key: 'dir-bastion-workbench',
+  icon: <SafetyOutlined />,
+  label: '堡垒机管理',
+  children: [
+    { key: '/bastion/dashboard', icon: <DashboardOutlined />, label: '仪表盘' },
+    { key: '/bastion/access', icon: <DesktopOutlined />, label: '资产访问' },
+    {
+      key: 'dir-bastion-resource', icon: <CloudServerOutlined />, label: '资源管理',
+      children: [
+        { key: '/bastion/asset', icon: <DesktopOutlined />, label: '资产' },
+        { key: '/bastion/database-asset', icon: <FolderOutlined />, label: '数据库资产' },
+        { key: '/bastion/website', icon: <ControlOutlined />, label: '网站' },
+        { key: '/bastion/credential', icon: <KeyOutlined />, label: '凭据' },
+        { key: '/bastion/certificate', icon: <SafetyOutlined />, label: '证书' },
+        { key: '/bastion/ip-set', icon: <ApartmentOutlined />, label: 'IP 集合' },
+        { key: '/bastion/snippet', icon: <SnippetsOutlined />, label: '命令片段' },
+        { key: '/bastion/storage', icon: <FolderOutlined />, label: '存储' },
+      ],
+    },
+    {
+      key: 'dir-bastion-identity', icon: <UserOutlined />, label: '身份与组织',
+      children: [
+        { key: '/bastion/user', icon: <UserOutlined />, label: '用户' },
+        { key: '/bastion/role', icon: <TeamOutlined />, label: '角色' },
+        { key: '/bastion/department', icon: <ApartmentOutlined />, label: '部门' },
+        { key: '/bastion/access-policy', icon: <SafetyOutlined />, label: '访问策略' },
+        { key: '/bastion/login-locked', icon: <KeyOutlined />, label: '登录锁定' },
+        { key: '/bastion/oidc-client', icon: <ControlOutlined />, label: 'OIDC 客户端' },
+      ],
+    },
+    {
+      key: 'dir-bastion-authorised', icon: <KeyOutlined />, label: '授权与工单',
+      children: [
+        { key: '/bastion/authorised-asset', icon: <DesktopOutlined />, label: '资产授权' },
+        { key: '/bastion/authorised-database-asset', icon: <FolderOutlined />, label: '数据库授权' },
+        { key: '/bastion/authorised-website', icon: <ControlOutlined />, label: '网站授权' },
+        { key: '/bastion/strategy', icon: <SafetyOutlined />, label: '授权策略' },
+        { key: '/bastion/command-filter', icon: <SnippetsOutlined />, label: '命令过滤' },
+        { key: '/bastion/access-request', icon: <UnorderedListOutlined />, label: '访问申请' },
+        { key: '/bastion/db-work-order', icon: <FileTextOutlined />, label: '数据库工单' },
+      ],
+    },
+    {
+      key: 'dir-bastion-audit', icon: <OrderedListOutlined />, label: '日志审计',
+      children: [
+        { key: '/bastion/online-session', icon: <ControlOutlined />, label: '在线会话' },
+        { key: '/bastion/offline-session', icon: <UnorderedListOutlined />, label: '离线会话' },
+        { key: '/bastion/exec-command-log', icon: <SnippetsOutlined />, label: '命令记录' },
+        { key: '/bastion/filesystem-log', icon: <FolderOutlined />, label: '文件操作' },
+        { key: '/bastion/access-log', icon: <FileTextOutlined />, label: '访问日志' },
+        { key: '/bastion/access-log-stats', icon: <DashboardOutlined />, label: '访问统计' },
+        { key: '/bastion/login-log', icon: <KeyOutlined />, label: '登录日志' },
+        { key: '/bastion/operation-log', icon: <OrderedListOutlined />, label: '操作日志' },
+        { key: '/bastion/database-sql-log', icon: <FolderOutlined />, label: 'SQL 日志' },
+      ],
+    },
+    {
+      key: 'dir-bastion-ops', icon: <SettingOutlined />, label: '运维与网关',
+      children: [
+        { key: '/bastion/scheduled-task', icon: <UnorderedListOutlined />, label: '定时任务' },
+        { key: '/bastion/credential-rotation', icon: <KeyOutlined />, label: '凭据轮换' },
+        { key: '/bastion/tools', icon: <ControlOutlined />, label: '平台工具' },
+        { key: '/bastion/monitoring', icon: <DashboardOutlined />, label: '系统监控' },
+        { key: '/bastion/system-event', icon: <OrderedListOutlined />, label: '系统事件' },
+        { key: '/bastion/ssh-gateway', icon: <CloudServerOutlined />, label: 'SSH 网关' },
+        { key: '/bastion/agent-gateway', icon: <CloudServerOutlined />, label: 'Agent 网关' },
+        { key: '/bastion/gateway-group', icon: <TeamOutlined />, label: '网关分组' },
+        { key: '/bastion/network-proxy', icon: <ControlOutlined />, label: '网络代理' },
+      ],
+    },
+    { key: '/bastion/setting', icon: <SettingOutlined />, label: '系统设置' },
+    { key: '/bastion/ai', icon: <BranchesOutlined />, label: 'AI 助手' },
+  ],
+}
+
 /** 工作台固定菜单的页签标题（不在后端 menus 的 labelMap 里） */
 const WORKBENCH_FIXED_LABELS: Record<string, string> = {
   '/k8s/dashboard': '总览',
@@ -325,7 +408,7 @@ function WorkbenchShell() {
   ]
 
   const menuItems = useMemo(
-    () => [...buildMenuItems(filterWorkbenchMenus(menus)), WORKBENCH_DASHBOARD_MENU, WORKBENCH_K8S_MENU, WORKBENCH_MACHINE_MENU],
+    () => [...buildMenuItems(filterWorkbenchMenus(menus)), WORKBENCH_DASHBOARD_MENU, WORKBENCH_K8S_MENU, WORKBENCH_MACHINE_MENU, WORKBENCH_BASTION_MENU],
     [menus],
   )
 
@@ -360,6 +443,12 @@ function WorkbenchShell() {
             items={menuItems}
             selectedKeys={[selectedKey]}
             onClick={({ key }) => {
+              // 堡垒机管理是独立 Vite 子应用（独立 React 根），整页跳转；
+              // 其余工作台页面仍走 react-router 多页签。
+              if (key.startsWith('/bastion')) {
+                window.location.href = key
+                return
+              }
               if (key.startsWith('/')) navigate(key)
             }}
           />

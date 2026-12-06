@@ -56,8 +56,13 @@ instance.interceptors.response.use(
   },
   (error: AxiosError) => {
     if (error.response?.status === 401) {
-      clearToken()
-      window.location.href = '/login'
+      // C020：cp_token 同时是堡垒机子应用（/bastion）的 SSO Bearer 凭据。
+      // 若主站 bundle 被错误地加载到 /bastion 前缀下，不能清令牌或整页跳 /login，
+      // 否则会连带打断子应用会话。子应用自身有独立的 401 处理（/bastion/login）。
+      if (!window.location.pathname.startsWith('/bastion')) {
+        clearToken()
+        window.location.href = '/login'
+      }
     }
     return Promise.reject(error)
   },

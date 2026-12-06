@@ -1,0 +1,1 @@
+jsont -c config.json -k "${QINIU_API_KEY}"
