@@ -1,0 +1,41 @@
+sections: [hero, cards, cta]
+
+hero:
+  align: center
+  eyebrow: 'OPIC 技术底座 · 堡垒机'
+  title_lines:
+    - words: [{ text: '换掉闭源后端，' }]
+    - words: [{ text: '保留每一寸使用习惯。' }]
+  lead: 'next-terminal v3.10.3 前端零改写集成；独立通道、裸数据契约、真实 SSH/Telnet 网关，身份与审计统一回到底座。'
+  actions:
+    - { label: '阅读文档', url: docs/, icon: fa-solid fa-book, style: primary }
+    - { label: '查看架构决策', url: design/, icon: fa-solid fa-code-branch, style: ghost }
+
+cards:
+  eyebrow: 工程资产
+  title: '堡垒机文档与移植资产'
+  columns: 4
+  items:
+    - title: '文档'
+      desc: '定位、快速开始、架构、部署、运维、参考与 FAQ。'
+      icon: fa-solid fa-book-open
+      url: docs/
+    - title: '设计'
+      desc: 'ADR：契约隔离、前端集成与持久化。'
+      icon: fa-solid fa-code-branch
+      url: design/
+    - title: '贡献'
+      desc: 'SDD 工作流与两层工作记忆规范。'
+      icon: fa-solid fa-people-group
+      url: contribute/
+    - title: '博客'
+      desc: '发布公告与工程动态。'
+      icon: fa-solid fa-pen-nib
+      url: blog/
+
+cta:
+  title: '用同一套账号，管住每一台机器。'
+  text: '资产、凭据、授权、会话与审计；256 条端点可达，真实 SSH/Telnet 终端，未实现能力如实标注。'
+  label: '快速开始'
+  url: docs/quickstart/
+  style: primary
