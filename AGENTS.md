@@ -17,7 +17,7 @@ opic-bastion 是 OPIC 技术底座的堡垒机分支：零改写集成 next-term
 ## 当前状态（2026-12-11 更新）
 
 - ✅ 文档站上线（OINK 主题，GitHub Pages）：https://project-opic.github.io/opic-bastion/
-- ✅ 浏览器回归 15/15 通过：`docs/test-reports/2026-12-11-site/report.md`
+- ✅ 浏览器回归 17/17 通过（含卡片点击与全站链接巡检）：`docs/test-reports/2026-12-11-site/report.md`
 - ✅ SDD 流程生效：SPEC 模板、active 队列、Session Log、AGENTS.md 索引
 - ✅ 511 个前端源文件、256 条端点、56 条错误码、SSH/Telnet 网关与 bastion schema 可用
 
